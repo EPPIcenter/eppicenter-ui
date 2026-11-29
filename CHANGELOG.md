@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - `Steps` takes `orientation="vertical"`. `SidePanel` takes `actions` (header controls) and `variant="inline"` (a card in the page flow). A `Button` with `aria-pressed="true"` takes the accent tint. Gaps Commander hit when it moved to `v0.4.0`.
 - `Modal` calls `onClose` with the reason it closed: `"escape"`, `"backdrop"` or `"close-button"` (`ModalCloseReason`). Callbacks that take no argument still work. `Pill` takes `onRemove` and `removeLabel` for a removable tag.

@@ -9,9 +9,9 @@ The design language started in sampledb3's web app (`packages/web/src/styles`). 
 Until the package is published, install it from Git, pinned to a tag:
 
 ```sh
-pnpm add github:EPPIcenter/eppicenter-ui#v0.4.0
+pnpm add github:EPPIcenter/eppicenter-ui#v0.5.0
 # or, with bun
-bun add github:EPPIcenter/eppicenter-ui#v0.4.0
+bun add github:EPPIcenter/eppicenter-ui#v0.5.0
 ```
 
 To work on the package and an app together, link the local checkout instead (`pnpm add link:../eppicenter-ui`).
