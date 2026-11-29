@@ -178,6 +178,23 @@ describe("Modal", () => {
     expect(closeOuter).toHaveBeenCalledOnce();
   });
 
+  it("centres the panel unless placed at the top", () => {
+    const { rerender } = render(
+      <Modal isOpen onClose={vi.fn()} ariaLabel="Command palette">
+        Body
+      </Modal>,
+    );
+    const frame = () => screen.getByRole("dialog").parentElement;
+    expect(frame()).toHaveClass("app-modal__frame");
+    expect(frame()).not.toHaveClass("app-modal__frame--top");
+    rerender(
+      <Modal isOpen onClose={vi.fn()} ariaLabel="Command palette" placement="top">
+        Body
+      </Modal>,
+    );
+    expect(frame()).toHaveClass("app-modal__frame--top");
+  });
+
   it("applies the size and the caller's classes", () => {
     render(
       <Modal isOpen onClose={vi.fn()} title="Wide" size="lg" panelClassName="extra" contentClassName="p-0">

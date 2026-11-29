@@ -17,6 +17,18 @@ describe("SectionMessage", () => {
   });
 });
 
+describe("SectionMessage alignment", () => {
+  it("is a centred block by default", () => {
+    render(<SectionMessage message="Loading…" />);
+    expect(screen.getByRole("status")).not.toHaveClass("app-section-message--start");
+  });
+
+  it("can sit inline at the start of a dense section", () => {
+    render(<SectionMessage variant="error" align="start" message="Cannot load runs." />);
+    expect(screen.getByRole("alert")).toHaveClass("app-section-message--start");
+  });
+});
+
 describe("EmptyState", () => {
   it("shows the title, description and action", () => {
     render(<EmptyState title="No runs yet" description="Upload a run to start." action={<a href="/runs/new">New run</a>} />);
@@ -29,6 +41,23 @@ describe("EmptyState", () => {
     const { container } = render(<EmptyState title="Nothing here" />);
     expect(container.querySelector(".app-panel-message__description")).toBeNull();
     expect(container.querySelector(".app-panel-message__actions")).toBeNull();
+  });
+});
+
+describe("titleAs", () => {
+  it("keeps the title a paragraph by default", () => {
+    render(<EmptyState title="No runs yet" />);
+    expect(screen.queryByRole("heading")).toBeNull();
+  });
+
+  it("makes the EmptyState title a heading of the given level", () => {
+    render(<EmptyState title="No runs yet" titleAs="h2" />);
+    expect(screen.getByRole("heading", { level: 2, name: "No runs yet" })).toHaveClass("app-panel-message__title");
+  });
+
+  it("makes the PageError title a heading of the given level", () => {
+    render(<PageError title="Settings unavailable" message="Try again later." titleAs="h3" />);
+    expect(screen.getByRole("heading", { level: 3, name: "Settings unavailable" })).toBeInTheDocument();
   });
 });
 

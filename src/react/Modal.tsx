@@ -16,6 +16,8 @@ export interface ModalProps {
   footer?: ReactNode;
   /** Maximum width: sm 32rem, md 42rem (default), lg 56rem, xl 72rem. */
   size?: ModalSize;
+  /** center (default), or top: the panel sits near the top of the window, as a command palette does. */
+  placement?: "center" | "top";
   /** While true, the backdrop, Escape and the close button do nothing; use it while a save is running. */
   closeDisabled?: boolean;
   showCloseButton?: boolean;
@@ -73,6 +75,7 @@ function OpenModal({
   ariaLabel,
   footer,
   size = "md",
+  placement = "center",
   closeDisabled = false,
   showCloseButton = true,
   panelClassName,
@@ -144,7 +147,7 @@ function OpenModal({
       }}
     >
       <div className={join("app-modal__backdrop", backdropClassName)} aria-hidden />
-      <div className="app-modal__frame">
+      <div className={join("app-modal__frame", placement === "top" && "app-modal__frame--top")}>
         <div
           ref={panelRef}
           role="dialog"

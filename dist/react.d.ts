@@ -20,15 +20,20 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 declare function Button({ variant, loading, disabled, className, type, children, ...rest }: ButtonProps): react_jsx_runtime.JSX.Element;
 
+/** The element for an EmptyState or PageError title: a paragraph by default, or a heading that fits the page's outline. */
+type PanelTitleElement = "p" | "h2" | "h3" | "h4";
+
 interface EmptyStateProps {
     title: ReactNode;
     description?: ReactNode;
     /** Usually a Button or a link styled with buttonClassName(). */
     action?: ReactNode;
+    /** The title's element: p (default), or h2 to h4 when the empty state stands in for a section with a heading. */
+    titleAs?: PanelTitleElement;
     className?: string;
 }
 /** Stands in for a list or page that has nothing to show yet. */
-declare function EmptyState({ title, description, action, className }: EmptyStateProps): react_jsx_runtime.JSX.Element;
+declare function EmptyState({ title, description, action, titleAs: Title, className }: EmptyStateProps): react_jsx_runtime.JSX.Element;
 
 type ModalSize = "sm" | "md" | "lg" | "xl";
 interface ModalProps {
@@ -43,6 +48,8 @@ interface ModalProps {
     footer?: ReactNode;
     /** Maximum width: sm 32rem, md 42rem (default), lg 56rem, xl 72rem. */
     size?: ModalSize;
+    /** center (default), or top: the panel sits near the top of the window, as a command palette does. */
+    placement?: "center" | "top";
     /** While true, the backdrop, Escape and the close button do nothing; use it while a save is running. */
     closeDisabled?: boolean;
     showCloseButton?: boolean;
@@ -66,10 +73,12 @@ interface PageErrorProps {
     /** When given, shows a button that calls it. */
     onRetry?: () => void;
     retryLabel?: string;
+    /** The title's element: p (default), or h2 to h4 when the error stands in for a page or section with a heading. */
+    titleAs?: PanelTitleElement;
     className?: string;
 }
 /** Stands in for a page or panel that failed to load. Announced as an alert. */
-declare function PageError({ title, message, onRetry, retryLabel, className, }: PageErrorProps): react_jsx_runtime.JSX.Element;
+declare function PageError({ title, message, onRetry, retryLabel, titleAs: Title, className, }: PageErrorProps): react_jsx_runtime.JSX.Element;
 
 /**
  * The colour roles a component can take. Statuses mean something: success, danger, warning, info.
@@ -95,9 +104,11 @@ interface SectionMessageProps {
     message: ReactNode;
     /** loading is announced politely; error is announced at once and drawn in the danger colour. */
     variant?: "loading" | "error";
+    /** center (default): a padded, centred block. start: no padding, left-aligned, for a line inside a dense section. */
+    align?: "center" | "start";
     className?: string;
 }
 /** A short status line inside a section or tab, such as "Loading timeline…". */
-declare function SectionMessage({ message, variant, className }: SectionMessageProps): react_jsx_runtime.JSX.Element;
+declare function SectionMessage({ message, variant, align, className }: SectionMessageProps): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, Pill, type PillProps, SectionMessage, type SectionMessageProps, TONES, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, TONES, type Tone, buttonClassName, toneClassName };
