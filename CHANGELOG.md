@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- `DataTable`: a click anywhere in a sortable header cell sorts, not only on its label; the button inside keeps keyboard access and the sort fires once either way.
+
 ## 0.5.0
 
 - `Steps` takes `orientation="vertical"`. `SidePanel` takes `actions` (header controls) and `variant="inline"` (a card in the page flow). A `Button` with `aria-pressed="true"` takes the accent tint. Gaps Commander hit when it moved to `v0.4.0`.

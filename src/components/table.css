@@ -60,6 +60,12 @@
     padding-bottom: 0.5625rem;
   }
 
+  .app-table__cell--sortable {
+    cursor: pointer;
+  }
+  .app-table__cell--sortable:hover {
+    color: rgb(var(--app-text));
+  }
   .app-table__sort {
     display: inline-flex;
     align-items: center;

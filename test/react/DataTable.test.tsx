@@ -86,6 +86,34 @@ describe("DataTable sorting", () => {
   });
 });
 
+describe("DataTable sortable headers", () => {
+  it("sorts once from a click anywhere in the header cell, on its button, or Enter on the button", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <DataTable
+        label="Runs"
+        columns={COLUMNS}
+        rows={RUNS}
+        getRowKey={(r) => r.id}
+        sort={{ column: null, direction: "ascending", onChange }}
+      />,
+    );
+    const header = screen.getByRole("columnheader", { name: "Wells" });
+    expect(header).toHaveClass("app-table__cell--sortable");
+    await user.click(header);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    await user.click(within(header).getByRole("button"));
+    expect(onChange).toHaveBeenCalledTimes(2);
+    within(header).getByRole("button").focus();
+    await user.keyboard("{Enter}");
+    expect(onChange).toHaveBeenCalledTimes(3);
+    expect(onChange).toHaveBeenLastCalledWith("wells", "ascending");
+    await user.click(screen.getByRole("columnheader", { name: "Status" }));
+    expect(onChange).toHaveBeenCalledTimes(3);
+  });
+});
+
 describe("DataTable clickable rows", () => {
   function setup() {
     const user = userEvent.setup();
