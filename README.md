@@ -64,11 +64,25 @@ import { Button, buttonClassName } from "@eppicenter/ui/react";
 |---|---|
 | `Button` | Variants `primary` (default), `secondary`, `ghost` and `danger`. `loading` shows a spinner, disables the button and sets `aria-busy`. `type` defaults to `button`, so a button in a form does not submit it by accident. `className` is added after the button's own classes, and Tailwind utilities in it win. `buttonClassName(variant, { loading, className })` gives a link or other element the same look. |
 | `Modal` | A dialog rendered into `document.body`. Give it `title` (or `ariaLabel`), `footer` for its buttons, and `size` `sm`, `md` (default), `lg` or `xl`. It moves focus inside when it opens, keeps Tab inside, stops the page scrolling, and returns focus when it closes. The backdrop, Escape and the close button call `onClose`; `closeDisabled` turns all three off, for example while a save runs. When dialogs stack, only the top one answers Escape. It is not a native `<dialog>`, because content that a library portals to `document.body`, such as a dropdown, would sit underneath one. |
+| `Pill` | A small rounded label. `tone` (default `neutral`) picks its colours; `icon` goes before the label, at 12 px, hidden from screen readers. |
 | `EmptyState` | A card that stands in for an empty list or page: `title`, optional `description` and `action`. |
 | `PageError` | Like `EmptyState`, for a page that failed to load, announced as an alert. `onRetry` adds a "Try again" button; `retryLabel` changes its text. |
 | `SectionMessage` | One status line inside a section or tab. `variant="loading"` (default) is announced politely; `variant="error"` is an alert in the danger colour. |
 
 Every component takes `className` (`Modal` takes `panelClassName`, `contentClassName`, `titleClassName`, `overlayClassName` and `backdropClassName`), added after its own classes.
+
+### Tones
+
+A tone is a colour role, shared by every component with a `tone` prop: the statuses `success`, `danger`, `warning` and `info`; `neutral` for plain labels; and `category-1` to `category-6` for labels that sort without judging. `TONES` lists them and `toneClassName(tone)` gives the class. Each `.app-tone-*` class (in `components/tone.css`) sets four variables that a component's CSS reads:
+
+| Variable | Holds | Use |
+|---|---|---|
+| `--app-tone-text` | RGB triplet | words: `rgb(var(--app-tone-text))` |
+| `--app-tone-fill` | RGB triplet | dots, icons, solid accents |
+| `--app-tone-bg` | colour | the tint behind the words |
+| `--app-tone-border` | colour | the edge |
+
+The contrast test reads `tone.css` and checks each tone's text on its background, laid over the card, the page and the surface colour, in every theme.
 
 ## Themes
 

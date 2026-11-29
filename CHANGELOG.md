@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `Pill`, a status or category label with an optional icon, and tones: `TONES`, `Tone` and `toneClassName()` in React, and `.app-tone-*` classes in `components/tone.css` that set `--app-tone-text`, `--app-tone-fill`, `--app-tone-bg` and `--app-tone-border`. Later components with a `tone` prop use the same names. The contrast test reads `tone.css` directly.
 - `components.css` now imports one stylesheet per component from `src/components/`, so components can be added without editing a shared file. The CSS itself is unchanged. A test checks that every file there is imported and sits in the components layer.
 
 ## 0.3.0

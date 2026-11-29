@@ -1,0 +1,30 @@
+/* Pill: a small rounded label for a status or category, coloured by an .app-tone-* class. */
+
+@layer components {
+  .app-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    box-sizing: border-box;
+    padding: 0.125rem 0.5625rem;
+    border: 1px solid var(--app-tone-border, rgb(var(--app-border)));
+    border-radius: 999px;
+    background: var(--app-tone-bg, rgb(var(--app-surface)));
+    color: rgb(var(--app-tone-text, var(--app-text-muted)));
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .app-pill--with-icon {
+    padding-left: 0.4375rem;
+  }
+  .app-pill__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .app-pill__icon > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}

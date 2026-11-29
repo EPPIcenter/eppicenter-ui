@@ -93,3 +93,32 @@ for (const [name, tokens] of themes) {
     assert.deepEqual(failures, []);
   });
 }
+
+// Tones, read from the CSS that components use: each tone's text on its own background,
+// with that background laid over the card, the page and the surface colour.
+const toneCss = readFileSync(new URL("../src/components/tone.css", import.meta.url), "utf8");
+const tones = [...toneCss.matchAll(/\.app-tone-([\w-]+) \{([^}]*)\}/g)].map(([, tone, body]) => {
+  const text = body.match(/--app-tone-text: var\(--app-([\w-]+)\);/)[1];
+  const bg = body.match(/--app-tone-bg: rgb\(var\(--app-([\w-]+)\)(?: \/ ([\d.]+))?\);/);
+  return { tone, text, fill: bg[1], alpha: bg[2] ? Number(bg[2]) : 1 };
+});
+
+test("tone.css defines every tone", () => {
+  assert.deepEqual(
+    tones.map((t) => t.tone),
+    ["success", "danger", "warning", "info", "neutral", ...[1, 2, 3, 4, 5, 6].map((n) => `category-${n}`)],
+  );
+});
+
+for (const [name, tokens] of themes) {
+  test(`${name}: every tone's text meets WCAG AA on its background`, () => {
+    const failures = [];
+    for (const { tone, text, fill, alpha } of tones) {
+      for (const under of ["card", "bg", "surface"]) {
+        const ratio = contrast(tokens.get(text), over(tokens.get(fill), alpha, tokens.get(under)));
+        if (ratio < AA) failures.push(`${tone} over ${under}: ${ratio.toFixed(2)}`);
+      }
+    }
+    assert.deepEqual(failures, []);
+  });
+}

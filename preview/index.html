@@ -20,17 +20,6 @@
   .app-section-title { margin: 0 0 4px; }
   .muted { color: rgb(var(--app-text-muted)); margin: 0 0 10px; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-  .pill { padding: 1px 9px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 600; }
-  .ok { color: rgb(var(--app-success-text)); background: rgb(var(--app-trend-up) / 0.1); border-color: rgb(var(--app-trend-up) / 0.3); }
-  .fail { color: rgb(var(--app-danger-text)); background: rgb(var(--app-trend-down) / 0.1); border-color: rgb(var(--app-trend-down) / 0.3); }
-  .warn { color: rgb(var(--app-warning-text)); background: rgb(var(--app-standard) / 0.12); border-color: rgb(var(--app-standard) / 0.4); }
-  .info { color: rgb(var(--app-info-text)); background: rgb(var(--app-info) / 0.1); border-color: rgb(var(--app-info) / 0.3); }
-  .cat-1 { color: rgb(var(--app-category-1-text)); background: rgb(var(--app-category-1) / 0.12); border-color: rgb(var(--app-category-1) / 0.3); }
-  .cat-2 { color: rgb(var(--app-category-2-text)); background: rgb(var(--app-category-2) / 0.12); border-color: rgb(var(--app-category-2) / 0.3); }
-  .cat-3 { color: rgb(var(--app-category-3-text)); background: rgb(var(--app-category-3) / 0.12); border-color: rgb(var(--app-category-3) / 0.3); }
-  .cat-4 { color: rgb(var(--app-category-4-text)); background: rgb(var(--app-category-4) / 0.12); border-color: rgb(var(--app-category-4) / 0.3); }
-  .cat-5 { color: rgb(var(--app-category-5-text)); background: rgb(var(--app-category-5) / 0.12); border-color: rgb(var(--app-category-5) / 0.3); }
-  .cat-6 { color: rgb(var(--app-category-6-text)); background: rgb(var(--app-category-6) / 0.12); border-color: rgb(var(--app-category-6) / 0.3); }
   .nav { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: rgb(var(--app-accent-muted)); color: rgb(var(--app-accent-on-tint)); border-left: 2px solid rgb(var(--app-accent)); }
   .stack { display: grid; gap: 12px; margin-top: 12px; }
   .stack .app-panel-message { padding: 20px 16px; }
@@ -48,8 +37,8 @@
       <h2 class="app-section-title">Analysis of 2026-11-Run042</h2>
       <p class="muted">Launched by Rowan Vale · <span class="app-mono">0193a61f</span></p>
       <p style="margin:0">The Control check gave Fail. <a class="app-link" href="#">Review the Control check</a></p>
-      <div class="row"><span class="pill ok">Pass</span><span class="pill warn">Warn</span><span class="pill fail">Fail</span><span class="pill info">Info</span><span class="nav">Sequencing runs</span></div>
-      <div class="row"><span class="pill cat-1">Specimen</span><span class="pill cat-2">Study</span><span class="pill cat-3">Container</span><span class="pill cat-4">Subject</span><span class="pill cat-5">Control</span><span class="pill cat-6">Location</span></div>
+      <div class="row"><span class="app-pill app-tone-success">Pass</span><span class="app-pill app-tone-warning">Warn</span><span class="app-pill app-tone-danger">Fail</span><span class="app-pill app-tone-info">Info</span><span class="app-pill app-tone-neutral">Draft</span><span class="app-pill app-tone-warning app-pill--with-icon"><span class="app-pill__icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 3.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Held</span><span class="nav">Sequencing runs</span></div>
+      <div class="row"><span class="app-pill app-tone-category-1">Specimen</span><span class="app-pill app-tone-category-2">Study</span><span class="app-pill app-tone-category-3">Container</span><span class="app-pill app-tone-category-4">Subject</span><span class="app-pill app-tone-category-5">Control</span><span class="app-pill app-tone-category-6">Location</span></div>
       <div class="row"><button class="app-button app-button--primary" type="button">Register</button><button class="app-button app-button--secondary" type="button">Re-run</button><button class="app-button app-button--ghost" type="button">Skip</button><button class="app-button app-button--danger" type="button">Delete</button></div>
       <div class="row"><input class="form-input" value="Reason typed here"></div>
       <div class="surface muted" style="margin-bottom:0">Muted text on the surface colour</div>

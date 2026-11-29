@@ -235,10 +235,37 @@ function PageError({
   ] });
 }
 
+// src/react/tone.ts
+var TONES = [
+  "success",
+  "danger",
+  "warning",
+  "info",
+  "neutral",
+  "category-1",
+  "category-2",
+  "category-3",
+  "category-4",
+  "category-5",
+  "category-6"
+];
+function toneClassName(tone) {
+  return `app-tone-${tone}`;
+}
+
+// src/react/Pill.tsx
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+function Pill({ tone = "neutral", icon, className, children, ...rest }) {
+  return /* @__PURE__ */ jsxs5("span", { className: join("app-pill", toneClassName(tone), icon != null && "app-pill--with-icon", className), ...rest, children: [
+    icon != null && /* @__PURE__ */ jsx5("span", { className: "app-pill__icon", "aria-hidden": "true", children: icon }),
+    children
+  ] });
+}
+
 // src/react/SectionMessage.tsx
-import { jsx as jsx5 } from "react/jsx-runtime";
+import { jsx as jsx6 } from "react/jsx-runtime";
 function SectionMessage({ message, variant = "loading", className }) {
-  return /* @__PURE__ */ jsx5(
+  return /* @__PURE__ */ jsx6(
     "div",
     {
       role: variant === "error" ? "alert" : "status",
@@ -253,6 +280,9 @@ export {
   EmptyState,
   Modal,
   PageError,
+  Pill,
   SectionMessage,
-  buttonClassName
+  TONES,
+  buttonClassName,
+  toneClassName
 };
