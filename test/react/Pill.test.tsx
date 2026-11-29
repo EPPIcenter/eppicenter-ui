@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 import { Pill, TONES, toneClassName } from "../../src/react";
 
 describe("Pill", () => {
@@ -38,6 +39,34 @@ describe("Pill", () => {
     const pill = screen.getByText("Pass");
     expect(pill).toHaveAttribute("title", "All checks passed");
     expect(pill).toHaveClass("app-tone-success", "ml-2");
+  });
+});
+
+describe("removable Pill", () => {
+  it("has no remove button unless given onRemove", () => {
+    render(<Pill>northmere</Pill>);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("adds a labelled remove button that calls onRemove", async () => {
+    const user = userEvent.setup();
+    const onRemove = vi.fn();
+    render(
+      <Pill tone="category-2" onRemove={onRemove} removeLabel="Remove tag northmere">
+        northmere
+      </Pill>,
+    );
+    const pill = screen.getByText("northmere").closest(".app-pill");
+    expect(pill).toHaveClass("app-pill--removable");
+    await user.click(screen.getByText("northmere"));
+    expect(onRemove).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Remove tag northmere" }));
+    expect(onRemove).toHaveBeenCalledOnce();
+  });
+
+  it("labels the remove button Remove when not told otherwise", () => {
+    render(<Pill onRemove={vi.fn()}>Draft</Pill>);
+    expect(screen.getByRole("button", { name: "Remove" })).toHaveAttribute("type", "button");
   });
 });
 

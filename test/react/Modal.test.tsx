@@ -54,6 +54,20 @@ describe("Modal", () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 
+  it("tells onClose which way the dialog was closed", async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(
+      <Modal isOpen onClose={onClose} title="Search">
+        Body
+      </Modal>,
+    );
+    await user.keyboard("{Escape}");
+    await user.click(backdrops()[0]);
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose.mock.calls).toEqual([["escape"], ["backdrop"], ["close-button"]]);
+  });
+
   it("ignores all three while closeDisabled", async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();

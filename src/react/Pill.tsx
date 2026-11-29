@@ -7,19 +7,39 @@ export interface PillProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: Tone;
   /** Shown before the label, at 12 px; hidden from screen readers, so the label must say everything. */
   icon?: ReactNode;
+  /** Adds a remove button after the label, for a tag the user can take off. */
+  onRemove?: () => void;
+  /** Accessible name of the remove button; name the thing removed, such as "Remove tag northmere". Defaults to "Remove". */
+  removeLabel?: string;
   children: ReactNode;
 }
 
 /** A small rounded label for a status (Pass, Held, Fail) or a category (Specimen, Study). */
-export function Pill({ tone = "neutral", icon, className, children, ...rest }: PillProps) {
+export function Pill({ tone = "neutral", icon, onRemove, removeLabel = "Remove", className, children, ...rest }: PillProps) {
   return (
-    <span className={join("app-pill", toneClassName(tone), icon != null && "app-pill--with-icon", className)} {...rest}>
+    <span
+      className={join(
+        "app-pill",
+        toneClassName(tone),
+        icon != null && "app-pill--with-icon",
+        onRemove && "app-pill--removable",
+        className,
+      )}
+      {...rest}
+    >
       {icon != null && (
         <span className="app-pill__icon" aria-hidden="true">
           {icon}
         </span>
       )}
       {children}
+      {onRemove && (
+        <button type="button" className="app-pill__remove" aria-label={removeLabel} onClick={onRemove}>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+            <path d="M3 3l6 6M9 3L3 9" />
+          </svg>
+        </button>
+      )}
     </span>
   );
 }
