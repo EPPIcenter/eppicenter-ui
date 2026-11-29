@@ -1,5 +1,5 @@
 import * as react_jsx_runtime from 'react/jsx-runtime';
-import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, Key, OlHTMLAttributes } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, Key, MouseEventHandler, OlHTMLAttributes } from 'react';
 
 /** The element for a component's title (EmptyState, PageError, Banner, SidePanel): a heading that fits the page's outline, or a paragraph. */
 type PanelTitleElement = "p" | "h2" | "h3" | "h4";
@@ -242,6 +242,58 @@ interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
  */
 declare function SidePanel({ title, titleAs: Title, eyebrow, onClose, closeLabel, footer, className, children, ...rest }: SidePanelProps): react_jsx_runtime.JSX.Element;
 
+interface SidebarItem {
+    label: string;
+    /** Distinguishes items with the same label; defaults to the label. */
+    key?: string;
+    /** 16 px icon before the label, hidden from screen readers. */
+    icon?: ReactNode;
+    /** A link. Drawn with renderLink unless external. */
+    href?: string;
+    /** Opens href in a new tab with a plain <a>, bypassing renderLink. */
+    external?: boolean;
+    /** An action instead of a link, such as "Start tutorial". */
+    onClick?: () => void;
+    /** The app decides which item matches the current page. */
+    active?: boolean;
+    /** Makes the item a group that opens and closes. A group with an active child starts open. */
+    children?: ReadonlyArray<SidebarItem>;
+}
+interface SidebarSection {
+    title?: string;
+    items: ReadonlyArray<SidebarItem>;
+}
+/** What renderLink receives; spread everything but href onto the app's link component. */
+interface SidebarLinkProps {
+    href: string;
+    className: string;
+    "aria-current"?: "page";
+    onClick?: MouseEventHandler<HTMLAnchorElement>;
+    children: ReactNode;
+}
+interface SidebarProps {
+    sections: ReadonlyArray<SidebarSection>;
+    /** Accessible name of the navigation, such as "Main". */
+    label: string;
+    /** Top of the sidebar, usually the app's logo link (and a close button for a mobile drawer). */
+    header?: ReactNode;
+    /** Between the header and the sections, such as a search button. */
+    beforeNav?: ReactNode;
+    /** Bottom of the sidebar, such as the signed-in user or the EPPIcenter logo. */
+    footer?: ReactNode;
+    /** Draws internal links, so an app can use its router's Link. Defaults to a plain <a>. */
+    renderLink?: (props: SidebarLinkProps) => ReactNode;
+    /** Called after any link or action is used, for example to close a mobile drawer. */
+    onNavigate?: () => void;
+    className?: string;
+}
+/**
+ * The app's side navigation: a header, titled sections of links, actions and groups, and a footer.
+ * It knows nothing about routing; the app marks which item is active and may supply its own link component.
+ * Size and position it from the app's layout; it fills the height it is given and scrolls its sections.
+ */
+declare function Sidebar({ sections, label, header, beforeNav, footer, renderLink, onNavigate, className, }: SidebarProps): react_jsx_runtime.JSX.Element;
+
 interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"> {
     /** The name of each step, in order. */
     steps: readonly ReactNode[];
@@ -280,4 +332,4 @@ interface TabsProps<T extends string = string> {
  */
 declare function Tabs<T extends string>({ tabs, value, onChange, label, children, className, panelClassName, }: TabsProps<T>): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };

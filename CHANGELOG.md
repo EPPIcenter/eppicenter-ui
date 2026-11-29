@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `Sidebar`, the side navigation frame from sampledb3 and the mockup: header, optional search slot, titled sections of links, actions, external links and collapsible groups, edge fades when it scrolls, and a footer. It is router-agnostic (`active` per item, optional `renderLink`) and leaves positioning and any mobile drawer to the app.
 - Add `DataTable`: columns with optional renderers, end alignment and wrapping; a controlled sort shown with `aria-sort` and header buttons; keyboard-reachable clickable rows that leave inner buttons and links alone; normal and compact density; an empty row. Sorting, filtering, paging and loading stay with the app.
 
 ## 0.4.0

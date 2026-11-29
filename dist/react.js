@@ -523,18 +523,180 @@ function SidePanel({
   ] });
 }
 
+// src/react/Sidebar.tsx
+import {
+  useCallback,
+  useId as useId4,
+  useLayoutEffect,
+  useRef as useRef4,
+  useState as useState3
+} from "react";
+import { Fragment as Fragment2, jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+function Sidebar({
+  sections,
+  label,
+  header,
+  beforeNav,
+  footer,
+  renderLink = (props) => /* @__PURE__ */ jsx12(PlainLink, { ...props }),
+  onNavigate,
+  className
+}) {
+  const baseId = useId4();
+  const [toggled, setToggled] = useState3({});
+  const { navRef, fadeTop, fadeBottom } = useScrollFades();
+  const renderItem = (item, path, sub) => {
+    const key = `${path}/${item.key ?? item.label}`;
+    const icon = item.icon != null && /* @__PURE__ */ jsx12("span", { className: "app-sidebar__icon", "aria-hidden": "true", children: item.icon });
+    const text = /* @__PURE__ */ jsx12("span", { className: "app-sidebar__text", children: item.label });
+    if (item.children && item.children.length > 0) {
+      const childActive = item.children.some(isActiveDeep);
+      const open = toggled[key] ?? childActive;
+      const groupId = `${baseId}-group-${key.replace(/[^\w-]/g, "_")}`;
+      return /* @__PURE__ */ jsxs10("li", { children: [
+        /* @__PURE__ */ jsxs10(
+          "button",
+          {
+            type: "button",
+            "aria-expanded": open,
+            "aria-controls": groupId,
+            className: join("app-sidebar__link", childActive && "app-sidebar__link--active", sub && "app-sidebar__link--sub"),
+            onClick: () => setToggled((prev) => ({ ...prev, [key]: !open })),
+            children: [
+              icon,
+              text,
+              /* @__PURE__ */ jsx12(
+                "svg",
+                {
+                  className: join("app-sidebar__chevron", open && "app-sidebar__chevron--open"),
+                  viewBox: "0 0 16 16",
+                  fill: "none",
+                  stroke: "currentColor",
+                  strokeWidth: "1.75",
+                  strokeLinecap: "round",
+                  strokeLinejoin: "round",
+                  "aria-hidden": "true",
+                  children: /* @__PURE__ */ jsx12("path", { d: "M4 6l4 4 4-4" })
+                }
+              )
+            ]
+          }
+        ),
+        open && /* @__PURE__ */ jsx12("ul", { id: groupId, className: "app-sidebar__children", children: item.children.map((child) => renderItem(child, key, true)) })
+      ] }, key);
+    }
+    const className2 = join("app-sidebar__link", item.active && "app-sidebar__link--active", sub && "app-sidebar__link--sub");
+    if (item.href != null) {
+      const current = item.active ? "page" : void 0;
+      return /* @__PURE__ */ jsx12("li", { children: item.external ? /* @__PURE__ */ jsxs10(
+        "a",
+        {
+          href: item.href,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          className: className2,
+          "aria-current": current,
+          onClick: onNavigate,
+          children: [
+            icon,
+            text
+          ]
+        }
+      ) : renderLink({
+        href: item.href,
+        className: className2,
+        "aria-current": current,
+        onClick: onNavigate,
+        children: /* @__PURE__ */ jsxs10(Fragment2, { children: [
+          icon,
+          text
+        ] })
+      }) }, key);
+    }
+    if (item.onClick) {
+      const onClick = item.onClick;
+      return /* @__PURE__ */ jsx12("li", { children: /* @__PURE__ */ jsxs10(
+        "button",
+        {
+          type: "button",
+          className: className2,
+          onClick: () => {
+            onClick();
+            onNavigate?.();
+          },
+          children: [
+            icon,
+            text
+          ]
+        }
+      ) }, key);
+    }
+    return null;
+  };
+  return /* @__PURE__ */ jsxs10("aside", { className: join("app-sidebar", className), children: [
+    header != null && /* @__PURE__ */ jsx12("div", { className: "app-sidebar__header", children: header }),
+    /* @__PURE__ */ jsxs10("div", { className: "app-sidebar__nav-wrap", children: [
+      /* @__PURE__ */ jsx12("div", { className: join("app-sidebar__fade app-sidebar__fade--top", fadeTop && "app-sidebar__fade--visible"), "aria-hidden": "true" }),
+      /* @__PURE__ */ jsxs10("nav", { ref: navRef, className: "app-sidebar__nav", "aria-label": label, children: [
+        beforeNav,
+        sections.map((section, index) => {
+          const titleId = `${baseId}-section-${index}`;
+          return /* @__PURE__ */ jsxs10("div", { className: "app-sidebar__section", children: [
+            section.title && /* @__PURE__ */ jsx12("div", { id: titleId, className: "app-sidebar__section-title", children: section.title }),
+            /* @__PURE__ */ jsx12("ul", { className: "app-sidebar__list", "aria-labelledby": section.title ? titleId : void 0, children: section.items.map((item) => renderItem(item, String(index), false)) })
+          ] }, section.title ?? index);
+        })
+      ] }),
+      /* @__PURE__ */ jsx12("div", { className: join("app-sidebar__fade app-sidebar__fade--bottom", fadeBottom && "app-sidebar__fade--visible"), "aria-hidden": "true" })
+    ] }),
+    footer != null && /* @__PURE__ */ jsx12("div", { className: "app-sidebar__footer", children: footer })
+  ] });
+}
+function PlainLink({ href, children, ...rest }) {
+  return /* @__PURE__ */ jsx12("a", { href, ...rest, children });
+}
+function isActiveDeep(item) {
+  return Boolean(item.active || item.children?.some(isActiveDeep));
+}
+function useScrollFades() {
+  const navRef = useRef4(null);
+  const [fadeTop, setFadeTop] = useState3(false);
+  const [fadeBottom, setFadeBottom] = useState3(false);
+  const update = useCallback(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const { scrollTop, scrollHeight, clientHeight } = el;
+    setFadeTop(scrollTop > 1);
+    setFadeBottom(scrollTop + clientHeight < scrollHeight - 1);
+  }, []);
+  useLayoutEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [update]);
+  useLayoutEffect(update);
+  return { navRef, fadeTop, fadeBottom };
+}
+
 // src/react/Steps.tsx
-import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
 function Steps({ steps, current, className, "aria-label": ariaLabel = "Progress", ...rest }) {
-  return /* @__PURE__ */ jsx12("ol", { "aria-label": ariaLabel, className: join("app-steps", className), ...rest, children: steps.map((label, index) => {
+  return /* @__PURE__ */ jsx13("ol", { "aria-label": ariaLabel, className: join("app-steps", className), ...rest, children: steps.map((label, index) => {
     const state = index < current ? "done" : index === current ? "current" : "upcoming";
     return (
       // Steps are positional and never reorder, so the index is a stable key.
-      /* @__PURE__ */ jsxs10("li", { className: `app-steps__step app-steps__step--${state}`, "aria-current": state === "current" ? "step" : void 0, children: [
-        /* @__PURE__ */ jsx12("span", { className: "app-steps__marker", "aria-hidden": "true", children: state === "done" ? /* @__PURE__ */ jsx12(Check, {}) : index + 1 }),
-        /* @__PURE__ */ jsxs10("span", { className: "app-steps__text", children: [
-          /* @__PURE__ */ jsx12("span", { className: "app-steps__state", children: stateLabel(state, index) }),
-          /* @__PURE__ */ jsx12("span", { className: "app-steps__label", children: label })
+      /* @__PURE__ */ jsxs11("li", { className: `app-steps__step app-steps__step--${state}`, "aria-current": state === "current" ? "step" : void 0, children: [
+        /* @__PURE__ */ jsx13("span", { className: "app-steps__marker", "aria-hidden": "true", children: state === "done" ? /* @__PURE__ */ jsx13(Check, {}) : index + 1 }),
+        /* @__PURE__ */ jsxs11("span", { className: "app-steps__text", children: [
+          /* @__PURE__ */ jsx13("span", { className: "app-steps__state", children: stateLabel(state, index) }),
+          /* @__PURE__ */ jsx13("span", { className: "app-steps__label", children: label })
         ] })
       ] }, index)
     );
@@ -546,12 +708,12 @@ function stateLabel(state, index) {
   return `Step ${index + 1}`;
 }
 function Check() {
-  return /* @__PURE__ */ jsx12("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ jsx12("path", { d: "M5 13l4 4L19 7" }) });
+  return /* @__PURE__ */ jsx13("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ jsx13("path", { d: "M5 13l4 4L19 7" }) });
 }
 
 // src/react/Tabs.tsx
-import { useId as useId4, useRef as useRef4 } from "react";
-import { jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+import { useId as useId5, useRef as useRef5 } from "react";
+import { jsx as jsx14, jsxs as jsxs12 } from "react/jsx-runtime";
 function Tabs({
   tabs,
   value,
@@ -561,8 +723,8 @@ function Tabs({
   className,
   panelClassName
 }) {
-  const baseId = useId4();
-  const listRef = useRef4(null);
+  const baseId = useId5();
+  const listRef = useRef5(null);
   const hasPanel = children !== void 0 && children !== null;
   const tabId = (v) => `${baseId}-tab-${v}`;
   const panelId = `${baseId}-panel`;
@@ -586,10 +748,10 @@ function Tabs({
     event.preventDefault();
     select(move());
   };
-  return /* @__PURE__ */ jsxs11("div", { className: join("app-tabs", className), children: [
-    /* @__PURE__ */ jsx13("div", { ref: listRef, role: "tablist", "aria-label": label, className: "app-tabs__list", onKeyDown, children: tabs.map((t) => {
+  return /* @__PURE__ */ jsxs12("div", { className: join("app-tabs", className), children: [
+    /* @__PURE__ */ jsx14("div", { ref: listRef, role: "tablist", "aria-label": label, className: "app-tabs__list", onKeyDown, children: tabs.map((t) => {
       const selected = t.value === value;
-      return /* @__PURE__ */ jsxs11(
+      return /* @__PURE__ */ jsxs12(
         "button",
         {
           id: tabId(t.value),
@@ -603,14 +765,14 @@ function Tabs({
           onClick: () => onChange(t.value),
           children: [
             t.label,
-            t.count != null && /* @__PURE__ */ jsx13("span", { className: "app-tabs__count", children: t.count }),
+            t.count != null && /* @__PURE__ */ jsx14("span", { className: "app-tabs__count", children: t.count }),
             t.badge
           ]
         },
         t.value
       );
     }) }),
-    hasPanel && /* @__PURE__ */ jsx13(
+    hasPanel && /* @__PURE__ */ jsx14(
       "div",
       {
         id: panelId,
@@ -636,6 +798,7 @@ export {
   SectionMessage,
   SegmentedControl,
   SidePanel,
+  Sidebar,
   Steps,
   TONES,
   Tabs,
