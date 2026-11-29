@@ -44,6 +44,19 @@
       <div class="surface muted" style="margin-bottom:0">Muted text on the surface colour</div>
     </div>
     <div class="stack">
+      <section class="app-banner app-tone-warning" aria-labelledby="b1">
+        <span class="app-banner__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+        <div class="app-banner__body"><h2 class="app-banner__title" id="b1">Held for review</h2><div class="app-banner__text">The Control check gave Fail, so the PMO is not registered.</div></div>
+        <div class="app-banner__actions"><button class="app-button app-button--primary" type="button">Override and register</button></div>
+      </section>
+      <section class="app-banner app-tone-danger" aria-labelledby="b2">
+        <div class="app-banner__body"><h2 class="app-banner__title" id="b2">4 errors must be fixed</h2><div class="app-banner__text">Correct the rows in the plate map and attach it again.</div></div>
+      </section>
+      <ol class="app-steps app-card" style="padding:12px 16px" aria-label="Progress">
+        <li class="app-steps__step app-steps__step--done"><span class="app-steps__marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="app-steps__text"><span class="app-steps__state">Done</span><span class="app-steps__label">Files</span></span></li>
+        <li class="app-steps__step app-steps__step--current" aria-current="step"><span class="app-steps__marker" aria-hidden="true">2</span><span class="app-steps__text"><span class="app-steps__state">Current step</span><span class="app-steps__label">Preflight</span></span></li>
+        <li class="app-steps__step app-steps__step--upcoming"><span class="app-steps__marker" aria-hidden="true">3</span><span class="app-steps__text"><span class="app-steps__state">Step 3</span><span class="app-steps__label">Upload</span></span></li>
+      </ol>
       <div class="app-modal__panel" role="dialog" aria-label="Sample dialog">
         <div class="app-modal__content">
           <div class="app-modal__header">

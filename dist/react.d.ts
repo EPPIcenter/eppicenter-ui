@@ -1,5 +1,35 @@
 import * as react_jsx_runtime from 'react/jsx-runtime';
-import { ButtonHTMLAttributes, ReactNode, HTMLAttributes } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, OlHTMLAttributes } from 'react';
+
+/**
+ * The colour roles a component can take. Statuses mean something: success, danger, warning, info.
+ * neutral is for plain labels. The categories sort things without judging them (entity types, groups);
+ * use them in order so that six labels never share a hue.
+ */
+declare const TONES: readonly ["success", "danger", "warning", "info", "neutral", "category-1", "category-2", "category-3", "category-4", "category-5", "category-6"];
+type Tone = (typeof TONES)[number];
+/** The class that gives an element a tone's --app-tone-* variables (see components/tone.css). */
+declare function toneClassName(tone: Tone): string;
+
+interface BannerProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+    /** Defaults to info. */
+    tone?: Tone;
+    /** What state something is in, in a few words. Names the banner for screen readers. */
+    title: ReactNode;
+    /** The heading element for the title. Defaults to h2. */
+    titleAs?: "h2" | "h3" | "h4" | "p";
+    /** Shown in a circle before the text, hidden from screen readers. */
+    icon?: ReactNode;
+    /** Buttons for what to do next, shown at the end (they wrap below the text when space runs out). */
+    actions?: ReactNode;
+    /** Why, and what happens next. */
+    children?: ReactNode;
+}
+/**
+ * A prominent message at the top of a page or section: the state something is in, why, and what to do.
+ * Use SectionMessage for a quiet status line instead.
+ */
+declare function Banner({ tone, title, titleAs: Title, icon, actions, className, children, ...rest }: BannerProps): react_jsx_runtime.JSX.Element;
 
 declare const BUTTON_VARIANTS: readonly ["primary", "secondary", "ghost", "danger"];
 /**
@@ -80,16 +110,6 @@ interface PageErrorProps {
 /** Stands in for a page or panel that failed to load. Announced as an alert. */
 declare function PageError({ title, message, onRetry, retryLabel, titleAs: Title, className, }: PageErrorProps): react_jsx_runtime.JSX.Element;
 
-/**
- * The colour roles a component can take. Statuses mean something: success, danger, warning, info.
- * neutral is for plain labels. The categories sort things without judging them (entity types, groups);
- * use them in order so that six labels never share a hue.
- */
-declare const TONES: readonly ["success", "danger", "warning", "info", "neutral", "category-1", "category-2", "category-3", "category-4", "category-5", "category-6"];
-type Tone = (typeof TONES)[number];
-/** The class that gives an element a tone's --app-tone-* variables (see components/tone.css). */
-declare function toneClassName(tone: Tone): string;
-
 interface PillProps extends HTMLAttributes<HTMLSpanElement> {
     /** Defaults to neutral. */
     tone?: Tone;
@@ -111,4 +131,16 @@ interface SectionMessageProps {
 /** A short status line inside a section or tab, such as "Loading timeline…". */
 declare function SectionMessage({ message, variant, align, className }: SectionMessageProps): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, TONES, type Tone, buttonClassName, toneClassName };
+interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"> {
+    /** The name of each step, in order. */
+    steps: readonly ReactNode[];
+    /** Index of the current step. Steps before it are done. Pass steps.length when every step is done. */
+    current: number;
+}
+/**
+ * Where a multi-step task stands: done steps, the current one, and those to come.
+ * Each step says its state in words, so it never depends on colour.
+ */
+declare function Steps({ steps, current, className, "aria-label": ariaLabel, ...rest }: StepsProps): react_jsx_runtime.JSX.Element;
+
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, Steps, type StepsProps, TONES, type Tone, buttonClassName, toneClassName };
