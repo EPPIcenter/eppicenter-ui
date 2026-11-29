@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent, type Key, type MouseEvent, type ReactNode } from "react";
 import { join } from "./classes";
+import { toneClassName, type Tone } from "./tone";
 
 export type SortDirection = "ascending" | "descending";
 
@@ -38,6 +39,14 @@ export interface DataTableProps<T> {
   onRowClick?: (row: T) => void;
   /** Shown across all columns when there are no rows. */
   empty?: ReactNode;
+  /** The row whose details are open elsewhere, such as in a SidePanel: marked with aria-current and an accent bar. */
+  selectedRowKey?: Key;
+  /** Tints a row with a tone's background, such as danger for a failing control. Return undefined for no tint. */
+  getRowTone?: (row: T) => Tone | undefined;
+  /** Extra classes for a row. */
+  getRowClassName?: (row: T) => string | undefined;
+  /** Accessible name for a row, when its cells alone do not name it well. */
+  getRowAriaLabel?: (row: T) => string | undefined;
   className?: string;
 }
 
@@ -57,6 +66,10 @@ export function DataTable<T>({
   sort,
   onRowClick,
   empty = "No rows",
+  selectedRowKey,
+  getRowTone,
+  getRowClassName,
+  getRowAriaLabel,
   className,
 }: DataTableProps<T>) {
   const bodyRef = useRef<HTMLTableSectionElement>(null);
@@ -138,21 +151,36 @@ export function DataTable<T>({
               </td>
             </tr>
           ) : (
-            rows.map((row, index) => (
-              <tr
-                key={getRowKey(row)}
-                className={onRowClick ? "app-table__row--clickable" : undefined}
-                tabIndex={onRowClick ? (index === tabbable ? 0 : -1) : undefined}
-                onClick={onRowClick ? (event) => onRowMouseClick(event, row, index) : undefined}
-                onKeyDown={onRowClick ? (event) => onRowKeyDown(event, row, index) : undefined}
-              >
-                {columns.map((column) => (
-                  <td key={column.key} className={cellClass(column)}>
-                    {column.cell ? column.cell(row) : display((row as Record<string, unknown>)[column.key])}
-                  </td>
-                ))}
-              </tr>
-            ))
+            rows.map((row, index) => {
+              const key = getRowKey(row);
+              const selected = selectedRowKey !== undefined && key === selectedRowKey;
+              const tone = getRowTone?.(row);
+              return (
+                <tr
+                  key={key}
+                  aria-current={selected ? "true" : undefined}
+                  aria-label={getRowAriaLabel?.(row)}
+                  className={
+                    join(
+                      onRowClick && "app-table__row--clickable",
+                      selected && "app-table__row--selected",
+                      tone && "app-table__row--toned",
+                      tone && toneClassName(tone),
+                      getRowClassName?.(row),
+                    ) || undefined
+                  }
+                  tabIndex={onRowClick ? (index === tabbable ? 0 : -1) : undefined}
+                  onClick={onRowClick ? (event) => onRowMouseClick(event, row, index) : undefined}
+                  onKeyDown={onRowClick ? (event) => onRowKeyDown(event, row, index) : undefined}
+                >
+                  {columns.map((column) => (
+                    <td key={column.key} className={cellClass(column)}>
+                      {column.cell ? column.cell(row) : display((row as Record<string, unknown>)[column.key])}
+                    </td>
+                  ))}
+                </tr>
+              );
+            })
           )}
         </tbody>
       </table>

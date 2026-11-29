@@ -174,3 +174,34 @@ describe("DataTable clickable rows", () => {
     expect(rows()[0]).not.toHaveAttribute("tabindex");
   });
 });
+
+describe("DataTable row options", () => {
+  it("marks the selected row as current", () => {
+    render(<DataTable label="Runs" columns={COLUMNS} rows={RUNS} getRowKey={(r) => r.id} selectedRowKey="r2" />);
+    expect(rows()[1]).toHaveAttribute("aria-current", "true");
+    expect(rows()[1]).toHaveClass("app-table__row--selected");
+    expect(rows()[0]).not.toHaveAttribute("aria-current");
+  });
+
+  it("tints a row with a tone, and adds the caller's row classes", () => {
+    render(
+      <DataTable
+        label="Runs"
+        columns={COLUMNS}
+        rows={RUNS}
+        getRowKey={(r) => r.id}
+        getRowTone={(r) => (r.status === "fail" ? "danger" : undefined)}
+        getRowClassName={(r) => (r.wells === 0 ? "is-empty" : undefined)}
+      />,
+    );
+    expect(rows()[0]).toHaveClass("app-table__row--toned", "app-tone-danger");
+    expect(rows()[2]).not.toHaveClass("app-table__row--toned");
+    expect(rows()[1]).toHaveClass("is-empty");
+  });
+
+  it("names rows with getRowAriaLabel", () => {
+    render(<DataTable label="Runs" columns={COLUMNS} rows={RUNS} getRowKey={(r) => r.id} getRowAriaLabel={(r) => `Run ${r.name}`} />);
+    expect(screen.getByRole("row", { name: "Run Run043" })).toBe(rows()[1]);
+  });
+});
+

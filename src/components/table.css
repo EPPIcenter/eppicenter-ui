@@ -110,6 +110,20 @@
     outline-offset: -2px;
   }
 
+  /* The row whose details are open elsewhere: surface colour (a tested pair with body text) and an accent bar. */
+  .app-table__row--selected,
+  .app-table__row--selected:hover {
+    background: rgb(var(--app-surface));
+  }
+  .app-table__row--selected > td:first-child {
+    box-shadow: inset 3px 0 0 rgb(var(--app-accent));
+  }
+  /* A row tinted by a tone (getRowTone); body text on every tone background is contrast-tested. */
+  .app-table__row--toned,
+  .app-table__row--toned.app-table__row--clickable:hover {
+    background: var(--app-tone-bg);
+  }
+
   .app-table__empty {
     padding: 2rem 1.5rem;
     text-align: center;

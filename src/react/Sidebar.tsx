@@ -95,8 +95,19 @@ export function Sidebar({
     const text = (
       <>
         <span className="app-sidebar__text">{item.label}</span>
-        {item.count != null && <span className="app-sidebar__count">{item.count}</span>}
-        {item.badge}
+        {/* The spaces keep the accessible name readable ("Proposals 3"); flex layout ignores them. */}
+        {item.count != null && (
+          <>
+            {" "}
+            <span className="app-sidebar__count">{item.count}</span>
+          </>
+        )}
+        {item.badge != null && (
+          <>
+            {" "}
+            {item.badge}
+          </>
+        )}
       </>
     );
 

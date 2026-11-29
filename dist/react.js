@@ -142,6 +142,10 @@ function DataTable({
   sort,
   onRowClick,
   empty = "No rows",
+  selectedRowKey,
+  getRowTone,
+  getRowClassName,
+  getRowAriaLabel,
   className
 }) {
   const bodyRef = useRef(null);
@@ -194,17 +198,30 @@ function DataTable({
         column.key
       );
     }) }) }),
-    /* @__PURE__ */ jsx4("tbody", { ref: bodyRef, children: rows.length === 0 ? /* @__PURE__ */ jsx4("tr", { children: /* @__PURE__ */ jsx4("td", { colSpan: columns.length, className: "app-table__cell app-table__empty", children: empty }) }) : rows.map((row, index) => /* @__PURE__ */ jsx4(
-      "tr",
-      {
-        className: onRowClick ? "app-table__row--clickable" : void 0,
-        tabIndex: onRowClick ? index === tabbable ? 0 : -1 : void 0,
-        onClick: onRowClick ? (event) => onRowMouseClick(event, row, index) : void 0,
-        onKeyDown: onRowClick ? (event) => onRowKeyDown(event, row, index) : void 0,
-        children: columns.map((column) => /* @__PURE__ */ jsx4("td", { className: cellClass(column), children: column.cell ? column.cell(row) : display(row[column.key]) }, column.key))
-      },
-      getRowKey(row)
-    )) })
+    /* @__PURE__ */ jsx4("tbody", { ref: bodyRef, children: rows.length === 0 ? /* @__PURE__ */ jsx4("tr", { children: /* @__PURE__ */ jsx4("td", { colSpan: columns.length, className: "app-table__cell app-table__empty", children: empty }) }) : rows.map((row, index) => {
+      const key = getRowKey(row);
+      const selected = selectedRowKey !== void 0 && key === selectedRowKey;
+      const tone = getRowTone?.(row);
+      return /* @__PURE__ */ jsx4(
+        "tr",
+        {
+          "aria-current": selected ? "true" : void 0,
+          "aria-label": getRowAriaLabel?.(row),
+          className: join(
+            onRowClick && "app-table__row--clickable",
+            selected && "app-table__row--selected",
+            tone && "app-table__row--toned",
+            tone && toneClassName(tone),
+            getRowClassName?.(row)
+          ) || void 0,
+          tabIndex: onRowClick ? index === tabbable ? 0 : -1 : void 0,
+          onClick: onRowClick ? (event) => onRowMouseClick(event, row, index) : void 0,
+          onKeyDown: onRowClick ? (event) => onRowKeyDown(event, row, index) : void 0,
+          children: columns.map((column) => /* @__PURE__ */ jsx4("td", { className: cellClass(column), children: column.cell ? column.cell(row) : display(row[column.key]) }, column.key))
+        },
+        key
+      );
+    }) })
   ] }) });
 }
 function display(value) {
@@ -601,8 +618,14 @@ function Sidebar({
     const icon = item.icon != null && /* @__PURE__ */ jsx13("span", { className: "app-sidebar__icon", "aria-hidden": "true", children: item.icon });
     const text = /* @__PURE__ */ jsxs11(Fragment2, { children: [
       /* @__PURE__ */ jsx13("span", { className: "app-sidebar__text", children: item.label }),
-      item.count != null && /* @__PURE__ */ jsx13("span", { className: "app-sidebar__count", children: item.count }),
-      item.badge
+      item.count != null && /* @__PURE__ */ jsxs11(Fragment2, { children: [
+        " ",
+        /* @__PURE__ */ jsx13("span", { className: "app-sidebar__count", children: item.count })
+      ] }),
+      item.badge != null && /* @__PURE__ */ jsxs11(Fragment2, { children: [
+        " ",
+        item.badge
+      ] })
     ] });
     if (item.children && item.children.length > 0) {
       const childActive = item.children.some(isActiveDeep);
@@ -785,7 +808,7 @@ function Check() {
 
 // src/react/Tabs.tsx
 import { useId as useId5, useRef as useRef5 } from "react";
-import { jsx as jsx15, jsxs as jsxs13 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx15, jsxs as jsxs13 } from "react/jsx-runtime";
 function Tabs({
   tabs,
   value,
@@ -837,8 +860,14 @@ function Tabs({
           onClick: () => onChange(t.value),
           children: [
             t.label,
-            t.count != null && /* @__PURE__ */ jsx15("span", { className: "app-tabs__count", children: t.count }),
-            t.badge
+            t.count != null && /* @__PURE__ */ jsxs13(Fragment3, { children: [
+              " ",
+              /* @__PURE__ */ jsx15("span", { className: "app-tabs__count", children: t.count })
+            ] }),
+            t.badge != null && /* @__PURE__ */ jsxs13(Fragment3, { children: [
+              " ",
+              t.badge
+            ] })
           ]
         },
         t.value

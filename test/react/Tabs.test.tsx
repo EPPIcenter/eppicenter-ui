@@ -35,6 +35,12 @@ describe("Tabs", () => {
     expect(tab(/Control check/)).toHaveClass("app-tabs__tab--active");
   });
 
+  it("separates the label from the count and badge in each tab's accessible name", () => {
+    render(<Harness />);
+    expect(screen.getByRole("tab", { name: "Other analyses 2" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Control check Fail" })).toBeInTheDocument();
+  });
+
   it("shows a count badge and a custom badge inside their tabs", () => {
     render(<Harness />);
     expect(tab(/Other analyses/)).toHaveTextContent("2");
