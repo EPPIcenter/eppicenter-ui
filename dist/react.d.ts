@@ -120,13 +120,21 @@ interface DataTableProps<T> {
     onRowClick?: (row: T) => void;
     /** Shown across all columns when there are no rows. */
     empty?: ReactNode;
+    /** The row whose details are open elsewhere, such as in a SidePanel: marked with aria-current and an accent bar. */
+    selectedRowKey?: Key;
+    /** Tints a row with a tone's background, such as danger for a failing control. Return undefined for no tint. */
+    getRowTone?: (row: T) => Tone | undefined;
+    /** Extra classes for a row. */
+    getRowClassName?: (row: T) => string | undefined;
+    /** Accessible name for a row, when its cells alone do not name it well. */
+    getRowAriaLabel?: (row: T) => string | undefined;
     className?: string;
 }
 /**
  * A table of rows. It draws and labels what it is given and leaves data work to the app: rows arrive
  * already sorted, filtered and paged, and sorting is reported through sort.onChange.
  */
-declare function DataTable<T>({ columns, rows, getRowKey, label, density, sort, onRowClick, empty, className, }: DataTableProps<T>): react_jsx_runtime.JSX.Element;
+declare function DataTable<T>({ columns, rows, getRowKey, label, density, sort, onRowClick, empty, selectedRowKey, getRowTone, getRowClassName, getRowAriaLabel, className, }: DataTableProps<T>): react_jsx_runtime.JSX.Element;
 
 interface EmptyStateProps {
     title: ReactNode;

@@ -125,9 +125,9 @@ describe("Sidebar", () => {
         ]}
       />,
     );
-    const proposals = screen.getByRole("button", { name: /Proposals/ });
+    const proposals = screen.getByRole("button", { name: "Proposals 3" });
     expect(proposals.querySelector(".app-sidebar__count")).toHaveTextContent("3");
-    expect(within(screen.getByRole("link", { name: /Runs/ })).getByTestId("new")).toBeInTheDocument();
+    expect(within(screen.getByRole("link", { name: "Runs New" })).getByTestId("new")).toBeInTheDocument();
   });
 
   it("lets an action say what it opens, with aria-expanded and aria-controls", async () => {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Fix: `Tabs` and `Sidebar` ran an item's label, count and badge together in its accessible name ("Other analyses2"). They are now separated by spaces ("Other analyses 2"), which layout ignores.
+- `DataTable` takes `selectedRowKey` (aria-current and an accent bar on the row whose details are open elsewhere), `getRowTone` (a tone's background, for example a failing control), `getRowClassName` and `getRowAriaLabel`.
+
 ## 0.6.0
 
 - Add `Breadcrumbs`, a bar of links up the hierarchy ending in the current page, router-agnostic through `renderLink` like `Sidebar`.

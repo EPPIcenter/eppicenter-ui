@@ -84,8 +84,19 @@ export function Tabs<T extends string>({
               onClick={() => onChange(t.value)}
             >
               {t.label}
-              {t.count != null && <span className="app-tabs__count">{t.count}</span>}
-              {t.badge}
+              {/* The spaces keep the accessible name readable ("Other analyses 2"); flex layout ignores them. */}
+              {t.count != null && (
+                <>
+                  {" "}
+                  <span className="app-tabs__count">{t.count}</span>
+                </>
+              )}
+              {t.badge != null && (
+                <>
+                  {" "}
+                  {t.badge}
+                </>
+              )}
             </button>
           );
         })}
