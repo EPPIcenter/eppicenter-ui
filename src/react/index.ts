@@ -10,6 +10,7 @@ export { Pill, type PillProps } from "./Pill";
 export { SectionMessage, type SectionMessageProps } from "./SectionMessage";
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./SegmentedControl";
 export { SidePanel, type SidePanelProps } from "./SidePanel";
+export { Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection } from "./Sidebar";
 export { Steps, type StepsProps } from "./Steps";
 export { Tabs, type TabItem, type TabsProps } from "./Tabs";
 export { TONES, toneClassName, type Tone } from "./tone";

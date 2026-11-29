@@ -71,6 +71,19 @@
         <li class="app-steps__step app-steps__step--current" aria-current="step"><span class="app-steps__marker" aria-hidden="true">2</span><span class="app-steps__text"><span class="app-steps__state">Current step</span><span class="app-steps__label">Preflight</span></span></li>
         <li class="app-steps__step app-steps__step--upcoming"><span class="app-steps__marker" aria-hidden="true">3</span><span class="app-steps__text"><span class="app-steps__state">Step 3</span><span class="app-steps__label">Upload</span></span></li>
       </ol>
+      <aside class="app-sidebar" style="height:260px;border:1px solid rgb(var(--app-border));border-radius:12px;--app-sidebar-width:100%">
+        <div class="app-sidebar__header"><span style="font-family:var(--app-font-display);font-weight:700;color:rgb(var(--app-accent))">SampleDB</span></div>
+        <div class="app-sidebar__nav-wrap"><nav class="app-sidebar__nav" aria-label="Main">
+          <div class="app-sidebar__section"><div class="app-sidebar__section-title" id="sb-browse">Browse data</div>
+            <ul class="app-sidebar__list" aria-labelledby="sb-browse">
+              <li><a class="app-sidebar__link app-sidebar__link--active" href="#" aria-current="page"><span class="app-sidebar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="app-sidebar__text">Studies</span></a></li>
+              <li><a class="app-sidebar__link" href="#"><span class="app-sidebar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="app-sidebar__text">Specimens</span></a></li>
+              <li><button type="button" class="app-sidebar__link" aria-expanded="true"><span class="app-sidebar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="app-sidebar__text">Export</span><svg class="app-sidebar__chevron app-sidebar__chevron--open" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+                <ul class="app-sidebar__children"><li><a class="app-sidebar__link app-sidebar__link--sub" href="#"><span class="app-sidebar__text">Barcode export</span></a></li></ul></li>
+            </ul></div>
+        </nav></div>
+        <div class="app-sidebar__footer"><span class="muted" style="font-size:12px">Signed in as Rowan Vale</span></div>
+      </aside>
       <div class="app-card" style="overflow:hidden;padding:0">
         <div class="app-table-scroll"><table class="app-table app-table--compact" aria-label="Findings">
           <thead><tr><th scope="col" class="app-table__cell">Check</th><th scope="col" class="app-table__cell app-table__cell--end" aria-sort="descending"><button type="button" class="app-table__sort">Wells<svg class="app-table__sort-icon app-table__sort-icon--active" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></th><th scope="col" class="app-table__cell">Result</th></tr></thead>
