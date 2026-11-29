@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Button` takes `size="sm"` for tables, toolbars and dense panels, and two variants: `danger-secondary`, a destructive action that is not the main one, and `link`, an action that reads as text. `buttonClassName()` takes `size` too. All three were gaps Commander hit when it moved to `v0.3.0`.
 - Add `Banner`, a prominent message with a tone, an optional icon, a title, body text and actions, and `Steps`, a horizontal step marker that names each step's state in words.
 - The contrast test also checks body text (`--app-text`) on every tone's background, as a banner draws it.
 - `SectionMessage` takes `align="start"` for an unpadded, left-aligned line inside a dense section. `EmptyState` and `PageError` take `titleAs` (`p`, `h2`, `h3` or `h4`) so their title can be a heading. `Modal` takes `placement="top"` for a command palette. All three were gaps Commander hit when it moved to `v0.3.0`.

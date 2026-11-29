@@ -49,12 +49,19 @@ function Banner({
 
 // src/react/Button.tsx
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
-var BUTTON_VARIANTS = ["primary", "secondary", "ghost", "danger"];
+var BUTTON_VARIANTS = ["primary", "secondary", "ghost", "danger", "danger-secondary", "link"];
 function buttonClassName(variant = "primary", options) {
-  return join("app-button", `app-button--${variant}`, options?.loading && "app-button--loading", options?.className);
+  return join(
+    "app-button",
+    `app-button--${variant}`,
+    options?.size === "sm" && "app-button--sm",
+    options?.loading && "app-button--loading",
+    options?.className
+  );
 }
 function Button({
   variant = "primary",
+  size = "md",
   loading = false,
   disabled,
   className,
@@ -68,7 +75,7 @@ function Button({
       type,
       disabled: disabled || loading,
       "aria-busy": loading || void 0,
-      className: buttonClassName(variant, { loading, className }),
+      className: buttonClassName(variant, { size, loading, className }),
       ...rest,
       children: [
         loading && /* @__PURE__ */ jsx2(Spinner, {}),

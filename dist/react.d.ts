@@ -31,24 +31,31 @@ interface BannerProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
  */
 declare function Banner({ tone, title, titleAs: Title, icon, actions, className, children, ...rest }: BannerProps): react_jsx_runtime.JSX.Element;
 
-declare const BUTTON_VARIANTS: readonly ["primary", "secondary", "ghost", "danger"];
+declare const BUTTON_VARIANTS: readonly ["primary", "secondary", "ghost", "danger", "danger-secondary", "link"];
 /**
  * primary: the main action on a page or dialog. secondary: other actions.
  * ghost: low-emphasis actions in toolbars and rows. danger: actions that delete or cannot be undone.
+ * danger-secondary: a destructive action that is not the main one, such as Remove in a table row.
+ * link: an action that reads as text, such as a name that opens its page.
  */
 type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
+/** md: the default. sm: compact, for tables, toolbars and dense panels. */
+type ButtonSize = "md" | "sm";
 /** The classes of a button, for elements that should look like one, such as a router link. */
 declare function buttonClassName(variant?: ButtonVariant, options?: {
+    size?: ButtonSize;
     loading?: boolean;
     className?: string;
 }): string;
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: ButtonVariant;
+    /** Defaults to md. */
+    size?: ButtonSize;
     /** Shows a spinner and disables the button while an action runs. */
     loading?: boolean;
     children: ReactNode;
 }
-declare function Button({ variant, loading, disabled, className, type, children, ...rest }: ButtonProps): react_jsx_runtime.JSX.Element;
+declare function Button({ variant, size, loading, disabled, className, type, children, ...rest }: ButtonProps): react_jsx_runtime.JSX.Element;
 
 /** The element for an EmptyState or PageError title: a paragraph by default, or a heading that fits the page's outline. */
 type PanelTitleElement = "p" | "h2" | "h3" | "h4";
@@ -143,4 +150,4 @@ interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"
  */
 declare function Steps({ steps, current, className, "aria-label": ariaLabel, ...rest }: StepsProps): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, Steps, type StepsProps, TONES, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, Steps, type StepsProps, TONES, type Tone, buttonClassName, toneClassName };

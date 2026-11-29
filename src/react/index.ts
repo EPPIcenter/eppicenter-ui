@@ -1,5 +1,5 @@
 export { Banner, type BannerProps } from "./Banner";
-export { Button, BUTTON_VARIANTS, buttonClassName, type ButtonProps, type ButtonVariant } from "./Button";
+export { Button, BUTTON_VARIANTS, buttonClassName, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { Modal, type ModalProps, type ModalSize } from "./Modal";
 export { PageError, type PageErrorProps } from "./PageError";
