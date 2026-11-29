@@ -4,9 +4,13 @@ import { join } from "./classes";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl";
 
+/** How the dialog was asked to close. */
+export type ModalCloseReason = "escape" | "backdrop" | "close-button";
+
 export interface ModalProps {
   isOpen: boolean;
-  onClose: () => void;
+  /** Called with how the dialog was asked to close; a callback that takes no argument works too. */
+  onClose: (reason: ModalCloseReason) => void;
   children: ReactNode;
   /** Shown in the header and used as the dialog's accessible name. Omit when the body supplies its own heading, and pass ariaLabel instead. */
   title?: ReactNode;
@@ -106,7 +110,7 @@ function OpenModal({
       if (stack[stack.length - 1] !== entry || !panel) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        if (!latest.current.closeDisabled) latest.current.onClose();
+        if (!latest.current.closeDisabled) latest.current.onClose("escape");
       } else if (event.key === "Tab") {
         keepTabInside(event, panel);
       }
@@ -128,8 +132,8 @@ function OpenModal({
     return Boolean(overlayRef.current?.contains(target) && !panelRef.current?.contains(target));
   };
 
-  const close = () => {
-    if (!closeDisabled) onClose();
+  const close = (reason: ModalCloseReason) => {
+    if (!closeDisabled) onClose(reason);
   };
 
   const showHeader = title != null || (showCloseButton && !closeDisabled);
@@ -142,7 +146,7 @@ function OpenModal({
         pressStartedOutside.current = isOutsidePanel(event);
       }}
       onClick={(event) => {
-        if (pressStartedOutside.current && isOutsidePanel(event)) close();
+        if (pressStartedOutside.current && isOutsidePanel(event)) close("backdrop");
         pressStartedOutside.current = false;
       }}
     >
@@ -169,7 +173,7 @@ function OpenModal({
                   <button
                     type="button"
                     className="app-modal__close"
-                    onClick={close}
+                    onClick={() => close("close-button")}
                     aria-label="Close"
                     disabled={closeDisabled}
                   >

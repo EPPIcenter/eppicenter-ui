@@ -3,7 +3,7 @@ export { Button, BUTTON_VARIANTS, buttonClassName, type ButtonProps, type Button
 export { DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, type SortDirection } from "./DataTable";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { FilterChip, type FilterChipProps } from "./FilterChip";
-export { Modal, type ModalProps, type ModalSize } from "./Modal";
+export { Modal, type ModalCloseReason, type ModalProps, type ModalSize } from "./Modal";
 export { PageError, type PageErrorProps } from "./PageError";
 export type { PanelTitleElement } from "./panel-title";
 export { Pill, type PillProps } from "./Pill";

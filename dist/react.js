@@ -298,7 +298,7 @@ function OpenModal({
       if (stack[stack.length - 1] !== entry || !panel) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        if (!latest.current.closeDisabled) latest.current.onClose();
+        if (!latest.current.closeDisabled) latest.current.onClose("escape");
       } else if (event.key === "Tab") {
         keepTabInside(event, panel);
       }
@@ -315,8 +315,8 @@ function OpenModal({
     const target = event.target;
     return Boolean(overlayRef.current?.contains(target) && !panelRef.current?.contains(target));
   };
-  const close = () => {
-    if (!closeDisabled) onClose();
+  const close = (reason) => {
+    if (!closeDisabled) onClose(reason);
   };
   const showHeader = title != null || showCloseButton && !closeDisabled;
   return createPortal(
@@ -329,7 +329,7 @@ function OpenModal({
           pressStartedOutside.current = isOutsidePanel(event);
         },
         onClick: (event) => {
-          if (pressStartedOutside.current && isOutsidePanel(event)) close();
+          if (pressStartedOutside.current && isOutsidePanel(event)) close("backdrop");
           pressStartedOutside.current = false;
         },
         children: [
@@ -352,7 +352,7 @@ function OpenModal({
                     {
                       type: "button",
                       className: "app-modal__close",
-                      onClick: close,
+                      onClick: () => close("close-button"),
                       "aria-label": "Close",
                       disabled: closeDisabled,
                       children: /* @__PURE__ */ jsx6(CloseIcon, {})
@@ -416,11 +416,25 @@ function PageError({
 
 // src/react/Pill.tsx
 import { jsx as jsx8, jsxs as jsxs8 } from "react/jsx-runtime";
-function Pill({ tone = "neutral", icon, className, children, ...rest }) {
-  return /* @__PURE__ */ jsxs8("span", { className: join("app-pill", toneClassName(tone), icon != null && "app-pill--with-icon", className), ...rest, children: [
-    icon != null && /* @__PURE__ */ jsx8("span", { className: "app-pill__icon", "aria-hidden": "true", children: icon }),
-    children
-  ] });
+function Pill({ tone = "neutral", icon, onRemove, removeLabel = "Remove", className, children, ...rest }) {
+  return /* @__PURE__ */ jsxs8(
+    "span",
+    {
+      className: join(
+        "app-pill",
+        toneClassName(tone),
+        icon != null && "app-pill--with-icon",
+        onRemove && "app-pill--removable",
+        className
+      ),
+      ...rest,
+      children: [
+        icon != null && /* @__PURE__ */ jsx8("span", { className: "app-pill__icon", "aria-hidden": "true", children: icon }),
+        children,
+        onRemove && /* @__PURE__ */ jsx8("button", { type: "button", className: "app-pill__remove", "aria-label": removeLabel, onClick: onRemove, children: /* @__PURE__ */ jsx8("svg", { viewBox: "0 0 12 12", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx8("path", { d: "M3 3l6 6M9 3L3 9" }) }) })
+      ]
+    }
+  );
 }
 
 // src/react/SectionMessage.tsx

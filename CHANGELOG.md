@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `Steps` takes `orientation="vertical"`. `SidePanel` takes `actions` (header controls) and `variant="inline"` (a card in the page flow). A `Button` with `aria-pressed="true"` takes the accent tint. Gaps Commander hit when it moved to `v0.4.0`.
+- `Modal` calls `onClose` with the reason it closed: `"escape"`, `"backdrop"` or `"close-button"` (`ModalCloseReason`). Callbacks that take no argument still work. `Pill` takes `onRemove` and `removeLabel` for a removable tag.
 - Add `Sidebar`, the side navigation frame from sampledb3 and the mockup: header, optional search slot, titled sections of links, actions, external links and collapsible groups, edge fades when it scrolls, and a footer. It is router-agnostic (`active` per item, optional `renderLink`) and leaves positioning and any mobile drawer to the app.
 - Add `DataTable`: columns with optional renderers, end alignment and wrapping; a controlled sort shown with `aria-sort` and header buttons; keyboard-reachable clickable rows that leave inner buttons and links alone; normal and compact density; an empty row. Sorting, filtering, paging and loading stay with the app.
 

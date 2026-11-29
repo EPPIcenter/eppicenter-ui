@@ -135,9 +135,12 @@ interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
 declare function FilterChip({ label, value, active, onRemove, removeLabel, add, className, onClick, ...rest }: FilterChipProps): react_jsx_runtime.JSX.Element;
 
 type ModalSize = "sm" | "md" | "lg" | "xl";
+/** How the dialog was asked to close. */
+type ModalCloseReason = "escape" | "backdrop" | "close-button";
 interface ModalProps {
     isOpen: boolean;
-    onClose: () => void;
+    /** Called with how the dialog was asked to close; a callback that takes no argument works too. */
+    onClose: (reason: ModalCloseReason) => void;
     children: ReactNode;
     /** Shown in the header and used as the dialog's accessible name. Omit when the body supplies its own heading, and pass ariaLabel instead. */
     title?: ReactNode;
@@ -184,10 +187,14 @@ interface PillProps extends HTMLAttributes<HTMLSpanElement> {
     tone?: Tone;
     /** Shown before the label, at 12 px; hidden from screen readers, so the label must say everything. */
     icon?: ReactNode;
+    /** Adds a remove button after the label, for a tag the user can take off. */
+    onRemove?: () => void;
+    /** Accessible name of the remove button; name the thing removed, such as "Remove tag northmere". Defaults to "Remove". */
+    removeLabel?: string;
     children: ReactNode;
 }
 /** A small rounded label for a status (Pass, Held, Fail) or a category (Specimen, Study). */
-declare function Pill({ tone, icon, className, children, ...rest }: PillProps): react_jsx_runtime.JSX.Element;
+declare function Pill({ tone, icon, onRemove, removeLabel, className, children, ...rest }: PillProps): react_jsx_runtime.JSX.Element;
 
 interface SectionMessageProps {
     message: ReactNode;
@@ -341,4 +348,4 @@ interface TabsProps<T extends string = string> {
  */
 declare function Tabs<T extends string>({ tabs, value, onChange, label, children, className, panelClassName, }: TabsProps<T>): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalCloseReason, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };
