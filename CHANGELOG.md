@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Add `FilterChip` (a filter's label and value, active in the accent tint, with an optional remove button or a picker-opening body), `SegmentedControl` (a radio group of side-by-side choices with arrow-key movement) and `SidePanel` (a non-modal detail panel with a header, scrolling body and pinned footer). `Banner` and `SidePanel` take the same `titleAs` type as `EmptyState` and `PageError`.
 - `Button` takes `size="sm"` for tables, toolbars and dense panels, and two variants: `danger-secondary`, a destructive action that is not the main one, and `link`, an action that reads as text. `buttonClassName()` takes `size` too. All three were gaps Commander hit when it moved to `v0.3.0`.
