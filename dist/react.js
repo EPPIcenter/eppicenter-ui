@@ -108,13 +108,44 @@ function EmptyState({ title, description, action, titleAs: Title = "p", classNam
   ] });
 }
 
+// src/react/FilterChip.tsx
+import { Fragment, jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+function FilterChip({
+  label,
+  value,
+  active = false,
+  onRemove,
+  removeLabel,
+  add = false,
+  className,
+  onClick,
+  ...rest
+}) {
+  const content = /* @__PURE__ */ jsxs4(Fragment, { children: [
+    add && /* @__PURE__ */ jsx4(Plus, {}),
+    /* @__PURE__ */ jsx4("span", { className: "app-chip__label", children: label }),
+    value != null && /* @__PURE__ */ jsxs4(Fragment, { children: [
+      " ",
+      /* @__PURE__ */ jsx4("span", { className: "app-chip__value", children: value })
+    ] })
+  ] });
+  const removeName = removeLabel ?? (typeof label === "string" ? `Remove ${label} filter` : "Remove filter");
+  return /* @__PURE__ */ jsxs4("span", { className: join("app-chip", active && "app-chip--active", add && "app-chip--add", className), children: [
+    onClick ? /* @__PURE__ */ jsx4("button", { type: "button", className: "app-chip__body", onClick, ...rest, children: content }) : /* @__PURE__ */ jsx4("span", { className: "app-chip__body", children: content }),
+    onRemove && /* @__PURE__ */ jsx4("button", { type: "button", className: "app-chip__remove", "aria-label": removeName, onClick: onRemove, children: /* @__PURE__ */ jsx4("svg", { viewBox: "0 0 12 12", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx4("path", { d: "M3 3l6 6M9 3L3 9" }) }) })
+  ] });
+}
+function Plus() {
+  return /* @__PURE__ */ jsx4("svg", { className: "app-chip__plus", viewBox: "0 0 12 12", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx4("path", { d: "M6 2.5v7M2.5 6h7" }) });
+}
+
 // src/react/Modal.tsx
 import { useEffect, useId as useId2, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
+import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
 function Modal(props) {
   if (!props.isOpen || typeof document === "undefined") return null;
-  return /* @__PURE__ */ jsx4(OpenModal, { ...props });
+  return /* @__PURE__ */ jsx5(OpenModal, { ...props });
 }
 var FOCUSABLE = [
   "a[href]",
@@ -194,7 +225,7 @@ function OpenModal({
   };
   const showHeader = title != null || showCloseButton && !closeDisabled;
   return createPortal(
-    /* @__PURE__ */ jsxs4(
+    /* @__PURE__ */ jsxs5(
       "div",
       {
         ref: overlayRef,
@@ -207,8 +238,8 @@ function OpenModal({
           pressStartedOutside.current = false;
         },
         children: [
-          /* @__PURE__ */ jsx4("div", { className: join("app-modal__backdrop", backdropClassName), "aria-hidden": true }),
-          /* @__PURE__ */ jsx4("div", { className: join("app-modal__frame", placement === "top" && "app-modal__frame--top"), children: /* @__PURE__ */ jsx4(
+          /* @__PURE__ */ jsx5("div", { className: join("app-modal__backdrop", backdropClassName), "aria-hidden": true }),
+          /* @__PURE__ */ jsx5("div", { className: join("app-modal__frame", placement === "top" && "app-modal__frame--top"), children: /* @__PURE__ */ jsx5(
             "div",
             {
               ref: panelRef,
@@ -218,10 +249,10 @@ function OpenModal({
               "aria-label": title == null ? ariaLabel : void 0,
               tabIndex: -1,
               className: join("app-modal__panel", `app-modal__panel--${size}`, panelClassName),
-              children: /* @__PURE__ */ jsxs4("div", { className: join("app-modal__content", contentClassName), children: [
-                showHeader && /* @__PURE__ */ jsxs4("div", { className: "app-modal__header", children: [
-                  title != null && /* @__PURE__ */ jsx4("h2", { id: titleId, className: join("app-modal__title", titleClassName), children: title }),
-                  showCloseButton && /* @__PURE__ */ jsx4(
+              children: /* @__PURE__ */ jsxs5("div", { className: join("app-modal__content", contentClassName), children: [
+                showHeader && /* @__PURE__ */ jsxs5("div", { className: "app-modal__header", children: [
+                  title != null && /* @__PURE__ */ jsx5("h2", { id: titleId, className: join("app-modal__title", titleClassName), children: title }),
+                  showCloseButton && /* @__PURE__ */ jsx5(
                     "button",
                     {
                       type: "button",
@@ -229,12 +260,12 @@ function OpenModal({
                       onClick: close,
                       "aria-label": "Close",
                       disabled: closeDisabled,
-                      children: /* @__PURE__ */ jsx4(CloseIcon, {})
+                      children: /* @__PURE__ */ jsx5(CloseIcon, {})
                     }
                   )
                 ] }),
                 children,
-                footer != null && /* @__PURE__ */ jsx4("div", { className: "app-modal__footer", children: footer })
+                footer != null && /* @__PURE__ */ jsx5("div", { className: "app-modal__footer", children: footer })
               ] })
             }
           ) })
@@ -268,11 +299,11 @@ function keepTabInside(event, panel) {
   }
 }
 function CloseIcon() {
-  return /* @__PURE__ */ jsx4("svg", { width: "20", height: "20", viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, children: /* @__PURE__ */ jsx4("path", { d: "M5 5l10 10M15 5L5 15", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round" }) });
+  return /* @__PURE__ */ jsx5("svg", { width: "20", height: "20", viewBox: "0 0 20 20", fill: "none", "aria-hidden": true, children: /* @__PURE__ */ jsx5("path", { d: "M5 5l10 10M15 5L5 15", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round" }) });
 }
 
 // src/react/PageError.tsx
-import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
+import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
 function PageError({
   title = "Something went wrong",
   message,
@@ -281,26 +312,26 @@ function PageError({
   titleAs: Title = "p",
   className
 }) {
-  return /* @__PURE__ */ jsxs5("div", { role: "alert", className: join("app-panel-message", className), children: [
-    /* @__PURE__ */ jsx5(Title, { className: "app-panel-message__title", children: title }),
-    /* @__PURE__ */ jsx5("p", { className: "app-panel-message__description", children: message }),
-    onRetry && /* @__PURE__ */ jsx5("div", { className: "app-panel-message__actions", children: /* @__PURE__ */ jsx5(Button, { variant: "secondary", onClick: onRetry, children: retryLabel }) })
+  return /* @__PURE__ */ jsxs6("div", { role: "alert", className: join("app-panel-message", className), children: [
+    /* @__PURE__ */ jsx6(Title, { className: "app-panel-message__title", children: title }),
+    /* @__PURE__ */ jsx6("p", { className: "app-panel-message__description", children: message }),
+    onRetry && /* @__PURE__ */ jsx6("div", { className: "app-panel-message__actions", children: /* @__PURE__ */ jsx6(Button, { variant: "secondary", onClick: onRetry, children: retryLabel }) })
   ] });
 }
 
 // src/react/Pill.tsx
-import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs7 } from "react/jsx-runtime";
 function Pill({ tone = "neutral", icon, className, children, ...rest }) {
-  return /* @__PURE__ */ jsxs6("span", { className: join("app-pill", toneClassName(tone), icon != null && "app-pill--with-icon", className), ...rest, children: [
-    icon != null && /* @__PURE__ */ jsx6("span", { className: "app-pill__icon", "aria-hidden": "true", children: icon }),
+  return /* @__PURE__ */ jsxs7("span", { className: join("app-pill", toneClassName(tone), icon != null && "app-pill--with-icon", className), ...rest, children: [
+    icon != null && /* @__PURE__ */ jsx7("span", { className: "app-pill__icon", "aria-hidden": "true", children: icon }),
     children
   ] });
 }
 
 // src/react/SectionMessage.tsx
-import { jsx as jsx7 } from "react/jsx-runtime";
+import { jsx as jsx8 } from "react/jsx-runtime";
 function SectionMessage({ message, variant = "loading", align = "center", className }) {
-  return /* @__PURE__ */ jsx7(
+  return /* @__PURE__ */ jsx8(
     "div",
     {
       role: variant === "error" ? "alert" : "status",
@@ -315,18 +346,100 @@ function SectionMessage({ message, variant = "loading", align = "center", classN
   );
 }
 
+// src/react/SegmentedControl.tsx
+import { useRef as useRef2 } from "react";
+import { jsx as jsx9 } from "react/jsx-runtime";
+function SegmentedControl({
+  label,
+  options,
+  value,
+  onChange,
+  size = "md",
+  className
+}) {
+  const refs = useRef2([]);
+  const enabled = options.map((o, i) => o.disabled ? -1 : i).filter((i) => i >= 0);
+  const selected = options.findIndex((o) => o.value === value);
+  const tabStop = selected >= 0 && !options[selected]?.disabled ? selected : enabled[0] ?? -1;
+  function move(event, from) {
+    const at = enabled.indexOf(from);
+    let next;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = enabled[(at + 1) % enabled.length];
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = enabled[(at - 1 + enabled.length) % enabled.length];
+    else if (event.key === "Home") next = enabled[0];
+    else if (event.key === "End") next = enabled[enabled.length - 1];
+    if (next === void 0) return;
+    event.preventDefault();
+    const option = options[next];
+    if (option === void 0) return;
+    refs.current[next]?.focus();
+    if (option.value !== value) onChange(option.value);
+  }
+  return /* @__PURE__ */ jsx9("div", { role: "radiogroup", "aria-label": label, className: join("app-segmented", size === "sm" && "app-segmented--sm", className), children: options.map((option, index) => {
+    const checked = option.value === value;
+    return /* @__PURE__ */ jsx9(
+      "button",
+      {
+        ref: (el) => {
+          refs.current[index] = el;
+        },
+        type: "button",
+        role: "radio",
+        "aria-checked": checked,
+        disabled: option.disabled,
+        tabIndex: index === tabStop ? 0 : -1,
+        className: join("app-segmented__option", checked && "app-segmented__option--checked"),
+        onClick: () => {
+          if (!checked) onChange(option.value);
+        },
+        onKeyDown: (event) => move(event, index),
+        children: option.label
+      },
+      option.value
+    );
+  }) });
+}
+
+// src/react/SidePanel.tsx
+import { useId as useId3 } from "react";
+import { jsx as jsx10, jsxs as jsxs8 } from "react/jsx-runtime";
+function SidePanel({
+  title,
+  titleAs: Title = "h2",
+  eyebrow,
+  onClose,
+  closeLabel = "Close",
+  footer,
+  className,
+  children,
+  ...rest
+}) {
+  const titleId = useId3();
+  return /* @__PURE__ */ jsxs8("aside", { "aria-labelledby": titleId, className: join("app-side-panel", className), ...rest, children: [
+    /* @__PURE__ */ jsxs8("div", { className: "app-side-panel__header", children: [
+      /* @__PURE__ */ jsxs8("div", { className: "app-side-panel__heading", children: [
+        eyebrow != null && /* @__PURE__ */ jsx10("div", { className: "app-side-panel__eyebrow", children: eyebrow }),
+        /* @__PURE__ */ jsx10(Title, { id: titleId, className: "app-side-panel__title", children: title })
+      ] }),
+      onClose && /* @__PURE__ */ jsx10("button", { type: "button", className: "app-side-panel__close", "aria-label": closeLabel, onClick: onClose, children: /* @__PURE__ */ jsx10("svg", { viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx10("path", { d: "M5 5l10 10M15 5L5 15" }) }) })
+    ] }),
+    /* @__PURE__ */ jsx10("div", { className: "app-side-panel__body", children }),
+    footer != null && /* @__PURE__ */ jsx10("div", { className: "app-side-panel__footer", children: footer })
+  ] });
+}
+
 // src/react/Steps.tsx
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
 function Steps({ steps, current, className, "aria-label": ariaLabel = "Progress", ...rest }) {
-  return /* @__PURE__ */ jsx8("ol", { "aria-label": ariaLabel, className: join("app-steps", className), ...rest, children: steps.map((label, index) => {
+  return /* @__PURE__ */ jsx11("ol", { "aria-label": ariaLabel, className: join("app-steps", className), ...rest, children: steps.map((label, index) => {
     const state = index < current ? "done" : index === current ? "current" : "upcoming";
     return (
       // Steps are positional and never reorder, so the index is a stable key.
-      /* @__PURE__ */ jsxs7("li", { className: `app-steps__step app-steps__step--${state}`, "aria-current": state === "current" ? "step" : void 0, children: [
-        /* @__PURE__ */ jsx8("span", { className: "app-steps__marker", "aria-hidden": "true", children: state === "done" ? /* @__PURE__ */ jsx8(Check, {}) : index + 1 }),
-        /* @__PURE__ */ jsxs7("span", { className: "app-steps__text", children: [
-          /* @__PURE__ */ jsx8("span", { className: "app-steps__state", children: stateLabel(state, index) }),
-          /* @__PURE__ */ jsx8("span", { className: "app-steps__label", children: label })
+      /* @__PURE__ */ jsxs9("li", { className: `app-steps__step app-steps__step--${state}`, "aria-current": state === "current" ? "step" : void 0, children: [
+        /* @__PURE__ */ jsx11("span", { className: "app-steps__marker", "aria-hidden": "true", children: state === "done" ? /* @__PURE__ */ jsx11(Check, {}) : index + 1 }),
+        /* @__PURE__ */ jsxs9("span", { className: "app-steps__text", children: [
+          /* @__PURE__ */ jsx11("span", { className: "app-steps__state", children: stateLabel(state, index) }),
+          /* @__PURE__ */ jsx11("span", { className: "app-steps__label", children: label })
         ] })
       ] }, index)
     );
@@ -338,17 +451,20 @@ function stateLabel(state, index) {
   return `Step ${index + 1}`;
 }
 function Check() {
-  return /* @__PURE__ */ jsx8("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ jsx8("path", { d: "M5 13l4 4L19 7" }) });
+  return /* @__PURE__ */ jsx11("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ jsx11("path", { d: "M5 13l4 4L19 7" }) });
 }
 export {
   BUTTON_VARIANTS,
   Banner,
   Button,
   EmptyState,
+  FilterChip,
   Modal,
   PageError,
   Pill,
   SectionMessage,
+  SegmentedControl,
+  SidePanel,
   Steps,
   TONES,
   buttonClassName,

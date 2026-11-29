@@ -1,6 +1,6 @@
 # @eppicenter/ui
 
-Design tokens, shared styles and React components for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. It holds colour and type tokens for eight themes, the two font families, base styles, a few shared classes, the mapping that turns the tokens into Tailwind v4 utilities, and React components: `Button`, `Modal`, `EmptyState`, `PageError` and `SectionMessage`. More follow (see [Next](#next)).
+Design tokens, shared styles and React components for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. It holds colour and type tokens for eight themes, the two font families, base styles, a few shared classes, the mapping that turns the tokens into Tailwind v4 utilities, and React components (see [Components](#components)). More follow (see [Next](#next)).
 
 The design language started in sampledb3's web app (`packages/web/src/styles`). A few values differ from sampledb3 so that every theme meets WCAG AA; see [Changes from sampledb3](#changes-from-sampledb3).
 
@@ -63,12 +63,15 @@ import { Button, buttonClassName } from "@eppicenter/ui/react";
 | Component | Notes |
 |---|---|
 | `Button` | Variants `primary` (default), `secondary`, `ghost`, `danger`, `danger-secondary` (a destructive action that is not the main one, such as Remove in a table row: danger text, secondary weight) and `link` (an action that reads as text, with no padding). `size="sm"` is the compact size for tables, toolbars and dense panels. `loading` shows a spinner, disables the button and sets `aria-busy`. `type` defaults to `button`, so a button in a form does not submit it by accident. `className` is added after the button's own classes, and Tailwind utilities in it win. `buttonClassName(variant, { size, loading, className })` gives a link or other element the same look. |
+| `FilterChip` | One filter in a filter bar: `label` (the filter, such as Tags) and `value` (what it is set to). Its body is a button when given `onClick`, to open the app's own picker (pass `aria-haspopup` and `aria-expanded`), and text otherwise. `active` draws a filter in effect in the accent tint; `onRemove` adds a remove button named "Remove <label> filter" (or `removeLabel`). `add` draws the dashed chip that adds a filter. |
 | `Modal` | A dialog rendered into `document.body`. Give it `title` (or `ariaLabel`), `footer` for its buttons, and `size` `sm`, `md` (default), `lg` or `xl`. `placement="top"` puts the panel near the top of the window, for a command palette. It moves focus inside when it opens, keeps Tab inside, stops the page scrolling, and returns focus when it closes. The backdrop, Escape and the close button call `onClose`; `closeDisabled` turns all three off, for example while a save runs. When dialogs stack, only the top one answers Escape. It is not a native `<dialog>`, because content that a library portals to `document.body`, such as a dropdown, would sit underneath one. |
 | `Banner` | A prominent message at the top of a page or section: the state something is in (`title`), why (children), and what to do (`actions`). `tone` (default `info`) colours it; `icon` sits in a circle before the text, hidden from screen readers. It is a region named by its title, which is an `h2` unless `titleAs` says `h3`, `h4` or `p`. Pass `role="alert"` when it appears as the result of an action. The tone's tint is laid over the card colour, and the contrast test checks the tone's text and body text on it. Use `SectionMessage` for a quiet status line. |
 | `Pill` | A small rounded label. `tone` (default `neutral`) picks its colours; `icon` goes before the label, at 12 px, hidden from screen readers. |
 | `EmptyState` | A card that stands in for an empty list or page: `title`, optional `description` and `action`. `titleAs` (`p` by default, or `h2` to `h4`) makes the title a heading when the card replaces a section that had one. |
 | `PageError` | Like `EmptyState`, for a page that failed to load, announced as an alert. `onRetry` adds a "Try again" button; `retryLabel` changes its text. Takes `titleAs` like `EmptyState`. |
 | `SectionMessage` | One status line inside a section or tab. `variant="loading"` (default) is announced politely; `variant="error"` is an alert in the danger colour. `align="start"` drops the padding and centring, for a line inside a dense section. |
+| `SegmentedControl` | Mutually exclusive choices side by side, such as Upload or Adopt: `label` names the group, `options` lists `{ value, label, disabled? }`, and `value` with `onChange` hold the choice. It is a radio group with one Tab stop; the arrow keys, Home and End move the choice and skip disabled options. `size="sm"` is compact. |
+| `SidePanel` | A panel beside a list that shows one item more closely without leaving it: `title` (its name for screen readers; `h2` unless `titleAs`), optional `eyebrow` above it, `onClose` for a close button, and `footer` pinned below the scrolling body. It is not a dialog, and the app positions it and gives it a height. |
 | `Steps` | A horizontal step marker for a multi-step task. `steps` names each step; `current` is the index of the current step (pass `steps.length` when all are done). Done steps show a check, the current one has `aria-current="step"`, and each says its state in words (Done, Current step, Step N), so nothing depends on colour. The list is named Progress unless given `aria-label`. |
 
 Every component takes `className` (`Modal` takes `panelClassName`, `contentClassName`, `titleClassName`, `overlayClassName` and `backdropClassName`), added after its own classes.
@@ -168,7 +171,7 @@ The chart palettes are unchanged.
 
 ## Next
 
-More components, added one at a time as Commander adopts them and sampledb3 switches over. `AsyncPresentation` is the last piece of sampledb3's `src/ui` that could move. The component is plain React, but its helpers (`fromQuery` and friends) read TanStack Query results, so they would stay in the app. Then come the pieces Commander's mockups use: tabs, data table, filter chip, segmented control, side panel and sidebar.
+More components, added one at a time as Commander adopts them and sampledb3 switches over. `AsyncPresentation` is the last piece of sampledb3's `src/ui` that could move. The component is plain React, but its helpers (`fromQuery` and friends) read TanStack Query results, so they would stay in the app. Then come the pieces Commander's mockups use: tabs, data table and sidebar.
 
 ## Licence
 

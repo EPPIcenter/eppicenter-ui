@@ -8,6 +8,9 @@
 @import "./components/pill.css";
 @import "./components/banner.css";
 @import "./components/steps.css";
+@import "./components/chip.css";
+@import "./components/segmented.css";
+@import "./components/side-panel.css";
 @import "./components/section-message.css";
 @import "./components/panel-message.css";
 @import "./components/modal.css";
