@@ -147,18 +147,21 @@ function DataTable({
   return /* @__PURE__ */ jsx3("div", { className: join("app-table-scroll", className), children: /* @__PURE__ */ jsxs3("table", { "aria-label": label, className: join("app-table", density === "compact" && "app-table--compact"), children: [
     /* @__PURE__ */ jsx3("thead", { children: /* @__PURE__ */ jsx3("tr", { children: columns.map((column) => {
       const sorted = sort && sort.column === column.key ? sort.direction : void 0;
-      return /* @__PURE__ */ jsx3("th", { scope: "col", "aria-sort": sorted, className: cellClass(column), children: column.sortable && sort ? /* @__PURE__ */ jsxs3(
-        "button",
+      const sortable = Boolean(column.sortable && sort);
+      return /* @__PURE__ */ jsx3(
+        "th",
         {
-          type: "button",
-          className: "app-table__sort",
-          onClick: () => sort.onChange(column.key, sorted === "ascending" ? "descending" : "ascending"),
-          children: [
+          scope: "col",
+          "aria-sort": sorted,
+          className: join(cellClass(column), sortable && "app-table__cell--sortable"),
+          onClick: sortable ? () => sort.onChange(column.key, sorted === "ascending" ? "descending" : "ascending") : void 0,
+          children: sortable ? /* @__PURE__ */ jsxs3("button", { type: "button", className: "app-table__sort", children: [
             column.label,
             /* @__PURE__ */ jsx3(SortIcon, { direction: sorted })
-          ]
-        }
-      ) : column.label }, column.key);
+          ] }) : column.label
+        },
+        column.key
+      );
     }) }) }),
     /* @__PURE__ */ jsx3("tbody", { ref: bodyRef, children: rows.length === 0 ? /* @__PURE__ */ jsx3("tr", { children: /* @__PURE__ */ jsx3("td", { colSpan: columns.length, className: "app-table__cell app-table__empty", children: empty }) }) : rows.map((row, index) => /* @__PURE__ */ jsx3(
       "tr",

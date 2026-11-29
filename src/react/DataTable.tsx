@@ -103,16 +103,22 @@ export function DataTable<T>({
           <tr>
             {columns.map((column) => {
               const sorted = sort && sort.column === column.key ? sort.direction : undefined;
+              const sortable = Boolean(column.sortable && sort);
               return (
-                <th key={column.key} scope="col" aria-sort={sorted} className={cellClass(column)}>
-                  {column.sortable && sort ? (
-                    <button
-                      type="button"
-                      className="app-table__sort"
-                      onClick={() =>
-                        sort.onChange(column.key, sorted === "ascending" ? "descending" : "ascending")
-                      }
-                    >
+                <th
+                  key={column.key}
+                  scope="col"
+                  aria-sort={sorted}
+                  className={join(cellClass(column), sortable && "app-table__cell--sortable")}
+                  // The whole cell sorts on click; the button inside gives it focus and Enter, and its click bubbles here.
+                  onClick={
+                    sortable
+                      ? () => sort!.onChange(column.key, sorted === "ascending" ? "descending" : "ascending")
+                      : undefined
+                  }
+                >
+                  {sortable ? (
+                    <button type="button" className="app-table__sort">
                       {column.label}
                       <SortIcon direction={sorted} />
                     </button>

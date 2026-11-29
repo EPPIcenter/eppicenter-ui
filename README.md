@@ -9,9 +9,9 @@ The design language started in sampledb3's web app (`packages/web/src/styles`). 
 Until the package is published, install it from Git, pinned to a tag:
 
 ```sh
-pnpm add github:EPPIcenter/eppicenter-ui#v0.5.0
+pnpm add github:EPPIcenter/eppicenter-ui#v0.5.1
 # or, with bun
-bun add github:EPPIcenter/eppicenter-ui#v0.5.0
+bun add github:EPPIcenter/eppicenter-ui#v0.5.1
 ```
 
 To work on the package and an app together, link the local checkout instead (`pnpm add link:../eppicenter-ui`).
@@ -68,7 +68,7 @@ import { Button, buttonClassName } from "@eppicenter/ui/react";
 | `Banner` | A prominent message at the top of a page or section: the state something is in (`title`), why (children), and what to do (`actions`). `tone` (default `info`) colours it; `icon` sits in a circle before the text, hidden from screen readers. It is a region named by its title, which is an `h2` unless `titleAs` says `h3`, `h4` or `p`. Pass `role="alert"` when it appears as the result of an action. The tone's tint is laid over the card colour, and the contrast test checks the tone's text and body text on it. Use `SectionMessage` for a quiet status line. |
 | `Pill` | A small rounded label. `tone` (default `neutral`) picks its colours; `icon` goes before the label, at 12 px, hidden from screen readers. `onRemove` adds a remove button after the label, for a tag the user can take off; name it with `removeLabel`, such as "Remove tag northmere". |
 | `Tabs` | Underline tabs. Pass `tabs` (each with `value`, `label`, and optionally `count`, `badge` or `disabled`), `value`, `onChange` and a `label` for the tab list. Children become the selected tab's panel, linked to its tab; leave them out to render the panel yourself. Only the selected tab is in the Tab order; the arrow keys, Home and End move and select. The selected tab is drawn in `--app-accent`. |
-| `DataTable` | A table of rows. Each column has `key` and `label`, and optionally `cell` (a renderer; otherwise the row's `key` field), `sortable`, `align: "end"` for numbers and `wrap` for long text. It draws what it is given: pass rows already sorted, filtered and paged, and `sort` (`column`, `direction`, `onChange`) to show the sort and hear header clicks. `onRowClick` makes rows open on click, Enter or Space, with one row in the Tab order and the arrow keys, Home and End moving between rows; clicks on a button or link inside a row are left to that control. `density="compact"` for dense cards; `empty` for no rows. Put it in a card with `overflow: hidden` for rounded corners. |
+| `DataTable` | A table of rows. Each column has `key` and `label`, and optionally `cell` (a renderer; otherwise the row's `key` field), `sortable`, `align: "end"` for numbers and `wrap` for long text. It draws what it is given: pass rows already sorted, filtered and paged, and `sort` (`column`, `direction`, `onChange`) to show the sort and hear header clicks; a click anywhere in a sortable header cell sorts, and its button gives keyboard access. `onRowClick` makes rows open on click, Enter or Space, with one row in the Tab order and the arrow keys, Home and End moving between rows; clicks on a button or link inside a row are left to that control. `density="compact"` for dense cards; `empty` for no rows. Put it in a card with `overflow: hidden` for rounded corners. |
 | `EmptyState` | A card that stands in for an empty list or page: `title`, optional `description` and `action`. `titleAs` (`p` by default, or `h2` to `h4`) makes the title a heading when the card replaces a section that had one. |
 | `PageError` | Like `EmptyState`, for a page that failed to load, announced as an alert. `onRetry` adds a "Try again" button; `retryLabel` changes its text. Takes `titleAs` like `EmptyState`. |
 | `SectionMessage` | One status line inside a section or tab. `variant="loading"` (default) is announced politely; `variant="error"` is an alert in the danger colour. `align="start"` drops the padding and centring, for a line inside a dense section. |
