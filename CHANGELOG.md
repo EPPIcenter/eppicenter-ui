@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `Banner`, a prominent message with a tone, an optional icon, a title, body text and actions, and `Steps`, a horizontal step marker that names each step's state in words.
 - The contrast test also checks body text (`--app-text`) on every tone's background, as a banner draws it.
 - `SectionMessage` takes `align="start"` for an unpadded, left-aligned line inside a dense section. `EmptyState` and `PageError` take `titleAs` (`p`, `h2`, `h3` or `h4`) so their title can be a heading. `Modal` takes `placement="top"` for a command palette. All three were gaps Commander hit when it moved to `v0.3.0`.
 - Add `Pill`, a status or category label with an optional icon, and tones: `TONES`, `Tone` and `toneClassName()` in React, and `.app-tone-*` classes in `components/tone.css` that set `--app-tone-text`, `--app-tone-fill`, `--app-tone-bg` and `--app-tone-border`. Later components with a `tone` prop use the same names. The contrast test reads `tone.css` directly.

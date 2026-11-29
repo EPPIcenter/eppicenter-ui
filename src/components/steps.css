@@ -1,0 +1,100 @@
+/*
+ * Steps: a horizontal step marker. Done steps are the accent tint, the current step is the accent fill,
+ * upcoming steps are muted. The line after each step but the last is drawn by ::after, so the list
+ * holds only steps.
+ */
+
+@layer components {
+  .app-steps {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .app-steps__step {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    color: rgb(var(--app-text-muted));
+  }
+  .app-steps__step:not(:last-child) {
+    flex: 1 1 auto;
+  }
+  .app-steps__step:not(:last-child)::after {
+    content: "";
+    flex: 1 1 1rem;
+    min-width: 1rem;
+    height: 2px;
+    margin: 0 0.875rem;
+    border-radius: 2px;
+    background: rgb(var(--app-border));
+  }
+  .app-steps__step--done:not(:last-child)::after {
+    background: rgb(var(--app-accent));
+  }
+  .app-steps__marker {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid rgb(var(--app-border));
+    border-radius: 999px;
+    background: rgb(var(--app-surface));
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .app-steps__marker > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .app-steps__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .app-steps__state {
+    font-size: 0.625rem;
+    line-height: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .app-steps__label {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    font-weight: 500;
+  }
+
+  .app-steps__step--done,
+  .app-steps__step--current {
+    color: rgb(var(--app-text));
+  }
+  .app-steps__step--done .app-steps__state {
+    color: rgb(var(--app-text-muted));
+  }
+  .app-steps__step--done .app-steps__marker {
+    border-color: rgb(var(--app-accent));
+    background: rgb(var(--app-accent-muted));
+    color: rgb(var(--app-accent-on-tint));
+  }
+  .app-steps__step--current .app-steps__marker {
+    border-color: rgb(var(--app-accent));
+    background: rgb(var(--app-accent));
+    color: rgb(var(--app-on-accent));
+    box-shadow: 0 0 0 4px rgb(var(--app-accent) / 0.2);
+  }
+  .app-steps__step--current .app-steps__state {
+    color: rgb(var(--app-accent));
+  }
+  .app-steps__step--current .app-steps__label {
+    font-weight: 700;
+  }
+}

@@ -6,6 +6,8 @@
 @import "./components/tone.css";
 @import "./components/button.css";
 @import "./components/pill.css";
+@import "./components/banner.css";
+@import "./components/steps.css";
 @import "./components/section-message.css";
 @import "./components/panel-message.css";
 @import "./components/modal.css";

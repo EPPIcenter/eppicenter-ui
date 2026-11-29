@@ -1,0 +1,63 @@
+/*
+ * Banner: a prominent message with an icon, a title, body text and actions, coloured by an .app-tone-* class.
+ * The tone's tint is laid over the card colour, so the banner is opaque; the contrast test checks the tone's
+ * text and body text on exactly that.
+ */
+
+@layer components {
+  .app-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    box-sizing: border-box;
+    padding: 1.125rem 1.5rem;
+    border: 1px solid var(--app-tone-border, rgb(var(--app-border)));
+    border-radius: 0.75rem;
+    background:
+      linear-gradient(var(--app-tone-bg, transparent), var(--app-tone-bg, transparent)),
+      rgb(var(--app-card));
+    color: rgb(var(--app-text));
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+  }
+  .app-banner__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--app-tone-bg, rgb(var(--app-surface)));
+    color: rgb(var(--app-tone-text, var(--app-text-muted)));
+  }
+  .app-banner__icon > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .app-banner__body {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+  .app-banner__title {
+    margin: 0;
+    font-family: var(--app-font-display);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgb(var(--app-tone-text, var(--app-text)));
+  }
+  .app-banner__text {
+    margin-top: 0.125rem;
+    max-width: 42rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .app-banner__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
