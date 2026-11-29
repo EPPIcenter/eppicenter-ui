@@ -61,9 +61,9 @@ describe("buttonClassName", () => {
   });
 });
 
-describe("components.css", () => {
+describe("components/button.css", () => {
   // A string path: under jsdom, URL is jsdom's, which node:fs does not accept.
-  const css = readFileSync(fileURLToPath(import.meta.resolve("../../src/components.css")), "utf8");
+  const css = readFileSync(fileURLToPath(import.meta.resolve("../../src/components/button.css")), "utf8");
 
   it.each(BUTTON_VARIANTS)("styles the %s variant", (variant) => {
     expect(css).toContain(`.app-button--${variant}`);
