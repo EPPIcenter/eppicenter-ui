@@ -1,6 +1,6 @@
 # @eppicenter/ui
 
-Design tokens, shared styles and React components for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. It holds colour and type tokens for eight themes, the two font families, base styles, a few shared classes, the mapping that turns the tokens into Tailwind v4 utilities, and the first React component, `Button`. More components follow (see [Next](#next)).
+Design tokens, shared styles and React components for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. It holds colour and type tokens for eight themes, the two font families, base styles, a few shared classes, the mapping that turns the tokens into Tailwind v4 utilities, and React components: `Button`, `Modal`, `EmptyState`, `PageError` and `SectionMessage`. More follow (see [Next](#next)).
 
 The design language started in sampledb3's web app (`packages/web/src/styles`). A few values differ from sampledb3 so that every theme meets WCAG AA; see [Changes from sampledb3](#changes-from-sampledb3).
 
@@ -50,7 +50,7 @@ Base styles sit in the `base` and `components` cascade layers, so Tailwind utili
 
 ## Components
 
-The components are plain React, styled by classes in `components.css`, so they need the stylesheet but not Tailwind. React is a peer dependency; apps that only use the CSS do not need it.
+The components are plain React, styled by classes in `components.css`, so they need the stylesheet but not Tailwind. React and React DOM are peer dependencies, never bundled (a test checks `dist/`); apps that only use the CSS do not need them.
 
 ```tsx
 import { Button, buttonClassName } from "@eppicenter/ui/react";
@@ -63,6 +63,12 @@ import { Button, buttonClassName } from "@eppicenter/ui/react";
 | Component | Notes |
 |---|---|
 | `Button` | Variants `primary` (default), `secondary`, `ghost` and `danger`. `loading` shows a spinner, disables the button and sets `aria-busy`. `type` defaults to `button`, so a button in a form does not submit it by accident. `className` is added after the button's own classes, and Tailwind utilities in it win. `buttonClassName(variant, { loading, className })` gives a link or other element the same look. |
+| `Modal` | A dialog rendered into `document.body`. Give it `title` (or `ariaLabel`), `footer` for its buttons, and `size` `sm`, `md` (default), `lg` or `xl`. It moves focus inside when it opens, keeps Tab inside, stops the page scrolling, and returns focus when it closes. The backdrop, Escape and the close button call `onClose`; `closeDisabled` turns all three off, for example while a save runs. When dialogs stack, only the top one answers Escape. It is not a native `<dialog>`, because content that a library portals to `document.body`, such as a dropdown, would sit underneath one. |
+| `EmptyState` | A card that stands in for an empty list or page: `title`, optional `description` and `action`. |
+| `PageError` | Like `EmptyState`, for a page that failed to load, announced as an alert. `onRetry` adds a "Try again" button; `retryLabel` changes its text. |
+| `SectionMessage` | One status line inside a section or tab. `variant="loading"` (default) is announced politely; `variant="error"` is an alert in the danger colour. |
+
+Every component takes `className` (`Modal` takes `panelClassName`, `contentClassName`, `titleClassName`, `overlayClassName` and `backdropClassName`), added after its own classes.
 
 ## Themes
 
@@ -146,7 +152,7 @@ The chart palettes are unchanged.
 
 ## Next
 
-More components, added one at a time as Commander adopts them and sampledb3 switches over. The rest of sampledb3's `src/ui` comes first (`Modal`, `EmptyState`, `SectionMessage`, `PageError`, `AsyncPresentation`). Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
+More components, added one at a time as Commander adopts them and sampledb3 switches over. `AsyncPresentation` is the last piece of sampledb3's `src/ui` that could move. The component is plain React, but its helpers (`fromQuery` and friends) read TanStack Query results, so they would stay in the app. Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
 
 ## Licence
 

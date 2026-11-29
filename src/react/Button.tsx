@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { join } from "./classes";
 
 export const BUTTON_VARIANTS = ["primary", "secondary", "ghost", "danger"] as const;
 
@@ -13,14 +14,7 @@ export function buttonClassName(
   variant: ButtonVariant = "primary",
   options?: { loading?: boolean; className?: string },
 ): string {
-  return [
-    "app-button",
-    `app-button--${variant}`,
-    options?.loading ? "app-button--loading" : "",
-    options?.className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  return join("app-button", `app-button--${variant}`, options?.loading && "app-button--loading", options?.className);
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

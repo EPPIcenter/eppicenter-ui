@@ -8,5 +8,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: false,
-  external: ["react", "react/jsx-runtime"],
+  external: ["react", "react/jsx-runtime", "react-dom"],
 });
