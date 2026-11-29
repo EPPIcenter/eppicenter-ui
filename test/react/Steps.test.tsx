@@ -48,4 +48,11 @@ describe("Steps", () => {
     render(<Steps steps={STEPS} current={0} aria-label="Ingest steps" className="mt-4" />);
     expect(screen.getByRole("list", { name: "Ingest steps" })).toHaveClass("app-steps", "mt-4");
   });
+
+  it("is horizontal unless asked to stack", () => {
+    const { rerender } = render(<Steps steps={STEPS} current={0} />);
+    expect(screen.getByRole("list")).not.toHaveClass("app-steps--vertical");
+    rerender(<Steps steps={STEPS} current={0} orientation="vertical" />);
+    expect(screen.getByRole("list")).toHaveClass("app-steps", "app-steps--vertical");
+  });
 });

@@ -68,6 +68,15 @@ describe("Button", () => {
     );
   });
 
+  it("passes aria-pressed through for an on/off button", () => {
+    render(
+      <Button variant="secondary" size="sm" aria-pressed>
+        Show table
+      </Button>,
+    );
+    expect(screen.getByRole("button", { name: "Show table", pressed: true })).toBeInTheDocument();
+  });
+
   it("can read as a link and still be a button", () => {
     render(<Button variant="link">Northmere baseline</Button>);
     const button = screen.getByRole("button", { name: "Northmere baseline" });
@@ -96,5 +105,9 @@ describe("components/button.css", () => {
 
   it("styles the small size", () => {
     expect(css).toContain(".app-button--sm {");
+  });
+
+  it("styles an on/off button that is on", () => {
+    expect(css).toContain('.app-button[aria-pressed="true"]');
   });
 });

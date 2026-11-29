@@ -114,6 +114,13 @@
     height: 0.75rem;
   }
 
+  /* An on/off button (aria-pressed): when on, the accent tint, whatever its variant's resting look. */
+  .app-button[aria-pressed="true"]:not(.app-button--primary):not(.app-button--danger) {
+    border-color: rgb(var(--app-accent) / 0.6);
+    background: rgb(var(--app-accent-muted));
+    color: rgb(var(--app-accent-on-tint));
+  }
+
   .app-button__spinner {
     width: 1rem;
     height: 1rem;

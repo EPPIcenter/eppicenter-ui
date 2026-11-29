@@ -232,15 +232,22 @@ interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
     onClose?: () => void;
     /** The close button's accessible name. Defaults to "Close". */
     closeLabel?: string;
+    /** Controls in the header, before the close button, such as a segmented control. */
+    actions?: ReactNode;
     /** Pinned below the scrolling body, for the panel's actions. */
     footer?: ReactNode;
+    /**
+     * docked (default): a full-height column at the edge of a layout, with a left border and a shadow.
+     * inline: a card inside the page flow, bordered all round, as wide as its grid cell.
+     */
+    variant?: "docked" | "inline";
     children?: ReactNode;
 }
 /**
  * A panel beside a list that shows one item more closely without leaving the list. It is not a dialog:
  * the page behind stays usable, and the app decides where it sits (give it a height and position).
  */
-declare function SidePanel({ title, titleAs: Title, eyebrow, onClose, closeLabel, footer, className, children, ...rest }: SidePanelProps): react_jsx_runtime.JSX.Element;
+declare function SidePanel({ title, titleAs: Title, eyebrow, onClose, closeLabel, actions, footer, variant, className, children, ...rest }: SidePanelProps): react_jsx_runtime.JSX.Element;
 
 interface SidebarItem {
     label: string;
@@ -299,12 +306,14 @@ interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"
     steps: readonly ReactNode[];
     /** Index of the current step. Steps before it are done. Pass steps.length when every step is done. */
     current: number;
+    /** horizontal (default) puts steps in a row; vertical stacks them, for narrow spaces or long names. */
+    orientation?: "horizontal" | "vertical";
 }
 /**
  * Where a multi-step task stands: done steps, the current one, and those to come.
  * Each step says its state in words, so it never depends on colour.
  */
-declare function Steps({ steps, current, className, "aria-label": ariaLabel, ...rest }: StepsProps): react_jsx_runtime.JSX.Element;
+declare function Steps({ steps, current, orientation, className, "aria-label": ariaLabel, ...rest }: StepsProps): react_jsx_runtime.JSX.Element;
 
 interface TabItem<T extends string = string> {
     value: T;

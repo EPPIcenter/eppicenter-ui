@@ -504,18 +504,21 @@ function SidePanel({
   eyebrow,
   onClose,
   closeLabel = "Close",
+  actions,
   footer,
+  variant = "docked",
   className,
   children,
   ...rest
 }) {
   const titleId = useId3();
-  return /* @__PURE__ */ jsxs9("aside", { "aria-labelledby": titleId, className: join("app-side-panel", className), ...rest, children: [
+  return /* @__PURE__ */ jsxs9("aside", { "aria-labelledby": titleId, className: join("app-side-panel", variant === "inline" && "app-side-panel--inline", className), ...rest, children: [
     /* @__PURE__ */ jsxs9("div", { className: "app-side-panel__header", children: [
       /* @__PURE__ */ jsxs9("div", { className: "app-side-panel__heading", children: [
         eyebrow != null && /* @__PURE__ */ jsx11("div", { className: "app-side-panel__eyebrow", children: eyebrow }),
         /* @__PURE__ */ jsx11(Title, { id: titleId, className: "app-side-panel__title", children: title })
       ] }),
+      actions != null && /* @__PURE__ */ jsx11("div", { className: "app-side-panel__actions", children: actions }),
       onClose && /* @__PURE__ */ jsx11("button", { type: "button", className: "app-side-panel__close", "aria-label": closeLabel, onClick: onClose, children: /* @__PURE__ */ jsx11("svg", { viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", strokeWidth: "1.75", strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ jsx11("path", { d: "M5 5l10 10M15 5L5 15" }) }) })
     ] }),
     /* @__PURE__ */ jsx11("div", { className: "app-side-panel__body", children }),
@@ -687,20 +690,35 @@ function useScrollFades() {
 
 // src/react/Steps.tsx
 import { jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
-function Steps({ steps, current, className, "aria-label": ariaLabel = "Progress", ...rest }) {
-  return /* @__PURE__ */ jsx13("ol", { "aria-label": ariaLabel, className: join("app-steps", className), ...rest, children: steps.map((label, index) => {
-    const state = index < current ? "done" : index === current ? "current" : "upcoming";
-    return (
-      // Steps are positional and never reorder, so the index is a stable key.
-      /* @__PURE__ */ jsxs11("li", { className: `app-steps__step app-steps__step--${state}`, "aria-current": state === "current" ? "step" : void 0, children: [
-        /* @__PURE__ */ jsx13("span", { className: "app-steps__marker", "aria-hidden": "true", children: state === "done" ? /* @__PURE__ */ jsx13(Check, {}) : index + 1 }),
-        /* @__PURE__ */ jsxs11("span", { className: "app-steps__text", children: [
-          /* @__PURE__ */ jsx13("span", { className: "app-steps__state", children: stateLabel(state, index) }),
-          /* @__PURE__ */ jsx13("span", { className: "app-steps__label", children: label })
-        ] })
-      ] }, index)
-    );
-  }) });
+function Steps({
+  steps,
+  current,
+  orientation = "horizontal",
+  className,
+  "aria-label": ariaLabel = "Progress",
+  ...rest
+}) {
+  return /* @__PURE__ */ jsx13(
+    "ol",
+    {
+      "aria-label": ariaLabel,
+      className: join("app-steps", orientation === "vertical" && "app-steps--vertical", className),
+      ...rest,
+      children: steps.map((label, index) => {
+        const state = index < current ? "done" : index === current ? "current" : "upcoming";
+        return (
+          // Steps are positional and never reorder, so the index is a stable key.
+          /* @__PURE__ */ jsxs11("li", { className: `app-steps__step app-steps__step--${state}`, "aria-current": state === "current" ? "step" : void 0, children: [
+            /* @__PURE__ */ jsx13("span", { className: "app-steps__marker", "aria-hidden": "true", children: state === "done" ? /* @__PURE__ */ jsx13(Check, {}) : index + 1 }),
+            /* @__PURE__ */ jsxs11("span", { className: "app-steps__text", children: [
+              /* @__PURE__ */ jsx13("span", { className: "app-steps__state", children: stateLabel(state, index) }),
+              /* @__PURE__ */ jsx13("span", { className: "app-steps__label", children: label })
+            ] })
+          ] }, index)
+        );
+      })
+    }
+  );
 }
 function stateLabel(state, index) {
   if (state === "done") return "Done";
