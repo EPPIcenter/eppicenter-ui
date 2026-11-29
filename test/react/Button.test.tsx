@@ -50,6 +50,30 @@ describe("Button", () => {
     render(<Button variant="danger">Delete</Button>);
     expect(screen.getByRole("button", { name: "Delete" })).toHaveClass("app-button--danger");
   });
+
+  it("is medium unless asked to be small", () => {
+    render(
+      <>
+        <Button>Normal</Button>
+        <Button size="sm" variant="danger-secondary">
+          Remove
+        </Button>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Normal" })).not.toHaveClass("app-button--sm");
+    expect(screen.getByRole("button", { name: "Remove" })).toHaveClass(
+      "app-button",
+      "app-button--danger-secondary",
+      "app-button--sm",
+    );
+  });
+
+  it("can read as a link and still be a button", () => {
+    render(<Button variant="link">Northmere baseline</Button>);
+    const button = screen.getByRole("button", { name: "Northmere baseline" });
+    expect(button).toHaveClass("app-button--link");
+    expect(button).toHaveAttribute("type", "button");
+  });
 });
 
 describe("buttonClassName", () => {
@@ -58,6 +82,7 @@ describe("buttonClassName", () => {
       "app-button app-button--secondary whitespace-nowrap",
     );
     expect(buttonClassName(undefined, { loading: true })).toBe("app-button app-button--primary app-button--loading");
+    expect(buttonClassName("link", { size: "sm" })).toBe("app-button app-button--link app-button--sm");
   });
 });
 
@@ -66,6 +91,10 @@ describe("components/button.css", () => {
   const css = readFileSync(fileURLToPath(import.meta.resolve("../../src/components/button.css")), "utf8");
 
   it.each(BUTTON_VARIANTS)("styles the %s variant", (variant) => {
-    expect(css).toContain(`.app-button--${variant}`);
+    expect(css).toContain(`.app-button--${variant} {`);
+  });
+
+  it("styles the small size", () => {
+    expect(css).toContain(".app-button--sm {");
   });
 });

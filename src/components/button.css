@@ -1,4 +1,4 @@
-/* Button: the four variants, the loading state and its spinner. Plain CSS on the tokens, in the components layer so Tailwind utilities override it. */
+/* Button: the six variants, the compact size, the loading state and its spinner. Plain CSS on the tokens, in the components layer so Tailwind utilities override it. */
 
 @layer components {
   /* Button: .app-button plus one variant class. buttonClassName() builds the list. */
@@ -66,6 +66,52 @@
   }
   .app-button--danger:focus-visible {
     outline-color: rgb(var(--app-danger));
+  }
+
+  /* A destructive action that is not the main one: secondary weight, danger text, the danger tint on hover. */
+  .app-button--danger-secondary {
+    background: rgb(var(--app-card));
+    color: rgb(var(--app-danger-text));
+    border-color: rgb(var(--app-border));
+  }
+  .app-button--danger-secondary:hover:not(:disabled) {
+    background:
+      linear-gradient(rgb(var(--app-trend-down) / 0.1), rgb(var(--app-trend-down) / 0.1)),
+      rgb(var(--app-card));
+    border-color: rgb(var(--app-trend-down) / 0.3);
+  }
+  .app-button--danger-secondary:focus-visible {
+    outline-color: rgb(var(--app-danger));
+  }
+
+  /* An action that reads as text. No padding or border, so it sits in a line or a table cell. */
+  .app-button--link {
+    padding: 0;
+    border: 0;
+    border-radius: 0.125rem;
+    background: none;
+    color: rgb(var(--app-accent));
+  }
+  .app-button--link:hover:not(:disabled) {
+    color: rgb(var(--app-accent-hover));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Compact size, for tables, toolbars and dense panels. A small link keeps no padding. */
+  .app-button--sm {
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .app-button--sm.app-button--link {
+    padding: 0;
+  }
+  .app-button--sm .app-button__spinner {
+    width: 0.75rem;
+    height: 0.75rem;
   }
 
   .app-button__spinner {
