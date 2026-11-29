@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `components.css` now imports one stylesheet per component from `src/components/`, so components can be added without editing a shared file. The CSS itself is unchanged. A test checks that every file there is imported and sits in the components layer.
+
 ## 0.3.0
 
 - Add the first React component, `Button`, from `@eppicenter/ui/react`, with variants `primary`, `secondary`, `ghost` and `danger`, a `loading` state, and `buttonClassName()` for links that should look like buttons. Its styles are plain CSS in the new `components.css`, which `@eppicenter/ui` now imports. React and React DOM are optional peer dependencies, and a test checks that `dist/` bundles neither.

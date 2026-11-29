@@ -1,0 +1,83 @@
+/* Button: the four variants, the loading state and its spinner. Plain CSS on the tokens, in the components layer so Tailwind utilities override it. */
+
+@layer components {
+  /* Button: .app-button plus one variant class. buttonClassName() builds the list. */
+  .app-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .app-button:focus-visible {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: 2px;
+  }
+  .app-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .app-button--loading {
+    opacity: 0.7;
+  }
+
+  .app-button--primary {
+    background: rgb(var(--app-accent));
+    color: rgb(var(--app-on-accent));
+  }
+  .app-button--primary:hover:not(:disabled) {
+    background: rgb(var(--app-accent-hover));
+  }
+
+  .app-button--secondary {
+    background: rgb(var(--app-card));
+    color: rgb(var(--app-text));
+    border-color: rgb(var(--app-border));
+  }
+  .app-button--secondary:hover:not(:disabled) {
+    background: rgb(var(--app-surface));
+  }
+
+  .app-button--ghost {
+    background: transparent;
+    color: rgb(var(--app-text-muted));
+  }
+  .app-button--ghost:hover:not(:disabled) {
+    background: rgb(var(--app-surface));
+    color: rgb(var(--app-text));
+  }
+
+  .app-button--danger {
+    background: rgb(var(--app-danger));
+    color: rgb(var(--app-on-danger));
+  }
+  .app-button--danger:hover:not(:disabled) {
+    background: rgb(var(--app-danger-hover));
+  }
+  .app-button--danger:focus-visible {
+    outline-color: rgb(var(--app-danger));
+  }
+
+  .app-button__spinner {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    animation: app-spin 1s linear infinite;
+  }
+}
+
+@keyframes app-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

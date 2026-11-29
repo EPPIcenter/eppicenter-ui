@@ -1,0 +1,15 @@
+/* SectionMessage: one status line inside a section or tab. Plain CSS on the tokens, in the components layer so Tailwind utilities override it. */
+
+@layer components {
+  /* SectionMessage: a short status line inside a section, such as "Loading timeline…" */
+  .app-section-message {
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgb(var(--app-text-muted));
+  }
+  .app-section-message--error {
+    color: rgb(var(--app-danger-text));
+  }
+}

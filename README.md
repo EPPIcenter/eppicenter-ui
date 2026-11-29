@@ -42,7 +42,7 @@ export default { plugins: [tailwindcss()] };
 | `@eppicenter/ui/tokens.css` | The `--app-*` tokens for the eight themes |
 | `@eppicenter/ui/fonts.css` | DM Sans (headings) and Source Sans 3 (body), bundled for offline use |
 | `@eppicenter/ui/base.css` | Body and selection styles; `.app-card`, `.app-section-title`, `.app-link`, `.app-mono`, form controls, file inputs, skeleton bars |
-| `@eppicenter/ui/components.css` | Styles for the React components, such as `.app-button` |
+| `@eppicenter/ui/components.css` | Styles for the React components, such as `.app-button`; it imports one file per component from `src/components/` |
 | `@eppicenter/ui/react` | The React components (JavaScript, not CSS) |
 | `@eppicenter/ui/theme.css` | Tailwind utilities such as `bg-app-card`, `text-app-accent`, `text-app-danger-text`, `font-display` |
 
@@ -146,7 +146,7 @@ The chart palettes are unchanged.
 
 ## Change a component
 
-1. Edit the component in `src/react/` and its styles in `src/components.css`. Style with the tokens; do not use Tailwind classes, which apps would have to generate.
+1. Edit the component in `src/react/` and its styles in `src/components/<name>.css`, one file per component. A new file needs an `@import` in `src/components.css` (a test checks none is missing). Style with the tokens, inside `@layer components`; do not use Tailwind classes, which apps would have to generate.
 2. Run `pnpm typecheck` and `pnpm test`.
 3. Run `pnpm build` and commit `dist/` with the change. Apps install this package from Git, which does not run a build, so `dist/` is what they get. CI fails if `dist/` does not match the source.
 

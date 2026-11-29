@@ -1,0 +1,29 @@
+/* EmptyState and PageError: the card that stands in for an empty or failed page. Plain CSS on the tokens, in the components layer so Tailwind utilities override it. */
+
+@layer components {
+  /* EmptyState and PageError: a card that stands in for a list or page that has nothing to show */
+  .app-panel-message {
+    padding: 3rem 1.5rem;
+    border: 1px solid rgb(var(--app-border));
+    border-radius: 0.75rem;
+    background: rgb(var(--app-card));
+    text-align: center;
+  }
+  .app-panel-message__title {
+    margin: 0;
+    font-family: var(--app-font-display);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 500;
+    color: rgb(var(--app-text));
+  }
+  .app-panel-message__description {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgb(var(--app-text-muted));
+  }
+  .app-panel-message__actions {
+    margin-top: 1.5rem;
+  }
+}
