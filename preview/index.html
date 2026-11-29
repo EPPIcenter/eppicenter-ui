@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPPIcenter UI themes</title>
+<!-- Open this file from disk after `pnpm install`; it reads the package's own CSS and the installed fonts. -->
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/dm-sans/opsz.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/source-sans-3/wght.css">
+<link rel="stylesheet" href="../src/tokens.css">
+<link rel="stylesheet" href="../src/base.css">
+<style>
+  body { padding: 24px; background: #e5e7eb; }
+  h1 { font-family: var(--app-font-display); letter-spacing: -0.02em; margin: 0 0 16px; font-size: 22px; }
+  .themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; }
+  .theme { padding: 16px; border-radius: 12px; background: rgb(var(--app-bg)); color: rgb(var(--app-text)); font-family: var(--app-font-sans); font-size: 14px; }
+  .name { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: rgb(var(--app-text-muted)); margin-bottom: 8px; }
+  .app-card { padding: 16px; }
+  .app-section-title { margin: 0 0 4px; }
+  .muted { color: rgb(var(--app-text-muted)); margin: 0 0 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .btn { border-radius: 8px; padding: 7px 14px; font: inherit; font-weight: 500; cursor: pointer; }
+  .btn-primary { background: rgb(var(--app-accent)); color: rgb(var(--app-on-accent)); border: 1px solid transparent; }
+  .btn-primary:hover { background: rgb(var(--app-accent-hover)); }
+  .btn-secondary { background: rgb(var(--app-card)); color: rgb(var(--app-text)); border: 1px solid rgb(var(--app-border)); }
+  .pill { padding: 1px 9px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 600; }
+  .ok { color: rgb(var(--app-success-text)); background: rgb(var(--app-trend-up) / 0.1); border-color: rgb(var(--app-trend-up) / 0.3); }
+  .fail { color: rgb(var(--app-danger-text)); background: rgb(var(--app-trend-down) / 0.1); border-color: rgb(var(--app-trend-down) / 0.3); }
+  .warn { color: rgb(var(--app-warning-text)); background: rgb(var(--app-standard) / 0.12); border-color: rgb(var(--app-standard) / 0.4); }
+  .nav { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; background: rgb(var(--app-accent-muted)); color: rgb(var(--app-accent-on-tint)); border-left: 2px solid rgb(var(--app-accent)); }
+  .surface { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: rgb(var(--app-surface)); }
+</style>
+</head>
+<body>
+<h1>EPPIcenter UI: the eight themes</h1>
+<div class="themes" id="themes"></div>
+<template id="sample">
+  <div class="theme">
+    <div class="name"></div>
+    <div class="app-card">
+      <h2 class="app-section-title">Analysis of 2026-11-Run042</h2>
+      <p class="muted">Launched by Rowan Vale · <span class="app-mono">0193a61f</span></p>
+      <p style="margin:0">The Control check gave Fail. <a class="app-link" href="#">Review the Control check</a></p>
+      <div class="row"><span class="pill ok">Pass</span><span class="pill warn">Warn</span><span class="pill fail">Fail</span><span class="nav">Sequencing runs</span></div>
+      <div class="row"><button class="btn btn-primary" type="button">Override and register</button><button class="btn btn-secondary" type="button">Re-run</button></div>
+      <div class="row"><input class="form-input" value="Reason typed here"></div>
+      <div class="surface muted" style="margin-bottom:0">Muted text on the surface colour</div>
+    </div>
+  </div>
+</template>
+<script>
+  const names = ["light", "dark", "sepia", "high-contrast", "ocean", "warm-dark", "forest", "rose"];
+  const tpl = document.getElementById("sample");
+  for (const name of names) {
+    const node = tpl.content.firstElementChild.cloneNode(true);
+    node.dataset.theme = name;
+    node.querySelector(".name").textContent = name;
+    document.getElementById("themes").append(node);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/*
+ * Base styles and shared classes, written as plain CSS so they work with or without Tailwind.
+ * They sit in the base and components cascade layers, so Tailwind utilities override them.
+ */
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: var(--app-font-sans);
+    color: rgb(var(--app-text));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgb(var(--app-selection-bg));
+    color: rgb(var(--app-selection-fg));
+  }
+}
+
+@layer components {
+  /* Card: white surface, 12 px radius, hairline border, soft shadow */
+  .app-card {
+    background: rgb(var(--app-card));
+    border: 1px solid rgb(var(--app-border));
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .app-card:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07);
+  }
+
+  .app-section-title {
+    font-family: var(--app-font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgb(var(--app-text));
+  }
+
+  .app-link {
+    color: rgb(var(--app-accent));
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .app-link:hover {
+    color: rgb(var(--app-accent-hover));
+  }
+  .app-link:focus-visible {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: 2px;
+  }
+
+  /* Form controls */
+  .form-input,
+  .form-select,
+  .form-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: rgb(var(--app-text));
+    background: rgb(var(--app-card));
+    border: 1px solid rgb(var(--app-border));
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+  .form-input:focus,
+  .form-select:focus,
+  .form-textarea:focus {
+    outline: none;
+    border-color: rgb(var(--app-accent));
+    box-shadow: 0 0 0 2px rgb(var(--app-accent));
+  }
+
+  /* Native file input with an accent "Choose file" button */
+  .file-input-accent {
+    display: block;
+    width: 100%;
+    font-size: 0.875rem;
+    color: rgb(var(--app-text-muted));
+  }
+  .file-input-accent::file-selector-button {
+    margin-right: 1rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: rgb(var(--app-accent-muted));
+    color: rgb(var(--app-accent-on-tint));
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .file-input-accent::file-selector-button:hover {
+    background: rgb(var(--app-accent) / 0.25);
+  }
+  .file-input-accent:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .file-input-accent:disabled::file-selector-button {
+    cursor: not-allowed;
+  }
+
+  /* A label styled as a "Choose file" button, wrapping a hidden file input */
+  .file-input-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: rgb(var(--app-accent-muted));
+    color: rgb(var(--app-accent-on-tint));
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .file-input-label:hover {
+    background: rgb(var(--app-accent) / 0.25);
+  }
+  .file-input-label:focus-within {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: 2px;
+  }
+
+  /* A text button that opens a file picker */
+  .file-input-trigger {
+    padding: 0;
+    font-weight: 500;
+    color: rgb(var(--app-accent-on-tint));
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s ease;
+  }
+  .file-input-trigger:hover {
+    color: rgb(var(--app-accent-hover));
+  }
+
+  /* Identifiers and digests: monospace with ligatures off, so characters read one by one */
+  .app-mono {
+    font-family: var(--app-font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .app-skeleton-bar {
+    background: rgb(var(--app-border) / 0.6);
+  }
+}

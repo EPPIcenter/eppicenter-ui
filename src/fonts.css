@@ -1,0 +1,7 @@
+/*
+ * The two families, bundled so apps work offline (the desktop app must not fetch fonts at runtime).
+ * DM Sans with its optical-size axis, for headings; Source Sans 3 for body text. Both are OFL-1.1.
+ * Monospace uses the system font.
+ */
+@import "@fontsource-variable/dm-sans/opsz.css";
+@import "@fontsource-variable/source-sans-3/wght.css";

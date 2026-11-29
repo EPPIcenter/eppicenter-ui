@@ -1,0 +1,30 @@
+/*
+ * Tailwind v4 utilities for the tokens: bg-app-card, text-app-accent, border-app-border, font-display and so on.
+ * Import after "tailwindcss". `inline` makes each utility read the token where it is used,
+ * so a data-theme set on any element, not only <html>, themes everything inside it.
+ */
+@theme inline {
+  --color-app-bg: rgb(var(--app-bg));
+  --color-app-surface: rgb(var(--app-surface));
+  --color-app-card: rgb(var(--app-card));
+  --color-app-accent: rgb(var(--app-accent));
+  --color-app-accent-hover: rgb(var(--app-accent-hover));
+  --color-app-accent-muted: rgb(var(--app-accent-muted));
+  --color-app-accent-on-tint: rgb(var(--app-accent-on-tint));
+  --color-app-on-accent: rgb(var(--app-on-accent));
+  --color-app-text: rgb(var(--app-text));
+  --color-app-text-muted: rgb(var(--app-text-muted));
+  --color-app-border: rgb(var(--app-border));
+  --color-app-trend-up: rgb(var(--app-trend-up));
+  --color-app-trend-down: rgb(var(--app-trend-down));
+  --color-app-badge: rgb(var(--app-badge));
+  --color-app-badge-bg: rgb(var(--app-badge-bg));
+  --color-app-standard: rgb(var(--app-standard));
+  --color-app-standard-muted: rgb(var(--app-standard-muted));
+  --color-app-success-text: rgb(var(--app-success-text));
+  --color-app-danger-text: rgb(var(--app-danger-text));
+  --color-app-warning-text: rgb(var(--app-warning-text));
+  --font-sans: var(--app-font-sans);
+  --font-display: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
+}

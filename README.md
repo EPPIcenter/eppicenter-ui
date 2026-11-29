@@ -1,0 +1,116 @@
+# @eppicenter/ui
+
+Design tokens and shared styles for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. This first release is CSS only: colour and type tokens for eight themes, the two font families, base styles, a few shared classes, and the mapping that turns the tokens into Tailwind v4 utilities. React components come next (see [Next](#next)).
+
+The design language started in sampledb3's web app (`packages/web/src/styles`). A few values differ from sampledb3 so that every theme meets WCAG AA; see [Changes from sampledb3](#changes-from-sampledb3).
+
+## Install
+
+Until the package is published, install it from Git, pinned to a tag:
+
+```sh
+pnpm add github:eppicenter/eppicenter-ui#v0.1.0
+# or, with bun
+bun add github:eppicenter/eppicenter-ui#v0.1.0
+```
+
+To work on the package and an app together, link the local checkout instead (`pnpm add link:../eppicenter-ui`).
+
+## Use
+
+With Tailwind v4, in the app's main stylesheet:
+
+```css
+@import "tailwindcss";
+@import "@eppicenter/ui/theme.css";
+@import "@eppicenter/ui";
+```
+
+Without Tailwind, the last line on its own is enough.
+
+| Import | What it holds |
+|---|---|
+| `@eppicenter/ui` | `fonts.css`, `tokens.css` and `base.css`, in that order |
+| `@eppicenter/ui/tokens.css` | The `--app-*` tokens for the eight themes |
+| `@eppicenter/ui/fonts.css` | DM Sans (headings) and Source Sans 3 (body), bundled for offline use |
+| `@eppicenter/ui/base.css` | Body and selection styles; `.app-card`, `.app-section-title`, `.app-link`, `.app-mono`, form controls, file inputs, skeleton bars |
+| `@eppicenter/ui/theme.css` | Tailwind utilities such as `bg-app-card`, `text-app-accent`, `text-app-danger-text`, `font-display` |
+
+Base styles sit in the `base` and `components` cascade layers, so Tailwind utilities override them.
+
+## Themes
+
+Set `data-theme` on `<html>`. Light is the default when the attribute is missing.
+
+`light`, `dark`, `sepia`, `high-contrast`, `ocean`, `warm-dark`, `forest`, `rose`
+
+Each theme also sets `color-scheme`, so native scrollbars and form controls match. To follow the operating system's setting, as Commander does:
+
+```js
+const dark = window.matchMedia("(prefers-color-scheme: dark)");
+const apply = () => (document.documentElement.dataset.theme = dark.matches ? "dark" : "light");
+apply();
+dark.addEventListener("change", apply);
+```
+
+To compare the themes, run `pnpm install` and open `preview/index.html`.
+
+## Tokens
+
+Colours are space-separated RGB, so they take an alpha: `rgb(var(--app-accent) / 0.2)`.
+
+| Group | Tokens |
+|---|---|
+| Surfaces | `--app-bg` (page), `--app-surface` (bars, table headers), `--app-card` |
+| Accent | `--app-accent`, `--app-accent-hover`, `--app-accent-muted` (tint), `--app-accent-on-tint` (text on the tint), `--app-on-accent` (text on an accent fill) |
+| Text | `--app-text`, `--app-text-muted` |
+| Lines | `--app-border`, `--app-bg-grid` |
+| Status fills | `--app-trend-up` (success), `--app-trend-down` (danger), `--app-standard` (warning), `--app-standard-muted`, `--app-badge`, `--app-badge-bg` |
+| Status text | `--app-success-text`, `--app-danger-text`, `--app-warning-text` |
+| Type | `--app-font-sans`, `--app-font-display`, `--app-font-mono` |
+| Charts | `--app-chart-1` to `--app-chart-8` |
+| Selection | `--app-selection-bg`, `--app-selection-fg` |
+
+Use a status fill for dots, tints and borders, and the matching status text token for words. A status pill is the text token on its fill at 10 % (12 % for warning), with a 30 % border. Fills used as text are not checked for contrast.
+
+## Changes from sampledb3
+
+All themes:
+
+- The fonts are bundled from Fontsource instead of loaded from Google Fonts, so the desktop app works offline.
+- Each theme sets `color-scheme`.
+- New tokens: `--app-on-accent`, `--app-success-text`, `--app-danger-text` and `--app-warning-text`. sampledb3 had no token for text on an accent fill, or for status words.
+
+Values changed to meet AA. Each one failed the contrast test with sampledb3's value:
+
+| Theme | Token | sampledb3 | Now | Failed pair |
+|---|---|---|---|---|
+| light | `--app-accent` | `20 184 166` | `15 118 110` | White label on the primary button, 2.5:1; links, 2.3 to 2.5:1 |
+| light | `--app-accent-hover` | `13 148 136` | `17 94 89` | Hovered links, 3.7:1 |
+| light | `--app-text-muted` | `100 116 139` | `96 112 135` | Muted text on the surface colour, 4.3:1 |
+| light | `--app-selection-bg` | `20 184 166` | `153 246 228` | Selected text, 3.8:1 |
+| dark | `--app-text-muted` | `148 163 184` | `161 174 193` | Muted text on a card, 4.0:1 |
+| ocean | `--app-accent` | `14 165 233` | `3 105 161` | Links, 2.4 to 2.8:1 |
+| ocean | `--app-accent-hover` | `2 132 199` | `7 89 133` | Hovered links, 4.1:1 |
+| ocean | `--app-selection-bg` | `14 165 233` | `3 105 161` | Selected text, 2.8:1 |
+| warm-dark | `--app-accent-on-tint` | `120 53 15` | `254 243 199` | Text on the accent tint, 1.7:1 |
+| rose | `--app-accent` | `225 29 72` | `190 18 60` | Links on the page and surface, 3.9 to 4.3:1 |
+| rose | `--app-accent-hover` | `190 18 60` | `159 18 57` | Kept one step darker than the accent |
+| rose | `--app-accent-on-tint` | `190 18 60` | `159 18 57` | Text on the accent tint, 4.5:1 rounded down |
+| rose | `--app-selection-bg` | `225 29 72` | `190 18 60` | Follows the accent |
+
+The chart palettes are unchanged.
+
+## Change a token
+
+1. Edit `src/tokens.css`. Every theme must define every token that `light` defines.
+2. If the token should be a Tailwind utility, add it to `src/theme.css`.
+3. Run `pnpm test`. It checks that each theme defines the same tokens, and that every text pair an app draws meets 4.5:1 in every theme. The pairs, and where each appears, are listed in `test/contrast.test.mjs`.
+
+## Next
+
+React components, added one at a time as Commander adopts them and sampledb3 switches over. They start from sampledb3's `src/ui` (`Button`, `Modal`, `EmptyState`, `SectionMessage`, `PageError`, `AsyncPresentation`). Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
+
+## Licence
+
+MIT. DM Sans and Source Sans 3 are under the SIL Open Font License 1.1 and come from the Fontsource packages listed in `package.json`.
