@@ -599,7 +599,11 @@ function Sidebar({
   const renderItem = (item, path, sub) => {
     const key = `${path}/${item.key ?? item.label}`;
     const icon = item.icon != null && /* @__PURE__ */ jsx13("span", { className: "app-sidebar__icon", "aria-hidden": "true", children: item.icon });
-    const text = /* @__PURE__ */ jsx13("span", { className: "app-sidebar__text", children: item.label });
+    const text = /* @__PURE__ */ jsxs11(Fragment2, { children: [
+      /* @__PURE__ */ jsx13("span", { className: "app-sidebar__text", children: item.label }),
+      item.count != null && /* @__PURE__ */ jsx13("span", { className: "app-sidebar__count", children: item.count }),
+      item.badge
+    ] });
     if (item.children && item.children.length > 0) {
       const childActive = item.children.some(isActiveDeep);
       const open = toggled[key] ?? childActive;
@@ -671,6 +675,8 @@ function Sidebar({
         {
           type: "button",
           className: className2,
+          "aria-expanded": item.expanded,
+          "aria-controls": item.controls,
           onClick: () => {
             onClick();
             onNavigate?.();

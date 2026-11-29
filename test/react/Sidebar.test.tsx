@@ -110,4 +110,51 @@ describe("Sidebar", () => {
     render(<Sidebar label="Main" sections={sections()} />);
     expect(screen.getAllByTestId("icon")[0].parentElement).toHaveAttribute("aria-hidden", "true");
   });
+
+  it("shows a count and a badge after an item's label", () => {
+    render(
+      <Sidebar
+        label="Main"
+        sections={[
+          {
+            items: [
+              { label: "Proposals", onClick: vi.fn(), count: 3 },
+              { label: "Runs", href: "/runs", badge: <span data-testid="new">New</span> },
+            ],
+          },
+        ]}
+      />,
+    );
+    const proposals = screen.getByRole("button", { name: /Proposals/ });
+    expect(proposals.querySelector(".app-sidebar__count")).toHaveTextContent("3");
+    expect(within(screen.getByRole("link", { name: /Runs/ })).getByTestId("new")).toBeInTheDocument();
+  });
+
+  it("lets an action say what it opens, with aria-expanded and aria-controls", async () => {
+    const user = userEvent.setup();
+    const onToggle = vi.fn();
+    const { rerender } = render(
+      <Sidebar
+        label="Main"
+        sections={[{ items: [{ label: "Assistant", onClick: onToggle, expanded: false, controls: "assistant-drawer" }] }]}
+      />,
+    );
+    const toggle = screen.getByRole("button", { name: "Assistant" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveAttribute("aria-controls", "assistant-drawer");
+    await user.click(toggle);
+    expect(onToggle).toHaveBeenCalledOnce();
+    rerender(
+      <Sidebar
+        label="Main"
+        sections={[{ items: [{ label: "Assistant", onClick: onToggle, expanded: true, controls: "assistant-drawer" }] }]}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Assistant" })).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("leaves aria-expanded off actions that do not open anything", () => {
+    render(<Sidebar label="Main" sections={sections()} />);
+    expect(screen.getByRole("button", { name: "Start tutorial" })).not.toHaveAttribute("aria-expanded");
+  });
 });

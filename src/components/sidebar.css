@@ -152,6 +152,19 @@
     color: rgb(var(--app-text-muted));
     transition: transform 0.2s ease;
   }
+  /* Always muted text on the card colour, a tested pair, whatever the link's own colours. */
+  .app-sidebar__count {
+    flex-shrink: 0;
+    padding: 0 0.375rem;
+    border: 1px solid rgb(var(--app-border));
+    border-radius: 999px;
+    background: rgb(var(--app-card));
+    color: rgb(var(--app-text-muted));
+    font-size: 0.625rem;
+    line-height: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
   .app-sidebar__chevron--open {
     transform: rotate(180deg);
   }

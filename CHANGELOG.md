@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add `Breadcrumbs`, a bar of links up the hierarchy ending in the current page, router-agnostic through `renderLink` like `Sidebar`.
+- `Sidebar` items take `count` and `badge` after the label, and actions take `expanded` and `controls` (aria-expanded, aria-controls) for a panel, drawer or menu they open. README: a page-layout recipe for a sticky sidebar and a shrinkable main area.
 
 ## 0.5.1
 

@@ -75,10 +75,30 @@ import { Button, buttonClassName } from "@eppicenter/ui/react";
 | `SectionMessage` | One status line inside a section or tab. `variant="loading"` (default) is announced politely; `variant="error"` is an alert in the danger colour. `align="start"` drops the padding and centring, for a line inside a dense section. |
 | `SegmentedControl` | Mutually exclusive choices side by side, such as Upload or Adopt: `label` names the group, `options` lists `{ value, label, disabled? }`, and `value` with `onChange` hold the choice. It is a radio group with one Tab stop; the arrow keys, Home and End move the choice and skip disabled options. `size="sm"` is compact. |
 | `SidePanel` | A panel beside a list that shows one item more closely without leaving it: `title` (its name for screen readers; `h2` unless `titleAs`), optional `eyebrow` above it, `onClose` for a close button, and `footer` pinned below the scrolling body. It is not a dialog, and the app positions it and gives it a height. `actions` puts controls in the header before the close button. `variant="inline"` makes it a bordered card in the page flow, as wide as its grid cell, instead of a docked column. |
-| `Sidebar` | The app's side navigation frame: `header`, optional `beforeNav` (a search button), titled `sections` of items, and `footer`. An item is a link (`href`), an external link (`external`, new tab), an action (`onClick`) or a group (`children`, opens and closes; starts open when a child is active). The app marks `active` items, so no router is needed; pass `renderLink` to draw internal links with the router's `Link`, and `onNavigate` to close a mobile drawer. 208 px wide (`--app-sidebar-width`); the app positions it and gives it a height. |
+| `Sidebar` | The app's side navigation frame: `header`, optional `beforeNav` (a search button), titled `sections` of items, and `footer`. An item is a link (`href`), an external link (`external`, new tab), an action (`onClick`) or a group (`children`, opens and closes; starts open when a child is active). The app marks `active` items, so no router is needed; pass `renderLink` to draw internal links with the router's `Link`, and `onNavigate` to close a mobile drawer. 208 px wide (`--app-sidebar-width`); the app positions it and gives it a height. An item can show `count` (a small badge) or any `badge` after its label; an action that opens a panel, drawer or menu passes `expanded` and `controls` (aria-expanded, aria-controls) and renders what it opens itself. |
 | `Steps` | A horizontal step marker for a multi-step task. `steps` names each step; `current` is the index of the current step (pass `steps.length` when all are done). Done steps show a check, the current one has `aria-current="step"`, and each says its state in words (Done, Current step, Step N), so nothing depends on colour. The list is named Progress unless given `aria-label`. `orientation="vertical"` stacks the steps, for narrow spaces or long names. |
 
 Every component takes `className` (`Modal` takes `panelClassName`, `contentClassName`, `titleClassName`, `overlayClassName` and `backdropClassName`), added after its own classes.
+
+### Page layout with a sidebar
+
+The toolkit does not ship a page frame yet. This is the shape Commander uses: a row with the sidebar pinned to the window's height, and a main area that may shrink and scrolls with the page.
+
+```tsx
+<div className="page">
+  <Sidebar label="Main" sections={sections} />
+  <main>{page}</main>
+</div>
+```
+
+```css
+/* In the app's own stylesheet */
+.page { display: flex; min-height: 100dvh; }
+.page > .app-sidebar { position: sticky; top: 0; height: 100dvh; flex-shrink: 0; z-index: 10; }
+.page > main { flex: 1; min-width: 0; container-type: inline-size; }
+```
+
+`min-width: 0` lets wide tables scroll inside the main area instead of widening the page. sampledb3 instead fixes the sidebar to the left edge and gives the main area a matching left margin, and on small screens turns the sidebar into a drawer (off-screen until opened, with an overlay); that stays in the app.
 
 ### Tones
 
