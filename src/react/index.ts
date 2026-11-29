@@ -1,5 +1,6 @@
 export { Banner, type BannerProps } from "./Banner";
 export { Button, BUTTON_VARIANTS, buttonClassName, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
+export { DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, type SortDirection } from "./DataTable";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { FilterChip, type FilterChipProps } from "./FilterChip";
 export { Modal, type ModalProps, type ModalSize } from "./Modal";

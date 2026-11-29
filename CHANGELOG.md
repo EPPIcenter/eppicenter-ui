@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `DataTable`: columns with optional renderers, end alignment and wrapping; a controlled sort shown with `aria-sort` and header buttons; keyboard-reachable clickable rows that leave inner buttons and links alone; normal and compact density; an empty row. Sorting, filtering, paging and loading stay with the app.
+
 ## 0.4.0
 
 - Add `FilterChip` (a filter's label and value, active in the accent tint, with an optional remove button or a picker-opening body), `SegmentedControl` (a radio group of side-by-side choices with arrow-key movement) and `SidePanel` (a non-modal detail panel with a header, scrolling body and pinned footer). `Banner` and `SidePanel` take the same `titleAs` type as `EmptyState` and `PageError`.

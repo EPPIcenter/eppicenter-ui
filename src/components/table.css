@@ -1,0 +1,113 @@
+/* DataTable: header on the surface colour, hairline rows, 24 px at the outer edges so it lines up with a card's padding. */
+
+@layer components {
+  .app-table-scroll {
+    overflow-x: auto;
+  }
+  .app-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: rgb(var(--app-text));
+  }
+  .app-table thead {
+    background: rgb(var(--app-surface));
+  }
+  .app-table th {
+    padding: 0.75rem 0.75rem;
+    text-align: left;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: rgb(var(--app-text-muted));
+  }
+  .app-table td {
+    padding: 1rem 0.75rem;
+    border-top: 1px solid rgb(var(--app-border));
+    vertical-align: top;
+  }
+  .app-table__cell {
+    white-space: nowrap;
+  }
+  .app-table__cell--wrap {
+    white-space: normal;
+  }
+  .app-table__cell--end {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .app-table th:first-child,
+  .app-table td:first-child {
+    padding-left: 1.5rem;
+  }
+  .app-table th:last-child,
+  .app-table td:last-child {
+    padding-right: 1.5rem;
+  }
+
+  .app-table--compact {
+    font-size: 0.8125rem;
+  }
+  .app-table--compact th {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .app-table--compact td {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+  }
+
+  .app-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .app-table__cell--end .app-table__sort {
+    flex-direction: row-reverse;
+  }
+  .app-table__sort:hover {
+    color: rgb(var(--app-text));
+  }
+  .app-table__sort:focus-visible {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+  .app-table__sort-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    opacity: 0.45;
+  }
+  .app-table__sort-icon--active {
+    opacity: 1;
+  }
+
+  .app-table__row--clickable {
+    cursor: pointer;
+  }
+  .app-table__row--clickable:hover {
+    background: rgb(var(--app-surface));
+  }
+  .app-table__row--clickable:focus-visible {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: -2px;
+  }
+
+  .app-table__empty {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    white-space: normal;
+    color: rgb(var(--app-text-muted));
+  }
+}
