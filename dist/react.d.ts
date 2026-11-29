@@ -212,4 +212,30 @@ interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"
  */
 declare function Steps({ steps, current, className, "aria-label": ariaLabel, ...rest }: StepsProps): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Steps, type StepsProps, TONES, type Tone, buttonClassName, toneClassName };
+interface TabItem<T extends string = string> {
+    value: T;
+    label: ReactNode;
+    /** A number shown in a small neutral badge after the label, such as the items in that section. */
+    count?: number;
+    /** Anything else shown after the label, such as a Pill with the section's status. */
+    badge?: ReactNode;
+    disabled?: boolean;
+}
+interface TabsProps<T extends string = string> {
+    tabs: ReadonlyArray<TabItem<T>>;
+    value: T;
+    onChange: (value: T) => void;
+    /** Accessible name of the tab list, such as "Study sections". */
+    label: string;
+    /** The selected tab's content. When given, it renders in a tab panel linked to the tab; omit it to render the panel yourself. */
+    children?: ReactNode;
+    className?: string;
+    panelClassName?: string;
+}
+/**
+ * Underline tabs. Only the selected tab is in the Tab order; the arrow keys, Home and End move between
+ * tabs and select them, skipping disabled ones. The selected tab is drawn in the accent colour.
+ */
+declare function Tabs<T extends string>({ tabs, value, onChange, label, children, className, panelClassName, }: TabsProps<T>): react_jsx_runtime.JSX.Element;
+
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };

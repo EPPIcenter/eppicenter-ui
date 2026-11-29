@@ -453,6 +453,81 @@ function stateLabel(state, index) {
 function Check() {
   return /* @__PURE__ */ jsx11("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round", children: /* @__PURE__ */ jsx11("path", { d: "M5 13l4 4L19 7" }) });
 }
+
+// src/react/Tabs.tsx
+import { useId as useId4, useRef as useRef3 } from "react";
+import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+function Tabs({
+  tabs,
+  value,
+  onChange,
+  label,
+  children,
+  className,
+  panelClassName
+}) {
+  const baseId = useId4();
+  const listRef = useRef3(null);
+  const hasPanel = children !== void 0 && children !== null;
+  const tabId = (v) => `${baseId}-tab-${v}`;
+  const panelId = `${baseId}-panel`;
+  const enabled = tabs.filter((t) => !t.disabled);
+  const select = (next) => {
+    if (!next) return;
+    onChange(next.value);
+    listRef.current?.querySelector(`#${CSS.escape(tabId(next.value))}`)?.focus();
+  };
+  const onKeyDown = (event) => {
+    const at = enabled.findIndex((t) => t.value === value);
+    const step = (by) => enabled[(at + by + enabled.length) % enabled.length];
+    const moves = {
+      ArrowRight: () => step(1),
+      ArrowLeft: () => step(-1),
+      Home: () => enabled[0],
+      End: () => enabled[enabled.length - 1]
+    };
+    const move = moves[event.key];
+    if (!move) return;
+    event.preventDefault();
+    select(move());
+  };
+  return /* @__PURE__ */ jsxs10("div", { className: join("app-tabs", className), children: [
+    /* @__PURE__ */ jsx12("div", { ref: listRef, role: "tablist", "aria-label": label, className: "app-tabs__list", onKeyDown, children: tabs.map((t) => {
+      const selected = t.value === value;
+      return /* @__PURE__ */ jsxs10(
+        "button",
+        {
+          id: tabId(t.value),
+          type: "button",
+          role: "tab",
+          "aria-selected": selected,
+          "aria-controls": hasPanel && selected ? panelId : void 0,
+          tabIndex: selected ? 0 : -1,
+          disabled: t.disabled,
+          className: join("app-tabs__tab", selected && "app-tabs__tab--active"),
+          onClick: () => onChange(t.value),
+          children: [
+            t.label,
+            t.count != null && /* @__PURE__ */ jsx12("span", { className: "app-tabs__count", children: t.count }),
+            t.badge
+          ]
+        },
+        t.value
+      );
+    }) }),
+    hasPanel && /* @__PURE__ */ jsx12(
+      "div",
+      {
+        id: panelId,
+        role: "tabpanel",
+        "aria-labelledby": tabId(value),
+        tabIndex: 0,
+        className: join("app-tabs__panel", panelClassName),
+        children
+      }
+    )
+  ] });
+}
 export {
   BUTTON_VARIANTS,
   Banner,
@@ -467,6 +542,7 @@ export {
   SidePanel,
   Steps,
   TONES,
+  Tabs,
   buttonClassName,
   toneClassName
 };
