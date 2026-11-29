@@ -1,0 +1,78 @@
+/*
+ * Tones: the colour roles a component can take, shared by Pill and any later component with a tone prop.
+ * Each .app-tone-* class sets four variables:
+ *   --app-tone-text    RGB triplet for words: rgb(var(--app-tone-text))
+ *   --app-tone-fill    RGB triplet for dots, icons and solid accents
+ *   --app-tone-bg      a ready colour for the tint behind the words
+ *   --app-tone-border  a ready colour for the edge
+ * The text-on-bg pairs are contrast-checked in every theme by test/contrast.test.mjs, which reads this file.
+ */
+
+@layer components {
+  .app-tone-success {
+    --app-tone-text: var(--app-success-text);
+    --app-tone-fill: var(--app-trend-up);
+    --app-tone-bg: rgb(var(--app-trend-up) / 0.1);
+    --app-tone-border: rgb(var(--app-trend-up) / 0.3);
+  }
+  .app-tone-danger {
+    --app-tone-text: var(--app-danger-text);
+    --app-tone-fill: var(--app-trend-down);
+    --app-tone-bg: rgb(var(--app-trend-down) / 0.1);
+    --app-tone-border: rgb(var(--app-trend-down) / 0.3);
+  }
+  .app-tone-warning {
+    --app-tone-text: var(--app-warning-text);
+    --app-tone-fill: var(--app-standard);
+    --app-tone-bg: rgb(var(--app-standard) / 0.12);
+    --app-tone-border: rgb(var(--app-standard) / 0.3);
+  }
+  .app-tone-info {
+    --app-tone-text: var(--app-info-text);
+    --app-tone-fill: var(--app-info);
+    --app-tone-bg: rgb(var(--app-info) / 0.1);
+    --app-tone-border: rgb(var(--app-info) / 0.3);
+  }
+  .app-tone-neutral {
+    --app-tone-text: var(--app-text-muted);
+    --app-tone-fill: var(--app-text-muted);
+    --app-tone-bg: rgb(var(--app-surface));
+    --app-tone-border: rgb(var(--app-border));
+  }
+  .app-tone-category-1 {
+    --app-tone-text: var(--app-category-1-text);
+    --app-tone-fill: var(--app-category-1);
+    --app-tone-bg: rgb(var(--app-category-1) / 0.12);
+    --app-tone-border: rgb(var(--app-category-1) / 0.3);
+  }
+  .app-tone-category-2 {
+    --app-tone-text: var(--app-category-2-text);
+    --app-tone-fill: var(--app-category-2);
+    --app-tone-bg: rgb(var(--app-category-2) / 0.12);
+    --app-tone-border: rgb(var(--app-category-2) / 0.3);
+  }
+  .app-tone-category-3 {
+    --app-tone-text: var(--app-category-3-text);
+    --app-tone-fill: var(--app-category-3);
+    --app-tone-bg: rgb(var(--app-category-3) / 0.12);
+    --app-tone-border: rgb(var(--app-category-3) / 0.3);
+  }
+  .app-tone-category-4 {
+    --app-tone-text: var(--app-category-4-text);
+    --app-tone-fill: var(--app-category-4);
+    --app-tone-bg: rgb(var(--app-category-4) / 0.12);
+    --app-tone-border: rgb(var(--app-category-4) / 0.3);
+  }
+  .app-tone-category-5 {
+    --app-tone-text: var(--app-category-5-text);
+    --app-tone-fill: var(--app-category-5);
+    --app-tone-bg: rgb(var(--app-category-5) / 0.12);
+    --app-tone-border: rgb(var(--app-category-5) / 0.3);
+  }
+  .app-tone-category-6 {
+    --app-tone-text: var(--app-category-6-text);
+    --app-tone-fill: var(--app-category-6);
+    --app-tone-bg: rgb(var(--app-category-6) / 0.12);
+    --app-tone-border: rgb(var(--app-category-6) / 0.3);
+  }
+}

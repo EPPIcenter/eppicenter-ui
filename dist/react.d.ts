@@ -1,5 +1,5 @@
 import * as react_jsx_runtime from 'react/jsx-runtime';
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import { ButtonHTMLAttributes, ReactNode, HTMLAttributes } from 'react';
 
 declare const BUTTON_VARIANTS: readonly ["primary", "secondary", "ghost", "danger"];
 /**
@@ -71,6 +71,26 @@ interface PageErrorProps {
 /** Stands in for a page or panel that failed to load. Announced as an alert. */
 declare function PageError({ title, message, onRetry, retryLabel, className, }: PageErrorProps): react_jsx_runtime.JSX.Element;
 
+/**
+ * The colour roles a component can take. Statuses mean something: success, danger, warning, info.
+ * neutral is for plain labels. The categories sort things without judging them (entity types, groups);
+ * use them in order so that six labels never share a hue.
+ */
+declare const TONES: readonly ["success", "danger", "warning", "info", "neutral", "category-1", "category-2", "category-3", "category-4", "category-5", "category-6"];
+type Tone = (typeof TONES)[number];
+/** The class that gives an element a tone's --app-tone-* variables (see components/tone.css). */
+declare function toneClassName(tone: Tone): string;
+
+interface PillProps extends HTMLAttributes<HTMLSpanElement> {
+    /** Defaults to neutral. */
+    tone?: Tone;
+    /** Shown before the label, at 12 px; hidden from screen readers, so the label must say everything. */
+    icon?: ReactNode;
+    children: ReactNode;
+}
+/** A small rounded label for a status (Pass, Held, Fail) or a category (Specimen, Study). */
+declare function Pill({ tone, icon, className, children, ...rest }: PillProps): react_jsx_runtime.JSX.Element;
+
 interface SectionMessageProps {
     message: ReactNode;
     /** loading is announced politely; error is announced at once and drawn in the danger colour. */
@@ -80,4 +100,4 @@ interface SectionMessageProps {
 /** A short status line inside a section or tab, such as "Loading timeline…". */
 declare function SectionMessage({ message, variant, className }: SectionMessageProps): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, SectionMessage, type SectionMessageProps, buttonClassName };
+export { BUTTON_VARIANTS, Button, type ButtonProps, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, Pill, type PillProps, SectionMessage, type SectionMessageProps, TONES, type Tone, buttonClassName, toneClassName };
