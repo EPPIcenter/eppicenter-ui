@@ -9,6 +9,10 @@
     line-height: 1.25rem;
     color: rgb(var(--app-text-muted));
   }
+  .app-section-message--start {
+    padding: 0;
+    text-align: start;
+  }
   .app-section-message--error {
     color: rgb(var(--app-danger-text));
   }

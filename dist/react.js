@@ -49,9 +49,9 @@ function Spinner() {
 
 // src/react/EmptyState.tsx
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
-function EmptyState({ title, description, action, className }) {
+function EmptyState({ title, description, action, titleAs: Title = "p", className }) {
   return /* @__PURE__ */ jsxs2("div", { className: join("app-panel-message", className), children: [
-    /* @__PURE__ */ jsx2("p", { className: "app-panel-message__title", children: title }),
+    /* @__PURE__ */ jsx2(Title, { className: "app-panel-message__title", children: title }),
     description != null && /* @__PURE__ */ jsx2("p", { className: "app-panel-message__description", children: description }),
     action != null && /* @__PURE__ */ jsx2("div", { className: "app-panel-message__actions", children: action })
   ] });
@@ -95,6 +95,7 @@ function OpenModal({
   ariaLabel,
   footer,
   size = "md",
+  placement = "center",
   closeDisabled = false,
   showCloseButton = true,
   panelClassName,
@@ -156,7 +157,7 @@ function OpenModal({
         },
         children: [
           /* @__PURE__ */ jsx3("div", { className: join("app-modal__backdrop", backdropClassName), "aria-hidden": true }),
-          /* @__PURE__ */ jsx3("div", { className: "app-modal__frame", children: /* @__PURE__ */ jsx3(
+          /* @__PURE__ */ jsx3("div", { className: join("app-modal__frame", placement === "top" && "app-modal__frame--top"), children: /* @__PURE__ */ jsx3(
             "div",
             {
               ref: panelRef,
@@ -226,10 +227,11 @@ function PageError({
   message,
   onRetry,
   retryLabel = "Try again",
+  titleAs: Title = "p",
   className
 }) {
   return /* @__PURE__ */ jsxs4("div", { role: "alert", className: join("app-panel-message", className), children: [
-    /* @__PURE__ */ jsx4("p", { className: "app-panel-message__title", children: title }),
+    /* @__PURE__ */ jsx4(Title, { className: "app-panel-message__title", children: title }),
     /* @__PURE__ */ jsx4("p", { className: "app-panel-message__description", children: message }),
     onRetry && /* @__PURE__ */ jsx4("div", { className: "app-panel-message__actions", children: /* @__PURE__ */ jsx4(Button, { variant: "secondary", onClick: onRetry, children: retryLabel }) })
   ] });
@@ -264,12 +266,17 @@ function Pill({ tone = "neutral", icon, className, children, ...rest }) {
 
 // src/react/SectionMessage.tsx
 import { jsx as jsx6 } from "react/jsx-runtime";
-function SectionMessage({ message, variant = "loading", className }) {
+function SectionMessage({ message, variant = "loading", align = "center", className }) {
   return /* @__PURE__ */ jsx6(
     "div",
     {
       role: variant === "error" ? "alert" : "status",
-      className: join("app-section-message", variant === "error" && "app-section-message--error", className),
+      className: join(
+        "app-section-message",
+        variant === "error" && "app-section-message--error",
+        align === "start" && "app-section-message--start",
+        className
+      ),
       children: message
     }
   );

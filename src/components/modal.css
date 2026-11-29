@@ -22,6 +22,10 @@
     box-sizing: border-box;
     padding: 1rem;
   }
+  .app-modal__frame--top {
+    align-items: flex-start;
+    padding-top: min(15vh, 8rem);
+  }
   .app-modal__panel {
     position: relative;
     width: 100%;
