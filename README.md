@@ -1,6 +1,6 @@
 # @eppicenter/ui
 
-Design tokens and shared styles for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. This first release is CSS only: colour and type tokens for eight themes, the two font families, base styles, a few shared classes, and the mapping that turns the tokens into Tailwind v4 utilities. React components come next (see [Next](#next)).
+Design tokens, shared styles and React components for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. It holds colour and type tokens for eight themes, the two font families, base styles, a few shared classes, the mapping that turns the tokens into Tailwind v4 utilities, and React components: `Button`, `Modal`, `EmptyState`, `PageError` and `SectionMessage`. More follow (see [Next](#next)).
 
 The design language started in sampledb3's web app (`packages/web/src/styles`). A few values differ from sampledb3 so that every theme meets WCAG AA; see [Changes from sampledb3](#changes-from-sampledb3).
 
@@ -28,15 +28,47 @@ With Tailwind v4, in the app's main stylesheet:
 
 Without Tailwind, the last line on its own is enough.
 
+With Vite, run Tailwind through the `@tailwindcss/vite` plugin, not `@tailwindcss/postcss`. Through PostCSS, Vite inlines the font CSS without rebasing its `url()`s, so the font files are left out of the build. The build only warns that they "didn't resolve".
+
+```js
+// vite.config.js
+import tailwindcss from "@tailwindcss/vite";
+export default { plugins: [tailwindcss()] };
+```
+
 | Import | What it holds |
 |---|---|
-| `@eppicenter/ui` | `fonts.css`, `tokens.css` and `base.css`, in that order |
+| `@eppicenter/ui` | `fonts.css`, `tokens.css`, `base.css` and `components.css`, in that order |
 | `@eppicenter/ui/tokens.css` | The `--app-*` tokens for the eight themes |
 | `@eppicenter/ui/fonts.css` | DM Sans (headings) and Source Sans 3 (body), bundled for offline use |
 | `@eppicenter/ui/base.css` | Body and selection styles; `.app-card`, `.app-section-title`, `.app-link`, `.app-mono`, form controls, file inputs, skeleton bars |
+| `@eppicenter/ui/components.css` | Styles for the React components, such as `.app-button` |
+| `@eppicenter/ui/react` | The React components (JavaScript, not CSS) |
 | `@eppicenter/ui/theme.css` | Tailwind utilities such as `bg-app-card`, `text-app-accent`, `text-app-danger-text`, `font-display` |
 
 Base styles sit in the `base` and `components` cascade layers, so Tailwind utilities override them.
+
+## Components
+
+The components are plain React, styled by classes in `components.css`, so they need the stylesheet but not Tailwind. React and React DOM are peer dependencies, never bundled (a test checks `dist/`); apps that only use the CSS do not need them.
+
+```tsx
+import { Button, buttonClassName } from "@eppicenter/ui/react";
+
+<Button onClick={save}>Save</Button>
+<Button variant="danger" loading={deleting}>Delete run</Button>
+<Link to="/runs/new" className={buttonClassName("primary")}>New run</Link>
+```
+
+| Component | Notes |
+|---|---|
+| `Button` | Variants `primary` (default), `secondary`, `ghost` and `danger`. `loading` shows a spinner, disables the button and sets `aria-busy`. `type` defaults to `button`, so a button in a form does not submit it by accident. `className` is added after the button's own classes, and Tailwind utilities in it win. `buttonClassName(variant, { loading, className })` gives a link or other element the same look. |
+| `Modal` | A dialog rendered into `document.body`. Give it `title` (or `ariaLabel`), `footer` for its buttons, and `size` `sm`, `md` (default), `lg` or `xl`. It moves focus inside when it opens, keeps Tab inside, stops the page scrolling, and returns focus when it closes. The backdrop, Escape and the close button call `onClose`; `closeDisabled` turns all three off, for example while a save runs. When dialogs stack, only the top one answers Escape. It is not a native `<dialog>`, because content that a library portals to `document.body`, such as a dropdown, would sit underneath one. |
+| `EmptyState` | A card that stands in for an empty list or page: `title`, optional `description` and `action`. |
+| `PageError` | Like `EmptyState`, for a page that failed to load, announced as an alert. `onRetry` adds a "Try again" button; `retryLabel` changes its text. |
+| `SectionMessage` | One status line inside a section or tab. `variant="loading"` (default) is announced politely; `variant="error"` is an alert in the danger colour. |
+
+Every component takes `className` (`Modal` takes `panelClassName`, `contentClassName`, `titleClassName`, `overlayClassName` and `backdropClassName`), added after its own classes.
 
 ## Themes
 
@@ -67,12 +99,16 @@ Colours are space-separated RGB, so they take an alpha: `rgb(var(--app-accent) /
 | Lines | `--app-border`, `--app-bg-grid` |
 | Status fills | `--app-trend-up` (success), `--app-trend-down` (danger), `--app-standard` (warning), `--app-standard-muted`, `--app-badge`, `--app-badge-bg` |
 | Status text | `--app-success-text`, `--app-danger-text`, `--app-warning-text` |
+| Info | `--app-info` (fill), `--app-info-text` |
+| Categories | `--app-category-1` to `--app-category-6` (fills), each with a `-text` token |
 | Destructive actions | `--app-danger` (button fill), `--app-danger-hover`, `--app-on-danger` (its label) |
 | Type | `--app-font-sans`, `--app-font-display`, `--app-font-mono` |
 | Charts | `--app-chart-1` to `--app-chart-8` |
 | Selection | `--app-selection-bg`, `--app-selection-fg` |
 
-Use a status fill for dots, tints and borders, and the matching status text token for words. A status pill is the text token on its fill at 10 % (12 % for warning), with a 30 % border. Fills used as text are not checked for contrast. A destructive button is `--app-on-danger` on `--app-danger` (Tailwind: `bg-app-danger hover:bg-app-danger-hover text-app-on-danger`), not white on `--app-trend-down`, which is too light for a white label.
+Use a status fill for dots, tints and borders, and the matching status text token for words. A status pill is the text token on its fill at 10 % (12 % for warning), with a 30 % border, on a card, the page or the surface colour. Info works the same way: `--app-info-text` on `--app-info` at 10 %. Fills used as text are not checked for contrast. A destructive button is `--app-on-danger` on `--app-danger` (Tailwind: `bg-app-danger hover:bg-app-danger-hover text-app-on-danger`), not white on `--app-trend-down`, which is too light for a white label.
+
+Categories are for labels that sort things without judging them, such as entity types. The six hues are violet, emerald, amber, pink, cyan and slate, in that order; use them in order so that six labels never share a hue. A category pill is `--app-category-N-text` on `--app-category-N` at 12 %, with a 30 % border (Tailwind: `bg-app-category-1/12 text-app-category-1-text border border-app-category-1/30`). Use the status tokens for anything that means good, bad or needs attention.
 
 ## Changes from sampledb3
 
@@ -80,7 +116,7 @@ All themes:
 
 - The fonts are bundled from Fontsource instead of loaded from Google Fonts, so the desktop app works offline.
 - Each theme sets `color-scheme`.
-- New tokens: `--app-on-accent`, `--app-success-text`, `--app-danger-text`, `--app-warning-text`, `--app-danger`, `--app-danger-hover` and `--app-on-danger`. sampledb3 had no token for text on an accent fill, for status words, or for a destructive button.
+- New tokens: `--app-on-accent`, `--app-success-text`, `--app-danger-text`, `--app-warning-text`, `--app-danger`, `--app-danger-hover`, `--app-on-danger`, `--app-info`, `--app-info-text` and the six `--app-category-*` pairs. sampledb3 had no token for text on an accent fill, for status words, for a destructive button, for informational status or for categories, and hard-coded Tailwind palette classes for the last two.
 
 Values changed to meet AA. Each one failed the contrast test with sampledb3's value:
 
@@ -108,9 +144,15 @@ The chart palettes are unchanged.
 2. If the token should be a Tailwind utility, add it to `src/theme.css`.
 3. Run `pnpm test`. It checks that each theme defines the same tokens, and that every text pair an app draws meets 4.5:1 in every theme. The pairs, and where each appears, are listed in `test/contrast.test.mjs`.
 
+## Change a component
+
+1. Edit the component in `src/react/` and its styles in `src/components.css`. Style with the tokens; do not use Tailwind classes, which apps would have to generate.
+2. Run `pnpm typecheck` and `pnpm test`.
+3. Run `pnpm build` and commit `dist/` with the change. Apps install this package from Git, which does not run a build, so `dist/` is what they get. CI fails if `dist/` does not match the source.
+
 ## Next
 
-React components, added one at a time as Commander adopts them and sampledb3 switches over. They start from sampledb3's `src/ui` (`Button`, `Modal`, `EmptyState`, `SectionMessage`, `PageError`, `AsyncPresentation`). Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
+More components, added one at a time as Commander adopts them and sampledb3 switches over. `AsyncPresentation` is the last piece of sampledb3's `src/ui` that could move. The component is plain React, but its helpers (`fromQuery` and friends) read TanStack Query results, so they would stay in the app. Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
 
 ## Licence
 

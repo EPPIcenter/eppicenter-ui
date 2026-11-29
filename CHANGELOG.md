@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- Add the first React component, `Button`, from `@eppicenter/ui/react`, with variants `primary`, `secondary`, `ghost` and `danger`, a `loading` state, and `buttonClassName()` for links that should look like buttons. Its styles are plain CSS in the new `components.css`, which `@eppicenter/ui` now imports. React and React DOM are optional peer dependencies, and a test checks that `dist/` bundles neither.
+- Add `Modal`, `EmptyState`, `PageError` and `SectionMessage`, also from sampledb3's `src/ui`. Compared with sampledb3's versions: `Modal` moves focus inside and returns it, keeps Tab inside, locks page scroll, closes only the top dialog on Escape, and has one centred layout instead of two; its sizes now grow in order (sampledb3's `xl` was narrower than `lg`). `EmptyState` and `PageError` have their own card style instead of borrowing a dashboard class. `SectionMessage` draws errors in the danger colour. `PageError` takes `retryLabel`.
+- `dist/` holds the built components and is committed; CI checks it matches the source.
+- Add `--app-info` and `--app-info-text` for informational status, with the same pill recipe as the other statuses.
+- Add six category hues, `--app-category-1` to `--app-category-6`, each with a `-text` token, for labels that carry no status, such as entity types. All of them have Tailwind utilities.
+- Light theme: `--app-success-text` is now `22 101 52` (was `21 128 61`). A success pill on the page colour was 4.43:1, and on the surface colour 4.23:1.
+- The contrast test now checks every pill over the card, the page and the surface colour, not only over the card.
+- README: with Vite, use `@tailwindcss/vite`; through `@tailwindcss/postcss` the bundled fonts are left out of the build.
+
 ## 0.2.0
 
 - Add `--app-danger`, `--app-danger-hover` and `--app-on-danger` for destructive buttons, in every theme, with Tailwind utilities (`bg-app-danger`, `hover:bg-app-danger-hover`, `text-app-on-danger`). The contrast test checks the label on both fills.

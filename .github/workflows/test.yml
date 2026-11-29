@@ -4,11 +4,21 @@ on:
     branches: [main]
   pull_request:
 jobs:
-  contrast:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      # dist/ is committed because apps install from Git; fail if it does not match the source.
+      - run: pnpm build
+      - name: Check dist/ is up to date
+        run: |
+          git status --porcelain -- dist
+          test -z "$(git status --porcelain -- dist)"

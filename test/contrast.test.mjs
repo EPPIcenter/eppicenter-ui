@@ -53,10 +53,16 @@ const PAIRS = [
     ["success-text", "trend-up", 0.1],
     ["danger-text", "trend-down", 0.1],
     ["warning-text", "standard", 0.12],
+    ["info-text", "info", 0.1],
+    ...[1, 2, 3, 4, 5, 6].map((n) => [`category-${n}-text`, `category-${n}`, 0.12]),
   ].flatMap(([fg, fill, alpha]) => [
-    [fg, "card", "status text on a card"],
-    [fg, "bg", "status text on the page"],
-    [fg, (t) => over(t.get(fill), alpha, t.get("card")), `status pill (${fill} at ${alpha} over the card)`],
+    [fg, "card", "status or category text on a card"],
+    [fg, "bg", "status or category text on the page"],
+    ...["card", "bg", "surface"].map((under) => [
+      fg,
+      (t) => over(t.get(fill), alpha, t.get(under)),
+      `pill (${fill} at ${alpha} over ${under})`,
+    ]),
   ]),
   ["warning-text", "standard-muted", "warning banner"],
 ];

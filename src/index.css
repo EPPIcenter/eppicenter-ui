@@ -1,4 +1,5 @@
-/* Everything except the Tailwind mapping: fonts, tokens for all themes, base styles and shared classes. */
+/* Everything except the Tailwind mapping: fonts, tokens for all themes, base styles, shared classes and component styles. */
 @import "./fonts.css";
 @import "./tokens.css";
 @import "./base.css";
+@import "./components.css";
