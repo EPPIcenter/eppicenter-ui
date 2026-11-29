@@ -24,6 +24,9 @@
   --color-app-success-text: rgb(var(--app-success-text));
   --color-app-danger-text: rgb(var(--app-danger-text));
   --color-app-warning-text: rgb(var(--app-warning-text));
+  --color-app-danger: rgb(var(--app-danger));
+  --color-app-danger-hover: rgb(var(--app-danger-hover));
+  --color-app-on-danger: rgb(var(--app-on-danger));
   --font-sans: var(--app-font-sans);
   --font-display: var(--app-font-display);
   --font-mono: var(--app-font-mono);

@@ -9,9 +9,9 @@ The design language started in sampledb3's web app (`packages/web/src/styles`). 
 Until the package is published, install it from Git, pinned to a tag:
 
 ```sh
-pnpm add github:eppicenter/eppicenter-ui#v0.1.0
+pnpm add github:EPPIcenter/eppicenter-ui#v0.2.0
 # or, with bun
-bun add github:eppicenter/eppicenter-ui#v0.1.0
+bun add github:EPPIcenter/eppicenter-ui#v0.2.0
 ```
 
 To work on the package and an app together, link the local checkout instead (`pnpm add link:../eppicenter-ui`).
@@ -67,11 +67,12 @@ Colours are space-separated RGB, so they take an alpha: `rgb(var(--app-accent) /
 | Lines | `--app-border`, `--app-bg-grid` |
 | Status fills | `--app-trend-up` (success), `--app-trend-down` (danger), `--app-standard` (warning), `--app-standard-muted`, `--app-badge`, `--app-badge-bg` |
 | Status text | `--app-success-text`, `--app-danger-text`, `--app-warning-text` |
+| Destructive actions | `--app-danger` (button fill), `--app-danger-hover`, `--app-on-danger` (its label) |
 | Type | `--app-font-sans`, `--app-font-display`, `--app-font-mono` |
 | Charts | `--app-chart-1` to `--app-chart-8` |
 | Selection | `--app-selection-bg`, `--app-selection-fg` |
 
-Use a status fill for dots, tints and borders, and the matching status text token for words. A status pill is the text token on its fill at 10 % (12 % for warning), with a 30 % border. Fills used as text are not checked for contrast.
+Use a status fill for dots, tints and borders, and the matching status text token for words. A status pill is the text token on its fill at 10 % (12 % for warning), with a 30 % border. Fills used as text are not checked for contrast. A destructive button is `--app-on-danger` on `--app-danger` (Tailwind: `bg-app-danger hover:bg-app-danger-hover text-app-on-danger`), not white on `--app-trend-down`, which is too light for a white label.
 
 ## Changes from sampledb3
 
@@ -79,7 +80,7 @@ All themes:
 
 - The fonts are bundled from Fontsource instead of loaded from Google Fonts, so the desktop app works offline.
 - Each theme sets `color-scheme`.
-- New tokens: `--app-on-accent`, `--app-success-text`, `--app-danger-text` and `--app-warning-text`. sampledb3 had no token for text on an accent fill, or for status words.
+- New tokens: `--app-on-accent`, `--app-success-text`, `--app-danger-text`, `--app-warning-text`, `--app-danger`, `--app-danger-hover` and `--app-on-danger`. sampledb3 had no token for text on an accent fill, for status words, or for a destructive button.
 
 Values changed to meet AA. Each one failed the contrast test with sampledb3's value:
 

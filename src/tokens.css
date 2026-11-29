@@ -38,6 +38,10 @@
   --app-success-text: 21 128 61;
   --app-danger-text: 185 28 28;
   --app-warning-text: 146 64 14;
+  /* Destructive actions: a danger fill, its hover, and the text drawn on it */
+  --app-danger: 185 28 28;
+  --app-danger-hover: 153 27 27;
+  --app-on-danger: 255 255 255;
   /* Typography */
   --app-font-sans: 'Source Sans 3 Variable', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
   --app-font-display: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
@@ -79,6 +83,9 @@
   --app-success-text: 134 239 172;
   --app-danger-text: 252 165 165;
   --app-warning-text: 253 186 116;
+  --app-danger: 248 113 113;
+  --app-danger-hover: 252 165 165;
+  --app-on-danger: 15 23 42;
   --app-chart-1: 45 212 191;
   --app-chart-2: 94 234 212;
   --app-chart-3: 20 184 166;
@@ -115,6 +122,9 @@
   --app-success-text: 22 101 52;
   --app-danger-text: 153 27 27;
   --app-warning-text: 146 64 14;
+  --app-danger: 185 28 28;
+  --app-danger-hover: 153 27 27;
+  --app-on-danger: 255 255 255;
   --app-chart-1: 24 78 74;
   --app-chart-2: 15 58 55;
   --app-chart-3: 45 112 108;
@@ -151,6 +161,9 @@
   --app-success-text: 0 100 0;
   --app-danger-text: 180 0 0;
   --app-warning-text: 133 60 0;
+  --app-danger: 180 0 0;
+  --app-danger-hover: 140 0 0;
+  --app-on-danger: 255 255 255;
   --app-chart-1: 0 102 204;
   --app-chart-2: 0 82 180;
   --app-chart-3: 51 133 255;
@@ -187,6 +200,9 @@
   --app-success-text: 22 101 52;
   --app-danger-text: 185 28 28;
   --app-warning-text: 146 64 14;
+  --app-danger: 185 28 28;
+  --app-danger-hover: 153 27 27;
+  --app-on-danger: 255 255 255;
   --app-chart-1: 14 165 233;
   --app-chart-2: 2 132 199;
   --app-chart-3: 56 189 248;
@@ -223,6 +239,9 @@
   --app-success-text: 134 239 172;
   --app-danger-text: 254 202 202;
   --app-warning-text: 253 186 116;
+  --app-danger: 252 165 165;
+  --app-danger-hover: 254 202 202;
+  --app-on-danger: 28 25 23;
   --app-chart-1: 251 191 36;
   --app-chart-2: 245 158 11;
   --app-chart-3: 217 119 6;
@@ -259,6 +278,9 @@
   --app-success-text: 134 239 172;
   --app-danger-text: 252 165 165;
   --app-warning-text: 253 186 116;
+  --app-danger: 248 113 113;
+  --app-danger-hover: 252 165 165;
+  --app-on-danger: 6 24 18;
   --app-chart-1: 74 222 128;
   --app-chart-2: 34 197 94;
   --app-chart-3: 22 163 74;
@@ -295,6 +317,9 @@
   --app-success-text: 22 101 52;
   --app-danger-text: 185 28 28;
   --app-warning-text: 146 64 14;
+  --app-danger: 185 28 28;
+  --app-danger-hover: 153 27 27;
+  --app-on-danger: 255 255 255;
   --app-chart-1: 225 29 72;
   --app-chart-2: 190 18 60;
   --app-chart-3: 244 63 94;

@@ -46,6 +46,8 @@ const PAIRS = [
   ["on-accent", "accent-hover", "hovered primary button label"],
   ["accent-on-tint", "accent-muted", "active navigation item, selected chip"],
   ["badge", "badge-bg", "count badges"],
+  ["on-danger", "danger", "destructive button label"],
+  ["on-danger", "danger-hover", "hovered destructive button label"],
   ["selection-fg", "selection-bg", "selected text"],
   ...[
     ["success-text", "trend-up", 0.1],
