@@ -1,5 +1,5 @@
 import * as react_jsx_runtime from 'react/jsx-runtime';
-import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, OlHTMLAttributes } from 'react';
+import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, Key, OlHTMLAttributes } from 'react';
 
 /** The element for a component's title (EmptyState, PageError, Banner, SidePanel): a heading that fits the page's outline, or a paragraph. */
 type PanelTitleElement = "p" | "h2" | "h3" | "h4";
@@ -59,6 +59,48 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     children: ReactNode;
 }
 declare function Button({ variant, size, loading, disabled, className, type, children, ...rest }: ButtonProps): react_jsx_runtime.JSX.Element;
+
+type SortDirection = "ascending" | "descending";
+interface DataTableColumn<T> {
+    /** Identifies the column, and names the row field shown when there is no cell renderer. */
+    key: string;
+    label: ReactNode;
+    /** Draws the cell. Without it the cell shows String(row[key]), and nothing for null or undefined. */
+    cell?: (row: T) => ReactNode;
+    /** Makes the header a button that reports clicks to sort.onChange. */
+    sortable?: boolean;
+    /** end right-aligns the column, for numbers. */
+    align?: "start" | "end";
+    /** Lets long text wrap; cells stay on one line otherwise. */
+    wrap?: boolean;
+    className?: string;
+}
+interface DataTableSort {
+    column: string | null;
+    direction: SortDirection;
+    onChange: (column: string, direction: SortDirection) => void;
+}
+interface DataTableProps<T> {
+    columns: ReadonlyArray<DataTableColumn<T>>;
+    rows: ReadonlyArray<T>;
+    getRowKey: (row: T) => Key;
+    /** Accessible name of the table, such as "Model runs". */
+    label: string;
+    /** normal (default) or compact, for dense panels and cards. */
+    density?: "normal" | "compact";
+    /** The table shows this sort and reports header clicks; pass rows already in that order. */
+    sort?: DataTableSort;
+    /** Makes rows open on click, Enter or Space, and reachable with the arrow keys. */
+    onRowClick?: (row: T) => void;
+    /** Shown across all columns when there are no rows. */
+    empty?: ReactNode;
+    className?: string;
+}
+/**
+ * A table of rows. It draws and labels what it is given and leaves data work to the app: rows arrive
+ * already sorted, filtered and paged, and sorting is reported through sort.onChange.
+ */
+declare function DataTable<T>({ columns, rows, getRowKey, label, density, sort, onRowClick, empty, className, }: DataTableProps<T>): react_jsx_runtime.JSX.Element;
 
 interface EmptyStateProps {
     title: ReactNode;
@@ -238,4 +280,4 @@ interface TabsProps<T extends string = string> {
  */
 declare function Tabs<T extends string>({ tabs, value, onChange, label, children, className, panelClassName, }: TabsProps<T>): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };

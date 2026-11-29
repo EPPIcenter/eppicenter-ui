@@ -71,6 +71,15 @@
         <li class="app-steps__step app-steps__step--current" aria-current="step"><span class="app-steps__marker" aria-hidden="true">2</span><span class="app-steps__text"><span class="app-steps__state">Current step</span><span class="app-steps__label">Preflight</span></span></li>
         <li class="app-steps__step app-steps__step--upcoming"><span class="app-steps__marker" aria-hidden="true">3</span><span class="app-steps__text"><span class="app-steps__state">Step 3</span><span class="app-steps__label">Upload</span></span></li>
       </ol>
+      <div class="app-card" style="overflow:hidden;padding:0">
+        <div class="app-table-scroll"><table class="app-table app-table--compact" aria-label="Findings">
+          <thead><tr><th scope="col" class="app-table__cell">Check</th><th scope="col" class="app-table__cell app-table__cell--end" aria-sort="descending"><button type="button" class="app-table__sort">Wells<svg class="app-table__sort-icon app-table__sort-icon--active" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></th><th scope="col" class="app-table__cell">Result</th></tr></thead>
+          <tbody>
+            <tr class="app-table__row--clickable" tabindex="0"><td class="app-table__cell">Control check</td><td class="app-table__cell app-table__cell--end">96</td><td class="app-table__cell"><span class="app-pill app-tone-danger">Fail</span></td></tr>
+            <tr class="app-table__row--clickable" tabindex="-1"><td class="app-table__cell">Plate map</td><td class="app-table__cell app-table__cell--end">0</td><td class="app-table__cell"><span class="app-pill app-tone-success">Pass</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
       <div class="app-tabs">
         <div class="app-tabs__list" role="tablist" aria-label="Analysis sections">
           <button class="app-tabs__tab app-tabs__tab--active" role="tab" aria-selected="true" type="button">Control check <span class="app-pill app-tone-danger">Fail</span></button>
