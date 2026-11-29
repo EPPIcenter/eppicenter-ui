@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `Breadcrumbs`, a bar of links up the hierarchy ending in the current page, router-agnostic through `renderLink` like `Sidebar`.
+
 ## 0.5.1
 
 - `DataTable`: a click anywhere in a sortable header cell sorts, not only on its label; the button inside keeps keyboard access and the sort fires once either way.

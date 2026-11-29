@@ -34,6 +34,32 @@ interface BannerProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
  */
 declare function Banner({ tone, title, titleAs: Title, icon, actions, className, children, ...rest }: BannerProps): react_jsx_runtime.JSX.Element;
 
+interface BreadcrumbItem {
+    label: ReactNode;
+    /** Where the crumb leads. The last item is the current page and is never a link. */
+    href?: string;
+}
+/** What renderLink receives; spread everything but href onto the app's link component. */
+interface BreadcrumbLinkProps {
+    href: string;
+    className: string;
+    children: ReactNode;
+}
+interface BreadcrumbsProps {
+    /** From the top of the hierarchy down to the current page. */
+    items: ReadonlyArray<BreadcrumbItem>;
+    /** Accessible name of the navigation. Defaults to "Breadcrumb". */
+    label?: string;
+    /** Draws a link with the app's own link component. Defaults to a plain <a>. */
+    renderLink?: (props: BreadcrumbLinkProps) => ReactNode;
+    className?: string;
+}
+/**
+ * Where the current page sits: a bar of links up the hierarchy, ending in the current page.
+ * Like Sidebar, it knows nothing about routing; pass renderLink to use the app's link component.
+ */
+declare function Breadcrumbs({ items, label, renderLink, className, }: BreadcrumbsProps): react_jsx_runtime.JSX.Element;
+
 declare const BUTTON_VARIANTS: readonly ["primary", "secondary", "ghost", "danger", "danger-secondary", "link"];
 /**
  * primary: the main action on a page or dialog. secondary: other actions.
@@ -348,4 +374,4 @@ interface TabsProps<T extends string = string> {
  */
 declare function Tabs<T extends string>({ tabs, value, onChange, label, children, className, panelClassName, }: TabsProps<T>): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalCloseReason, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, type BreadcrumbItem, type BreadcrumbLinkProps, Breadcrumbs, type BreadcrumbsProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalCloseReason, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };

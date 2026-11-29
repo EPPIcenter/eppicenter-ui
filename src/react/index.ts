@@ -1,4 +1,5 @@
 export { Banner, type BannerProps } from "./Banner";
+export { Breadcrumbs, type BreadcrumbItem, type BreadcrumbLinkProps, type BreadcrumbsProps } from "./Breadcrumbs";
 export { Button, BUTTON_VARIANTS, buttonClassName, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
 export { DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, type SortDirection } from "./DataTable";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
