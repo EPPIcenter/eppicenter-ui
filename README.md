@@ -82,7 +82,7 @@ A tone is a colour role, shared by every component with a `tone` prop: the statu
 | `--app-tone-bg` | colour | the tint behind the words |
 | `--app-tone-border` | colour | the edge |
 
-The contrast test reads `tone.css` and checks each tone's text on its background, laid over the card, the page and the surface colour, in every theme.
+The contrast test reads `tone.css` and checks each tone's text, and body text (`--app-text`), on its background, laid over the card, the page and the surface colour, in every theme.
 
 ## Themes
 
