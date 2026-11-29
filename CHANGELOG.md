@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Add `--app-info` and `--app-info-text` for informational status, with the same pill recipe as the other statuses.
+- Add six category hues, `--app-category-1` to `--app-category-6`, each with a `-text` token, for labels that carry no status, such as entity types. All of them have Tailwind utilities.
+- Light theme: `--app-success-text` is now `22 101 52` (was `21 128 61`). A success pill on the page colour was 4.43:1, and on the surface colour 4.23:1.
+- The contrast test now checks every pill over the card, the page and the surface colour, not only over the card.
+- README: with Vite, use `@tailwindcss/vite`; through `@tailwindcss/postcss` the bundled fonts are left out of the build.
+
 ## 0.2.0
 
 - Add `--app-danger`, `--app-danger-hover` and `--app-on-danger` for destructive buttons, in every theme, with Tailwind utilities (`bg-app-danger`, `hover:bg-app-danger-hover`, `text-app-on-danger`). The contrast test checks the label on both fills.
