@@ -94,8 +94,8 @@ for (const [name, tokens] of themes) {
   });
 }
 
-// Tones, read from the CSS that components use: each tone's text on its own background,
-// with that background laid over the card, the page and the surface colour.
+// Tones, read from the CSS that components use: each tone's text, and body text, on the tone's
+// own background, with that background laid over the card, the page and the surface colour.
 const toneCss = readFileSync(new URL("../src/components/tone.css", import.meta.url), "utf8");
 const tones = [...toneCss.matchAll(/\.app-tone-([\w-]+) \{([^}]*)\}/g)].map(([, tone, body]) => {
   const text = body.match(/--app-tone-text: var\(--app-([\w-]+)\);/)[1];
@@ -111,12 +111,16 @@ test("tone.css defines every tone", () => {
 });
 
 for (const [name, tokens] of themes) {
-  test(`${name}: every tone's text meets WCAG AA on its background`, () => {
+  test(`${name}: tone text and body text meet WCAG AA on every tone's background`, () => {
     const failures = [];
     for (const { tone, text, fill, alpha } of tones) {
       for (const under of ["card", "bg", "surface"]) {
-        const ratio = contrast(tokens.get(text), over(tokens.get(fill), alpha, tokens.get(under)));
+        const back = over(tokens.get(fill), alpha, tokens.get(under));
+        const ratio = contrast(tokens.get(text), back);
         if (ratio < AA) failures.push(`${tone} over ${under}: ${ratio.toFixed(2)}`);
+        // A banner puts body text, not only the tone's text, on the tone's background.
+        const body = contrast(tokens.get("text"), back);
+        if (body < AA) failures.push(`body text on ${tone} over ${under}: ${body.toFixed(2)}`);
       }
     }
     assert.deepEqual(failures, []);
