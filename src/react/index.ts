@@ -1,10 +1,13 @@
 export { Banner, type BannerProps } from "./Banner";
 export { Button, BUTTON_VARIANTS, buttonClassName, type ButtonProps, type ButtonSize, type ButtonVariant } from "./Button";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
+export { FilterChip, type FilterChipProps } from "./FilterChip";
 export { Modal, type ModalProps, type ModalSize } from "./Modal";
 export { PageError, type PageErrorProps } from "./PageError";
 export type { PanelTitleElement } from "./panel-title";
 export { Pill, type PillProps } from "./Pill";
 export { SectionMessage, type SectionMessageProps } from "./SectionMessage";
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./SegmentedControl";
+export { SidePanel, type SidePanelProps } from "./SidePanel";
 export { Steps, type StepsProps } from "./Steps";
 export { TONES, toneClassName, type Tone } from "./tone";

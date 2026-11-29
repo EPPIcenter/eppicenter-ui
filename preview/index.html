@@ -53,6 +53,19 @@
       <section class="app-banner app-tone-danger" aria-labelledby="b2">
         <div class="app-banner__body"><h2 class="app-banner__title" id="b2">4 errors must be fixed</h2><div class="app-banner__text">Correct the rows in the plate map and attach it again.</div></div>
       </section>
+      <div class="app-card" style="padding:12px 16px;display:flex;flex-direction:column;gap:10px">
+        <div role="radiogroup" aria-label="Search for" class="app-segmented"><button type="button" role="radio" aria-checked="true" class="app-segmented__option app-segmented__option--checked">Model runs</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="app-segmented__option">Model analyses</button></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="app-chip"><button type="button" class="app-chip__body"><span class="app-chip__label">Tool</span> <span class="app-chip__value">Any tool</span></button></span>
+          <span class="app-chip app-chip--active"><span class="app-chip__body"><span class="app-chip__label">Tags</span> <span class="app-chip__value">northmere</span></span><button type="button" class="app-chip__remove" aria-label="Remove Tags filter"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9"/></svg></button></span>
+          <span class="app-chip app-chip--add"><button type="button" class="app-chip__body"><svg class="app-chip__plus" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 2.5v7M2.5 6h7"/></svg><span class="app-chip__label">Filter</span></button></span>
+        </div>
+      </div>
+      <aside class="app-side-panel" aria-labelledby="sp" style="width:auto;height:220px;border:1px solid rgb(var(--app-border));border-radius:12px">
+        <div class="app-side-panel__header"><div class="app-side-panel__heading"><div class="app-side-panel__eyebrow">Model run</div><h2 class="app-side-panel__title" id="sp"><span class="app-mono">01KAQ6XG7T2M9V4C8E1RZD5HWB</span></h2></div><button type="button" class="app-side-panel__close" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+        <div class="app-side-panel__body"><p class="muted" style="margin:0">moire 3.1.0 · Chain 2 of 4, default prior.</p></div>
+        <div class="app-side-panel__footer"><button class="app-button app-button--secondary app-button--sm" type="button">Open Model run</button></div>
+      </aside>
       <ol class="app-steps app-card" style="padding:12px 16px" aria-label="Progress">
         <li class="app-steps__step app-steps__step--done"><span class="app-steps__marker" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="app-steps__text"><span class="app-steps__state">Done</span><span class="app-steps__label">Files</span></span></li>
         <li class="app-steps__step app-steps__step--current" aria-current="step"><span class="app-steps__marker" aria-hidden="true">2</span><span class="app-steps__text"><span class="app-steps__state">Current step</span><span class="app-steps__label">Preflight</span></span></li>

@@ -1,0 +1,82 @@
+/* FilterChip: a rounded chip with a label and value; active chips take the accent tint and may carry a remove button. */
+
+@layer components {
+  .app-chip {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid rgb(var(--app-border));
+    border-radius: 999px;
+    background: rgb(var(--app-card));
+    color: rgb(var(--app-text));
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+  .app-chip__body {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  button.app-chip__body {
+    cursor: pointer;
+  }
+  .app-chip__body:focus-visible,
+  .app-chip__remove:focus-visible {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: 1px;
+  }
+  .app-chip__label {
+    color: rgb(var(--app-text-muted));
+  }
+  .app-chip__plus {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  .app-chip__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0 0.3125rem 0 -0.375rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .app-chip__remove > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  .app-chip__remove:hover {
+    background: rgb(var(--app-accent) / 0.15);
+  }
+
+  .app-chip--active {
+    border-color: rgb(var(--app-accent) / 0.6);
+    background: rgb(var(--app-accent-muted));
+    color: rgb(var(--app-accent-on-tint));
+    font-weight: 600;
+  }
+  .app-chip--active .app-chip__label {
+    color: rgb(var(--app-accent-on-tint));
+    font-weight: 400;
+  }
+
+  .app-chip--add {
+    border-style: dashed;
+    background: none;
+  }
+  .app-chip--add .app-chip__label {
+    color: rgb(var(--app-text-muted));
+  }
+}

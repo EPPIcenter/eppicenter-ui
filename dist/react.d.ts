@@ -1,6 +1,9 @@
 import * as react_jsx_runtime from 'react/jsx-runtime';
 import { HTMLAttributes, ReactNode, ButtonHTMLAttributes, OlHTMLAttributes } from 'react';
 
+/** The element for a component's title (EmptyState, PageError, Banner, SidePanel): a heading that fits the page's outline, or a paragraph. */
+type PanelTitleElement = "p" | "h2" | "h3" | "h4";
+
 /**
  * The colour roles a component can take. Statuses mean something: success, danger, warning, info.
  * neutral is for plain labels. The categories sort things without judging them (entity types, groups);
@@ -17,7 +20,7 @@ interface BannerProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
     /** What state something is in, in a few words. Names the banner for screen readers. */
     title: ReactNode;
     /** The heading element for the title. Defaults to h2. */
-    titleAs?: "h2" | "h3" | "h4" | "p";
+    titleAs?: PanelTitleElement;
     /** Shown in a circle before the text, hidden from screen readers. */
     icon?: ReactNode;
     /** Buttons for what to do next, shown at the end (they wrap below the text when space runs out). */
@@ -57,9 +60,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 declare function Button({ variant, size, loading, disabled, className, type, children, ...rest }: ButtonProps): react_jsx_runtime.JSX.Element;
 
-/** The element for an EmptyState or PageError title: a paragraph by default, or a heading that fits the page's outline. */
-type PanelTitleElement = "p" | "h2" | "h3" | "h4";
-
 interface EmptyStateProps {
     title: ReactNode;
     description?: ReactNode;
@@ -71,6 +71,26 @@ interface EmptyStateProps {
 }
 /** Stands in for a list or page that has nothing to show yet. */
 declare function EmptyState({ title, description, action, titleAs: Title, className }: EmptyStateProps): react_jsx_runtime.JSX.Element;
+
+interface FilterChipProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "children"> {
+    /** The filter's name, such as Tags or Tool. */
+    label: ReactNode;
+    /** What the filter is set to, such as northmere or Any tool. */
+    value?: ReactNode;
+    /** The filter is in effect: drawn in the accent tint. */
+    active?: boolean;
+    /** Adds a remove button after the chip. */
+    onRemove?: () => void;
+    /** The remove button's accessible name. Defaults to "Remove <label> filter" when label is text. */
+    removeLabel?: string;
+    /** Draws the chip that adds a filter: a dashed outline and a plus sign. */
+    add?: boolean;
+}
+/**
+ * One filter in a filter bar. Its body is a button when given onClick (to open the app's own picker,
+ * with aria-haspopup and aria-expanded passed through), and plain text otherwise.
+ */
+declare function FilterChip({ label, value, active, onRemove, removeLabel, add, className, onClick, ...rest }: FilterChipProps): react_jsx_runtime.JSX.Element;
 
 type ModalSize = "sm" | "md" | "lg" | "xl";
 interface ModalProps {
@@ -138,6 +158,48 @@ interface SectionMessageProps {
 /** A short status line inside a section or tab, such as "Loading timeline…". */
 declare function SectionMessage({ message, variant, align, className }: SectionMessageProps): react_jsx_runtime.JSX.Element;
 
+interface SegmentedOption<V extends string> {
+    value: V;
+    label: ReactNode;
+    disabled?: boolean;
+}
+interface SegmentedControlProps<V extends string> {
+    /** Names the group for screen readers, for example "Search for". */
+    label: string;
+    options: readonly SegmentedOption<V>[];
+    value: V;
+    onChange: (value: V) => void;
+    /** Defaults to md. sm is compact, for toolbars. */
+    size?: "md" | "sm";
+    className?: string;
+}
+/**
+ * A small set of mutually exclusive choices shown side by side, such as Upload or Adopt.
+ * It is a radio group: Tab reaches the chosen option, and the arrow keys, Home and End move the choice.
+ */
+declare function SegmentedControl<V extends string>({ label, options, value, onChange, size, className, }: SegmentedControlProps<V>): react_jsx_runtime.JSX.Element;
+
+interface SidePanelProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+    /** What the panel shows, such as a Model run's id. Names the panel for screen readers. */
+    title: ReactNode;
+    /** The heading element for the title. Defaults to h2. */
+    titleAs?: PanelTitleElement;
+    /** A small uppercase label above the title, such as "Model run". */
+    eyebrow?: ReactNode;
+    /** Adds a close button in the header. */
+    onClose?: () => void;
+    /** The close button's accessible name. Defaults to "Close". */
+    closeLabel?: string;
+    /** Pinned below the scrolling body, for the panel's actions. */
+    footer?: ReactNode;
+    children?: ReactNode;
+}
+/**
+ * A panel beside a list that shows one item more closely without leaving the list. It is not a dialog:
+ * the page behind stays usable, and the app decides where it sits (give it a height and position).
+ */
+declare function SidePanel({ title, titleAs: Title, eyebrow, onClose, closeLabel, footer, className, children, ...rest }: SidePanelProps): react_jsx_runtime.JSX.Element;
+
 interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"> {
     /** The name of each step, in order. */
     steps: readonly ReactNode[];
@@ -150,4 +212,4 @@ interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "children"
  */
 declare function Steps({ steps, current, className, "aria-label": ariaLabel, ...rest }: StepsProps): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, EmptyState, type EmptyStateProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, Steps, type StepsProps, TONES, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Steps, type StepsProps, TONES, type Tone, buttonClassName, toneClassName };

@@ -1,0 +1,46 @@
+/* SegmentedControl: side-by-side choices on the surface colour; the chosen one is raised on the card colour. */
+
+@layer components {
+  .app-segmented {
+    display: inline-flex;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border: 1px solid rgb(var(--app-border));
+    border-radius: 0.5rem;
+    background: rgb(var(--app-surface));
+  }
+  .app-segmented__option {
+    padding: 0.3125rem 0.875rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: none;
+    color: rgb(var(--app-text-muted));
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .app-segmented__option:hover:not(:disabled):not(.app-segmented__option--checked) {
+    color: rgb(var(--app-text));
+  }
+  .app-segmented__option:focus-visible {
+    outline: 2px solid rgb(var(--app-accent));
+    outline-offset: 1px;
+  }
+  .app-segmented__option:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .app-segmented__option--checked {
+    background: rgb(var(--app-card));
+    color: rgb(var(--app-text));
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+  }
+  .app-segmented--sm .app-segmented__option {
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
