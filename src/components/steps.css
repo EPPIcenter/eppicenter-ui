@@ -94,6 +94,33 @@
   .app-steps__step--current .app-steps__state {
     color: rgb(var(--app-accent));
   }
+  /* Vertical: steps stacked, the line running down from each marker to the next. */
+  .app-steps--vertical {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .app-steps--vertical .app-steps__step {
+    position: relative;
+    align-items: flex-start;
+    padding-bottom: 1rem;
+  }
+  .app-steps--vertical .app-steps__step:last-child {
+    padding-bottom: 0;
+  }
+  .app-steps--vertical .app-steps__step:not(:last-child)::after {
+    position: absolute;
+    top: 1.875rem;
+    bottom: 0.125rem;
+    left: calc(0.875rem - 1px);
+    width: 2px;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+  }
+  .app-steps--vertical .app-steps__text {
+    padding-top: 0.0625rem;
+  }
+
   .app-steps__step--current .app-steps__label {
     font-weight: 700;
   }

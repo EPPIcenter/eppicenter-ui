@@ -38,4 +38,22 @@ describe("SidePanel", () => {
     expect(panel).toHaveClass("app-side-panel", "h-full");
     expect(panel.lastElementChild).toBe(footer);
   });
+
+  it("is docked unless inline, and puts header actions before the close button", () => {
+    const { rerender } = render(<SidePanel title="Preview" data-testid="p" />);
+    expect(screen.getByTestId("p")).not.toHaveClass("app-side-panel--inline");
+    rerender(
+      <SidePanel
+        title="Preview"
+        variant="inline"
+        onClose={() => {}}
+        actions={<Button size="sm">Start</Button>}
+        data-testid="p"
+      />,
+    );
+    expect(screen.getByTestId("p")).toHaveClass("app-side-panel", "app-side-panel--inline");
+    const action = screen.getByRole("button", { name: "Start" });
+    expect(action.parentElement).toHaveClass("app-side-panel__actions");
+    expect(action.parentElement?.nextElementSibling).toBe(screen.getByRole("button", { name: "Close" }));
+  });
 });

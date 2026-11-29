@@ -6,6 +6,8 @@ export interface StepsProps extends Omit<OlHTMLAttributes<HTMLOListElement>, "ch
   steps: readonly ReactNode[];
   /** Index of the current step. Steps before it are done. Pass steps.length when every step is done. */
   current: number;
+  /** horizontal (default) puts steps in a row; vertical stacks them, for narrow spaces or long names. */
+  orientation?: "horizontal" | "vertical";
 }
 
 type StepState = "done" | "current" | "upcoming";
@@ -14,9 +16,20 @@ type StepState = "done" | "current" | "upcoming";
  * Where a multi-step task stands: done steps, the current one, and those to come.
  * Each step says its state in words, so it never depends on colour.
  */
-export function Steps({ steps, current, className, "aria-label": ariaLabel = "Progress", ...rest }: StepsProps) {
+export function Steps({
+  steps,
+  current,
+  orientation = "horizontal",
+  className,
+  "aria-label": ariaLabel = "Progress",
+  ...rest
+}: StepsProps) {
   return (
-    <ol aria-label={ariaLabel} className={join("app-steps", className)} {...rest}>
+    <ol
+      aria-label={ariaLabel}
+      className={join("app-steps", orientation === "vertical" && "app-steps--vertical", className)}
+      {...rest}
+    >
       {steps.map((label, index) => {
         const state: StepState = index < current ? "done" : index === current ? "current" : "upcoming";
         return (
