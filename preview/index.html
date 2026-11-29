@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../node_modules/@fontsource-variable/source-sans-3/wght.css">
 <link rel="stylesheet" href="../src/tokens.css">
 <link rel="stylesheet" href="../src/base.css">
+<link rel="stylesheet" href="../src/components.css">
 <style>
   body { padding: 24px; background: #e5e7eb; }
   h1 { font-family: var(--app-font-display); letter-spacing: -0.02em; margin: 0 0 16px; font-size: 22px; }
@@ -19,10 +20,6 @@
   .app-section-title { margin: 0 0 4px; }
   .muted { color: rgb(var(--app-text-muted)); margin: 0 0 10px; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-  .btn { border-radius: 8px; padding: 7px 14px; font: inherit; font-weight: 500; cursor: pointer; }
-  .btn-primary { background: rgb(var(--app-accent)); color: rgb(var(--app-on-accent)); border: 1px solid transparent; }
-  .btn-primary:hover { background: rgb(var(--app-accent-hover)); }
-  .btn-secondary { background: rgb(var(--app-card)); color: rgb(var(--app-text)); border: 1px solid rgb(var(--app-border)); }
   .pill { padding: 1px 9px; border-radius: 999px; border: 1px solid; font-size: 12px; font-weight: 600; }
   .ok { color: rgb(var(--app-success-text)); background: rgb(var(--app-trend-up) / 0.1); border-color: rgb(var(--app-trend-up) / 0.3); }
   .fail { color: rgb(var(--app-danger-text)); background: rgb(var(--app-trend-down) / 0.1); border-color: rgb(var(--app-trend-down) / 0.3); }
@@ -50,7 +47,7 @@
       <p style="margin:0">The Control check gave Fail. <a class="app-link" href="#">Review the Control check</a></p>
       <div class="row"><span class="pill ok">Pass</span><span class="pill warn">Warn</span><span class="pill fail">Fail</span><span class="pill info">Info</span><span class="nav">Sequencing runs</span></div>
       <div class="row"><span class="pill cat-1">Specimen</span><span class="pill cat-2">Study</span><span class="pill cat-3">Container</span><span class="pill cat-4">Subject</span><span class="pill cat-5">Control</span><span class="pill cat-6">Location</span></div>
-      <div class="row"><button class="btn btn-primary" type="button">Override and register</button><button class="btn btn-secondary" type="button">Re-run</button></div>
+      <div class="row"><button class="app-button app-button--primary" type="button">Register</button><button class="app-button app-button--secondary" type="button">Re-run</button><button class="app-button app-button--ghost" type="button">Skip</button><button class="app-button app-button--danger" type="button">Delete</button></div>
       <div class="row"><input class="form-input" value="Reason typed here"></div>
       <div class="surface muted" style="margin-bottom:0">Muted text on the surface colour</div>
     </div>

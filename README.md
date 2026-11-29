@@ -1,6 +1,6 @@
 # @eppicenter/ui
 
-Design tokens and shared styles for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. This first release is CSS only: colour and type tokens for eight themes, the two font families, base styles, a few shared classes, and the mapping that turns the tokens into Tailwind v4 utilities. React components come next (see [Next](#next)).
+Design tokens, shared styles and React components for EPPIcenter's lab apps, so that SampleDB and EPPIcenter Commander look like one family. It holds colour and type tokens for eight themes, the two font families, base styles, a few shared classes, the mapping that turns the tokens into Tailwind v4 utilities, and the first React component, `Button`. More components follow (see [Next](#next)).
 
 The design language started in sampledb3's web app (`packages/web/src/styles`). A few values differ from sampledb3 so that every theme meets WCAG AA; see [Changes from sampledb3](#changes-from-sampledb3).
 
@@ -38,13 +38,31 @@ export default { plugins: [tailwindcss()] };
 
 | Import | What it holds |
 |---|---|
-| `@eppicenter/ui` | `fonts.css`, `tokens.css` and `base.css`, in that order |
+| `@eppicenter/ui` | `fonts.css`, `tokens.css`, `base.css` and `components.css`, in that order |
 | `@eppicenter/ui/tokens.css` | The `--app-*` tokens for the eight themes |
 | `@eppicenter/ui/fonts.css` | DM Sans (headings) and Source Sans 3 (body), bundled for offline use |
 | `@eppicenter/ui/base.css` | Body and selection styles; `.app-card`, `.app-section-title`, `.app-link`, `.app-mono`, form controls, file inputs, skeleton bars |
+| `@eppicenter/ui/components.css` | Styles for the React components, such as `.app-button` |
+| `@eppicenter/ui/react` | The React components (JavaScript, not CSS) |
 | `@eppicenter/ui/theme.css` | Tailwind utilities such as `bg-app-card`, `text-app-accent`, `text-app-danger-text`, `font-display` |
 
 Base styles sit in the `base` and `components` cascade layers, so Tailwind utilities override them.
+
+## Components
+
+The components are plain React, styled by classes in `components.css`, so they need the stylesheet but not Tailwind. React is a peer dependency; apps that only use the CSS do not need it.
+
+```tsx
+import { Button, buttonClassName } from "@eppicenter/ui/react";
+
+<Button onClick={save}>Save</Button>
+<Button variant="danger" loading={deleting}>Delete run</Button>
+<Link to="/runs/new" className={buttonClassName("primary")}>New run</Link>
+```
+
+| Component | Notes |
+|---|---|
+| `Button` | Variants `primary` (default), `secondary`, `ghost` and `danger`. `loading` shows a spinner, disables the button and sets `aria-busy`. `type` defaults to `button`, so a button in a form does not submit it by accident. `className` is added after the button's own classes, and Tailwind utilities in it win. `buttonClassName(variant, { loading, className })` gives a link or other element the same look. |
 
 ## Themes
 
@@ -120,9 +138,15 @@ The chart palettes are unchanged.
 2. If the token should be a Tailwind utility, add it to `src/theme.css`.
 3. Run `pnpm test`. It checks that each theme defines the same tokens, and that every text pair an app draws meets 4.5:1 in every theme. The pairs, and where each appears, are listed in `test/contrast.test.mjs`.
 
+## Change a component
+
+1. Edit the component in `src/react/` and its styles in `src/components.css`. Style with the tokens; do not use Tailwind classes, which apps would have to generate.
+2. Run `pnpm typecheck` and `pnpm test`.
+3. Run `pnpm build` and commit `dist/` with the change. Apps install this package from Git, which does not run a build, so `dist/` is what they get. CI fails if `dist/` does not match the source.
+
 ## Next
 
-React components, added one at a time as Commander adopts them and sampledb3 switches over. They start from sampledb3's `src/ui` (`Button`, `Modal`, `EmptyState`, `SectionMessage`, `PageError`, `AsyncPresentation`). Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
+More components, added one at a time as Commander adopts them and sampledb3 switches over. The rest of sampledb3's `src/ui` comes first (`Modal`, `EmptyState`, `SectionMessage`, `PageError`, `AsyncPresentation`). Then come the pieces Commander's mockups use: pill badge, tabs, data table, step marker, filter chip, side panel and sidebar.
 
 ## Licence
 

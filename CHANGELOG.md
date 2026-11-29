@@ -1,7 +1,9 @@
 # Changelog
 
-## 0.3.0
+## 0.3.0 (not yet tagged)
 
+- Add the first React component, `Button`, from `@eppicenter/ui/react`, with variants `primary`, `secondary`, `ghost` and `danger`, a `loading` state, and `buttonClassName()` for links that should look like buttons. Its styles are plain CSS in the new `components.css`, which `@eppicenter/ui` now imports. React is an optional peer dependency.
+- `dist/` holds the built components and is committed; CI checks it matches the source.
 - Add `--app-info` and `--app-info-text` for informational status, with the same pill recipe as the other statuses.
 - Add six category hues, `--app-category-1` to `--app-category-6`, each with a `-text` token, for labels that carry no status, such as entity types. All of them have Tailwind utilities.
 - Light theme: `--app-success-text` is now `22 101 52` (was `21 128 61`). A success pill on the page colour was 4.43:1, and on the surface colour 4.23:1.
