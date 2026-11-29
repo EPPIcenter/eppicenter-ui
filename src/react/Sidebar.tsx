@@ -23,6 +23,14 @@ export interface SidebarItem {
   onClick?: () => void;
   /** The app decides which item matches the current page. */
   active?: boolean;
+  /** A number in a small badge after the label, such as items waiting. */
+  count?: number;
+  /** Anything else after the label, such as a Pill. */
+  badge?: ReactNode;
+  /** For an action that opens a panel, drawer or menu: whether it is open (aria-expanded). */
+  expanded?: boolean;
+  /** For an action that opens something: the id of what it opens (aria-controls). */
+  controls?: string;
   /** Makes the item a group that opens and closes. A group with an active child starts open. */
   children?: ReadonlyArray<SidebarItem>;
 }
@@ -84,7 +92,13 @@ export function Sidebar({
         {item.icon}
       </span>
     );
-    const text = <span className="app-sidebar__text">{item.label}</span>;
+    const text = (
+      <>
+        <span className="app-sidebar__text">{item.label}</span>
+        {item.count != null && <span className="app-sidebar__count">{item.count}</span>}
+        {item.badge}
+      </>
+    );
 
     if (item.children && item.children.length > 0) {
       const childActive = item.children.some(isActiveDeep);
@@ -166,6 +180,8 @@ export function Sidebar({
           <button
             type="button"
             className={className}
+            aria-expanded={item.expanded}
+            aria-controls={item.controls}
             onClick={() => {
               onClick();
               onNavigate?.();
