@@ -25,6 +25,8 @@
     min-width: 0;
   }
   .app-breadcrumbs__link {
+    display: inline-flex;
+    align-items: center;
     color: rgb(var(--app-accent));
     font-weight: 500;
     text-decoration: none;

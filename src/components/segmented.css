@@ -1,4 +1,4 @@
-/* SegmentedControl: side-by-side choices on the surface colour; the chosen one is raised on the card colour. */
+/* SegmentedControl: side-by-side choices on the surface colour; the chosen one takes the accent fill, like a primary button. */
 
 @layer components {
   .app-segmented {
@@ -34,9 +34,8 @@
     opacity: 0.5;
   }
   .app-segmented__option--checked {
-    background: rgb(var(--app-card));
-    color: rgb(var(--app-text));
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.08);
+    background: rgb(var(--app-accent));
+    color: rgb(var(--app-on-accent));
   }
   .app-segmented--sm .app-segmented__option {
     padding: 0.125rem 0.625rem;
