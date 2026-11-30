@@ -219,6 +219,12 @@ declare function PageError({ title, message, onRetry, retryLabel, titleAs: Title
 interface PillProps extends HTMLAttributes<HTMLSpanElement> {
     /** Defaults to neutral. */
     tone?: Tone;
+    /**
+     * tint (the default) puts the tone's text on a pale wash of its colour. solid fills the pill with the
+     * tone's text colour and writes in the card colour, for a state that must stand out, such as Archived
+     * or Exhausted at the top of a record. Both pairs meet WCAG AA in every theme.
+     */
+    variant?: "tint" | "solid";
     /** Shown before the label, at 12 px; hidden from screen readers, so the label must say everything. */
     icon?: ReactNode;
     /** Adds a remove button after the label, for a tag the user can take off. */
@@ -228,7 +234,7 @@ interface PillProps extends HTMLAttributes<HTMLSpanElement> {
     children: ReactNode;
 }
 /** A small rounded label for a status (Pass, Held, Fail) or a category (Specimen, Study). */
-declare function Pill({ tone, icon, onRemove, removeLabel, className, children, ...rest }: PillProps): react_jsx_runtime.JSX.Element;
+declare function Pill({ tone, variant, icon, onRemove, removeLabel, className, children, ...rest }: PillProps): react_jsx_runtime.JSX.Element;
 
 /**
  * Colours for chart series: things a chart tells apart without ranking them, such as one slice per

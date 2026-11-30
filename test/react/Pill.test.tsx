@@ -11,7 +11,20 @@ describe("Pill", () => {
     expect(screen.getByText("Draft")).toHaveClass("app-pill", "app-tone-neutral");
   });
 
-  it("takes the tone's class", () => {
+  it("is a tint unless asked to be solid", () => {
+    render(
+      <>
+        <Pill tone="warning">Held</Pill>
+        <Pill tone="warning" variant="solid">
+          Archived
+        </Pill>
+      </>,
+    );
+    expect(screen.getByText("Held")).not.toHaveClass("app-pill--solid");
+    expect(screen.getByText("Archived")).toHaveClass("app-pill", "app-tone-warning", "app-pill--solid");
+  });
+
+    it("takes the tone's class", () => {
     render(<Pill tone="danger">Fail</Pill>);
     expect(screen.getByText("Fail")).toHaveClass("app-pill", "app-tone-danger");
   });

@@ -16,6 +16,12 @@
     font-weight: 600;
     white-space: nowrap;
   }
+  /* Solid: the tone's text colour as the fill, the card colour as the text; the same pair the tint draws, swapped. */
+  .app-pill--solid {
+    border-color: transparent;
+    background: rgb(var(--app-tone-text, var(--app-text-muted)));
+    color: rgb(var(--app-card));
+  }
   .app-pill--with-icon {
     padding-left: 0.4375rem;
   }

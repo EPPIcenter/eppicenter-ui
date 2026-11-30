@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DataTable, Pill, type DataTableColumn } from "../../src/react";
@@ -27,6 +27,21 @@ const COLUMNS: DataTableColumn<Run>[] = [
 const rows = () => within(screen.getAllByRole("rowgroup")[1]).getAllByRole("row");
 
 describe("DataTable", () => {
+  it("fades the side that has more columns to scroll to", () => {
+    const { container } = render(<DataTable label="Runs" columns={COLUMNS} rows={RUNS} getRowKey={(r) => r.id} />);
+    const box = container.querySelector(".app-table-scroll") as HTMLDivElement;
+    expect(box).not.toHaveClass("app-table-scroll--more-end");
+    Object.defineProperty(box, "clientWidth", { configurable: true, value: 300 });
+    Object.defineProperty(box, "scrollWidth", { configurable: true, value: 900 });
+    act(() => box.dispatchEvent(new Event("scroll")));
+    expect(box).toHaveClass("app-table-scroll--more-end");
+    expect(box).not.toHaveClass("app-table-scroll--more-start");
+    box.scrollLeft = 600;
+    act(() => box.dispatchEvent(new Event("scroll")));
+    expect(box).toHaveClass("app-table-scroll--more-start");
+    expect(box).not.toHaveClass("app-table-scroll--more-end");
+  });
+
   it("renders a labelled table with a header row and one row per item", () => {
     render(<DataTable label="Runs" columns={COLUMNS} rows={RUNS} getRowKey={(r) => r.id} />);
     const table = screen.getByRole("table", { name: "Runs" });

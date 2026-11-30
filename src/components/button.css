@@ -27,6 +27,14 @@
     cursor: not-allowed;
     opacity: 0.5;
   }
+  /* A disabled filled button drops its fill rather than fading it, so it can't pass for a pressable one. */
+  .app-button--primary:disabled,
+  .app-button--danger:disabled {
+    border-color: rgb(var(--app-border));
+    background: rgb(var(--app-surface));
+    color: rgb(var(--app-text-muted));
+    opacity: 1;
+  }
   .app-button--loading {
     opacity: 0.7;
   }

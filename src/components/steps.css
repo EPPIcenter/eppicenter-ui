@@ -124,4 +124,16 @@
   .app-steps__step--current .app-steps__label {
     font-weight: 700;
   }
+
+  /* On a phone a horizontal row has room for one label: keep the current step's and hide the others from sight only. */
+  @media (max-width: 40rem) {
+    .app-steps:not(.app-steps--vertical) .app-steps__step:not(.app-steps__step--current) .app-steps__text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
 }

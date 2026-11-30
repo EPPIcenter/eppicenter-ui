@@ -130,7 +130,7 @@ function Spinner() {
 }
 
 // src/react/DataTable.tsx
-import { useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
 var CONTROLS = "a, button, input, select, textarea, label, summary, [role='button'], [role='checkbox'], [role='link'], [role='menuitem']";
 function DataTable({
@@ -149,6 +149,7 @@ function DataTable({
   className
 }) {
   const bodyRef = useRef(null);
+  const { scrollRef, moreStart, moreEnd } = useSideScroll();
   const [focusIndex, setFocusIndex] = useState(0);
   const tabbable = Math.min(focusIndex, Math.max(rows.length - 1, 0));
   const focusRow = (index) => {
@@ -179,50 +180,62 @@ function DataTable({
     column.wrap && "app-table__cell--wrap",
     column.className
   );
-  return /* @__PURE__ */ jsx4("div", { className: join("app-table-scroll", className), children: /* @__PURE__ */ jsxs4("table", { "aria-label": label, className: join("app-table", density === "compact" && "app-table--compact"), children: [
-    /* @__PURE__ */ jsx4("thead", { children: /* @__PURE__ */ jsx4("tr", { children: columns.map((column) => {
-      const sorted = sort && sort.column === column.key ? sort.direction : void 0;
-      const sortable = Boolean(column.sortable && sort);
-      return /* @__PURE__ */ jsx4(
-        "th",
-        {
-          scope: "col",
-          "aria-sort": sorted,
-          className: join(cellClass(column), sortable && "app-table__cell--sortable"),
-          onClick: sortable ? () => sort.onChange(column.key, sorted === "ascending" ? "descending" : "ascending") : void 0,
-          children: sortable ? /* @__PURE__ */ jsxs4("button", { type: "button", className: "app-table__sort", children: [
-            column.label,
-            /* @__PURE__ */ jsx4(SortIcon, { direction: sorted })
-          ] }) : column.label
-        },
-        column.key
-      );
-    }) }) }),
-    /* @__PURE__ */ jsx4("tbody", { ref: bodyRef, children: rows.length === 0 ? /* @__PURE__ */ jsx4("tr", { children: /* @__PURE__ */ jsx4("td", { colSpan: columns.length, className: "app-table__cell app-table__empty", children: empty }) }) : rows.map((row, index) => {
-      const key = getRowKey(row);
-      const selected = selectedRowKey !== void 0 && key === selectedRowKey;
-      const tone = getRowTone?.(row);
-      return /* @__PURE__ */ jsx4(
-        "tr",
-        {
-          "aria-current": selected ? "true" : void 0,
-          "aria-label": getRowAriaLabel?.(row),
-          className: join(
-            onRowClick && "app-table__row--clickable",
-            selected && "app-table__row--selected",
-            tone && "app-table__row--toned",
-            tone && toneClassName(tone),
-            getRowClassName?.(row)
-          ) || void 0,
-          tabIndex: onRowClick ? index === tabbable ? 0 : -1 : void 0,
-          onClick: onRowClick ? (event) => onRowMouseClick(event, row, index) : void 0,
-          onKeyDown: onRowClick ? (event) => onRowKeyDown(event, row, index) : void 0,
-          children: columns.map((column) => /* @__PURE__ */ jsx4("td", { className: cellClass(column), children: column.cell ? column.cell(row) : display(row[column.key]) }, column.key))
-        },
-        key
-      );
-    }) })
-  ] }) });
+  return /* @__PURE__ */ jsx4(
+    "div",
+    {
+      ref: scrollRef,
+      className: join(
+        "app-table-scroll",
+        moreStart && "app-table-scroll--more-start",
+        moreEnd && "app-table-scroll--more-end",
+        className
+      ),
+      children: /* @__PURE__ */ jsxs4("table", { "aria-label": label, className: join("app-table", density === "compact" && "app-table--compact"), children: [
+        /* @__PURE__ */ jsx4("thead", { children: /* @__PURE__ */ jsx4("tr", { children: columns.map((column) => {
+          const sorted = sort && sort.column === column.key ? sort.direction : void 0;
+          const sortable = Boolean(column.sortable && sort);
+          return /* @__PURE__ */ jsx4(
+            "th",
+            {
+              scope: "col",
+              "aria-sort": sorted,
+              className: join(cellClass(column), sortable && "app-table__cell--sortable"),
+              onClick: sortable ? () => sort.onChange(column.key, sorted === "ascending" ? "descending" : "ascending") : void 0,
+              children: sortable ? /* @__PURE__ */ jsxs4("button", { type: "button", className: "app-table__sort", children: [
+                column.label,
+                /* @__PURE__ */ jsx4(SortIcon, { direction: sorted })
+              ] }) : column.label
+            },
+            column.key
+          );
+        }) }) }),
+        /* @__PURE__ */ jsx4("tbody", { ref: bodyRef, children: rows.length === 0 ? /* @__PURE__ */ jsx4("tr", { children: /* @__PURE__ */ jsx4("td", { colSpan: columns.length, className: "app-table__cell app-table__empty", children: empty }) }) : rows.map((row, index) => {
+          const key = getRowKey(row);
+          const selected = selectedRowKey !== void 0 && key === selectedRowKey;
+          const tone = getRowTone?.(row);
+          return /* @__PURE__ */ jsx4(
+            "tr",
+            {
+              "aria-current": selected ? "true" : void 0,
+              "aria-label": getRowAriaLabel?.(row),
+              className: join(
+                onRowClick && "app-table__row--clickable",
+                selected && "app-table__row--selected",
+                tone && "app-table__row--toned",
+                tone && toneClassName(tone),
+                getRowClassName?.(row)
+              ) || void 0,
+              tabIndex: onRowClick ? index === tabbable ? 0 : -1 : void 0,
+              onClick: onRowClick ? (event) => onRowMouseClick(event, row, index) : void 0,
+              onKeyDown: onRowClick ? (event) => onRowKeyDown(event, row, index) : void 0,
+              children: columns.map((column) => /* @__PURE__ */ jsx4("td", { className: cellClass(column), children: column.cell ? column.cell(row) : display(row[column.key]) }, column.key))
+            },
+            key
+          );
+        }) })
+      ] })
+    }
+  );
 }
 function display(value) {
   return value == null ? "" : String(value);
@@ -242,6 +255,32 @@ function SortIcon({ direction }) {
       children: direction === "descending" ? /* @__PURE__ */ jsx4("path", { d: "M4 6l4 4 4-4" }) : direction === "ascending" ? /* @__PURE__ */ jsx4("path", { d: "M4 10l4-4 4 4" }) : /* @__PURE__ */ jsx4("path", { d: "M5 6.5L8 3.5l3 3M5 9.5l3 3 3-3" })
     }
   );
+}
+function useSideScroll() {
+  const scrollRef = useRef(null);
+  const [moreStart, setMoreStart] = useState(false);
+  const [moreEnd, setMoreEnd] = useState(false);
+  const update = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setMoreStart(scrollLeft > 1);
+    setMoreEnd(scrollLeft + clientWidth < scrollWidth - 1);
+  }, []);
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(el);
+    if (el.firstElementChild) observer?.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [update]);
+  return { scrollRef, moreStart, moreEnd };
 }
 
 // src/react/EmptyState.tsx
@@ -467,13 +506,14 @@ function PageError({
 
 // src/react/Pill.tsx
 import { jsx as jsx9, jsxs as jsxs9 } from "react/jsx-runtime";
-function Pill({ tone = "neutral", icon, onRemove, removeLabel = "Remove", className, children, ...rest }) {
+function Pill({ tone = "neutral", variant = "tint", icon, onRemove, removeLabel = "Remove", className, children, ...rest }) {
   return /* @__PURE__ */ jsxs9(
     "span",
     {
       className: join(
         "app-pill",
         toneClassName(tone),
+        variant === "solid" && "app-pill--solid",
         icon != null && "app-pill--with-icon",
         onRemove && "app-pill--removable",
         className
@@ -609,9 +649,9 @@ function SidePanel({
 
 // src/react/Sidebar.tsx
 import {
-  useCallback,
+  useCallback as useCallback2,
   useId as useId4,
-  useLayoutEffect,
+  useLayoutEffect as useLayoutEffect2,
   useRef as useRef4,
   useState as useState3
 } from "react";
@@ -758,14 +798,14 @@ function useScrollFades() {
   const navRef = useRef4(null);
   const [fadeTop, setFadeTop] = useState3(false);
   const [fadeBottom, setFadeBottom] = useState3(false);
-  const update = useCallback(() => {
+  const update = useCallback2(() => {
     const el = navRef.current;
     if (!el) return;
     const { scrollTop, scrollHeight, clientHeight } = el;
     setFadeTop(scrollTop > 1);
     setFadeBottom(scrollTop + clientHeight < scrollHeight - 1);
   }, []);
-  useLayoutEffect(() => {
+  useLayoutEffect2(() => {
     const el = navRef.current;
     if (!el) return;
     update();
@@ -777,7 +817,7 @@ function useScrollFades() {
       observer?.disconnect();
     };
   }, [update]);
-  useLayoutEffect(update);
+  useLayoutEffect2(update);
   return { navRef, fadeTop, fadeBottom };
 }
 

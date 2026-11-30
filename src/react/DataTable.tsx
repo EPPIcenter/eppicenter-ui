@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent, type Key, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent, type Key, type MouseEvent, type ReactNode } from "react";
 import { join } from "./classes";
 import { toneClassName, type Tone } from "./tone";
 
@@ -73,6 +73,7 @@ export function DataTable<T>({
   className,
 }: DataTableProps<T>) {
   const bodyRef = useRef<HTMLTableSectionElement>(null);
+  const { scrollRef, moreStart, moreEnd } = useSideScroll();
   const [focusIndex, setFocusIndex] = useState(0);
   const tabbable = Math.min(focusIndex, Math.max(rows.length - 1, 0));
 
@@ -110,7 +111,15 @@ export function DataTable<T>({
     );
 
   return (
-    <div className={join("app-table-scroll", className)}>
+    <div
+      ref={scrollRef}
+      className={join(
+        "app-table-scroll",
+        moreStart && "app-table-scroll--more-start",
+        moreEnd && "app-table-scroll--more-end",
+        className,
+      )}
+    >
       <table aria-label={label} className={join("app-table", density === "compact" && "app-table--compact")}>
         <thead>
           <tr>
@@ -207,4 +216,35 @@ function SortIcon({ direction }: { direction?: SortDirection }) {
       {direction === "descending" ? <path d="M4 6l4 4 4-4" /> : direction === "ascending" ? <path d="M4 10l4-4 4 4" /> : <path d="M5 6.5L8 3.5l3 3M5 9.5l3 3 3-3" />}
     </svg>
   );
+}
+
+/** Tracks whether the table's box has more columns to scroll to on either side, for the edge fades. */
+function useSideScroll() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [moreStart, setMoreStart] = useState(false);
+  const [moreEnd, setMoreEnd] = useState(false);
+
+  const update = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setMoreStart(scrollLeft > 1);
+    setMoreEnd(scrollLeft + clientWidth < scrollWidth - 1);
+  }, []);
+
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(el);
+    if (el.firstElementChild) observer?.observe(el.firstElementChild);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [update]);
+
+  return { scrollRef, moreStart, moreEnd };
 }

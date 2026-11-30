@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+Fixes from reviewing sampledb3 on a copy of its production data.
+
+- `Pill` takes `variant="solid"`: the tone's text colour as the fill and the card colour as the text, the same AA-checked pair as the tint, swapped. Use it for a state that must stand out, such as Archived or Exhausted at the top of a record.
+- `SegmentedControl`: the chosen option takes the accent fill with the on-accent text. The card-on-surface chip it replaces was close to invisible in the light and high-contrast themes.
+- `Button`: a disabled primary or danger button shows the surface colour, a border and muted text instead of its fill at half opacity. With the darker accent, the faded fill read as an active button.
+- `DataTable`: compact rows are 33 px, down from 39 px, with 6 px above and below the text. When the table is wider than its box, the side with more columns fades out.
+- `Steps`: below 640 px a horizontal row shows only the current step's label; the others stay readable to screen readers. Long labels had run under the connecting lines.
+- `Breadcrumbs`: a link whose label holds an icon lines up with the other crumbs.
+
 ## 0.8.0
 
 - Add eight chart series colours, `--app-series-1` to `--app-series-8`, and a grey `--app-series-other`, in every theme, with Tailwind utilities (`bg-app-series-1`). A new test, `test/series.test.mjs`, checks in every theme that each colour sits in the lightness band for its colour scheme and is not greyish, that neighbours stay apart with full colour vision and for red-weak and green-weak readers (OKLab distance, Machado 2009 simulation), that the first three stay apart in every pair for scatter plots, and that the grey is apart from all eight. The high-contrast theme takes darker steps that reach 3:1 on the card.
