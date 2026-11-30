@@ -24,6 +24,8 @@
   .stack { display: grid; gap: 12px; margin-top: 12px; }
   .stack .app-panel-message { padding: 20px 16px; }
   .stack .app-section-message { padding: 4px 0; }
+  .series { display: flex; gap: 2px; margin-top: 10px; height: 14px; }
+  .series span { flex: 1; border-radius: 3px; }
   .surface { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: rgb(var(--app-surface)); }
 </style>
 </head>
@@ -39,6 +41,7 @@
       <p style="margin:0">The Control check gave Fail. <a class="app-link" href="#">Review the Control check</a></p>
       <div class="row"><span class="app-pill app-tone-success">Pass</span><span class="app-pill app-tone-warning">Warn</span><span class="app-pill app-tone-danger">Fail</span><span class="app-pill app-tone-info">Info</span><span class="app-pill app-tone-neutral">Draft</span><span class="app-pill app-tone-warning app-pill--with-icon"><span class="app-pill__icon" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 3.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Held</span><span class="nav">Sequencing runs</span></div>
       <div class="row"><span class="app-pill app-tone-category-1">Specimen</span><span class="app-pill app-tone-category-2">Study</span><span class="app-pill app-tone-category-3">Container</span><span class="app-pill app-tone-category-4">Subject</span><span class="app-pill app-tone-category-5">Control</span><span class="app-pill app-tone-category-6">Location</span></div>
+      <div class="series" title="Chart series 1 to 8, then Other"><span style="background:rgb(var(--app-series-1))"></span><span style="background:rgb(var(--app-series-2))"></span><span style="background:rgb(var(--app-series-3))"></span><span style="background:rgb(var(--app-series-4))"></span><span style="background:rgb(var(--app-series-5))"></span><span style="background:rgb(var(--app-series-6))"></span><span style="background:rgb(var(--app-series-7))"></span><span style="background:rgb(var(--app-series-8))"></span><span style="background:rgb(var(--app-series-other))"></span></div>
       <div class="row"><button class="app-button app-button--primary" type="button">Register</button><button class="app-button app-button--secondary" type="button">Re-run</button><button class="app-button app-button--ghost" type="button">Skip</button><button class="app-button app-button--danger" type="button">Delete</button></div>
       <div class="row"><button class="app-button app-button--secondary app-button--sm" type="button">Retry</button><button class="app-button app-button--danger-secondary app-button--sm" type="button">Remove</button><button class="app-button app-button--danger-secondary" type="button">Cancel Attempt</button><button class="app-button app-button--link" type="button">Northmere baseline</button><button class="app-button app-button--secondary app-button--sm" type="button" aria-pressed="true">Show table</button></div>
       <div class="row"><input class="form-input" value="Reason typed here"></div>

@@ -8,6 +8,7 @@ export { Modal, type ModalCloseReason, type ModalProps, type ModalSize } from ".
 export { PageError, type PageErrorProps } from "./PageError";
 export type { PanelTitleElement } from "./panel-title";
 export { Pill, type PillProps } from "./Pill";
+export { foldSeries, SCATTER_SERIES_COUNT, SERIES_COLOR_COUNT, SERIES_OTHER_COLOR, seriesColor, type FoldSeriesOptions } from "./series";
 export { SectionMessage, type SectionMessageProps } from "./SectionMessage";
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./SegmentedControl";
 export { SidePanel, type SidePanelProps } from "./SidePanel";

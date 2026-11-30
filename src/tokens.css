@@ -62,7 +62,7 @@
   --app-font-sans: 'Source Sans 3 Variable', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
   --app-font-display: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --app-font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, monospace;
-  /* Chart palette */
+  /* Chart scale: one hue family, for ordered values */
   --app-chart-1: 20 184 166;
   --app-chart-2: 13 148 136;
   --app-chart-3: 45 212 191;
@@ -71,6 +71,16 @@
   --app-chart-6: 148 163 184;
   --app-chart-7: 203 213 225;
   --app-chart-8: 71 85 105;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 37 125 224;
+  --app-series-2: 244 114 48;
+  --app-series-3: 0 184 148;
+  --app-series-4: 242 166 0;
+  --app-series-5: 238 127 172;
+  --app-series-6: 0 138 23;
+  --app-series-7: 106 76 226;
+  --app-series-8: 236 70 71;
+  --app-series-other: 192 196 204;
   /* Text selection */
   --app-selection-bg: 153 246 228;
   --app-selection-fg: 19 78 74;
@@ -124,6 +134,16 @@
   --app-chart-6: 203 213 225;
   --app-chart-7: 100 116 139;
   --app-chart-8: 248 250 252;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 51 140 237;
+  --app-series-2: 231 102 36;
+  --app-series-3: 0 168 136;
+  --app-series-4: 210 142 5;
+  --app-series-5: 226 77 139;
+  --app-series-6: 10 172 35;
+  --app-series-7: 152 135 239;
+  --app-series-8: 235 98 99;
+  --app-series-other: 104 108 116;
   --app-selection-bg: 45 212 191;
   --app-selection-fg: 15 23 42;
 }
@@ -177,6 +197,16 @@
   --app-chart-6: 148 132 118;
   --app-chart-7: 190 178 166;
   --app-chart-8: 55 48 41;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 37 125 224;
+  --app-series-2: 244 114 48;
+  --app-series-3: 0 184 148;
+  --app-series-4: 242 166 0;
+  --app-series-5: 238 127 172;
+  --app-series-6: 0 138 23;
+  --app-series-7: 106 76 226;
+  --app-series-8: 236 70 71;
+  --app-series-other: 192 196 204;
   --app-selection-bg: 24 78 74;
   --app-selection-fg: 255 251 243;
 }
@@ -230,6 +260,16 @@
   --app-chart-6: 128 128 128;
   --app-chart-7: 179 179 179;
   --app-chart-8: 0 0 0;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 31 111 204;
+  --app-series-2: 212 86 26;
+  --app-series-3: 0 134 107;
+  --app-series-4: 168 116 0;
+  --app-series-5: 209 63 127;
+  --app-series-6: 0 122 20;
+  --app-series-7: 106 76 226;
+  --app-series-8: 214 48 49;
+  --app-series-other: 152 156 164;
   --app-selection-bg: 0 0 0;
   --app-selection-fg: 255 255 255;
 }
@@ -283,6 +323,16 @@
   --app-chart-6: 148 163 184;
   --app-chart-7: 203 213 225;
   --app-chart-8: 12 74 110;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 37 125 224;
+  --app-series-2: 244 114 48;
+  --app-series-3: 0 184 148;
+  --app-series-4: 242 166 0;
+  --app-series-5: 238 127 172;
+  --app-series-6: 0 138 23;
+  --app-series-7: 106 76 226;
+  --app-series-8: 236 70 71;
+  --app-series-other: 192 196 204;
   --app-selection-bg: 3 105 161;
   --app-selection-fg: 255 255 255;
 }
@@ -336,6 +386,16 @@
   --app-chart-6: 168 162 158;
   --app-chart-7: 120 113 108;
   --app-chart-8: 253 242 233;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 51 140 237;
+  --app-series-2: 231 102 36;
+  --app-series-3: 0 168 136;
+  --app-series-4: 210 142 5;
+  --app-series-5: 226 77 139;
+  --app-series-6: 10 172 35;
+  --app-series-7: 152 135 239;
+  --app-series-8: 235 98 99;
+  --app-series-other: 104 108 116;
   --app-selection-bg: 251 191 36;
   --app-selection-fg: 28 25 23;
 }
@@ -389,6 +449,16 @@
   --app-chart-6: 187 247 208;
   --app-chart-7: 22 101 52;
   --app-chart-8: 240 253 244;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 51 140 237;
+  --app-series-2: 231 102 36;
+  --app-series-3: 0 168 136;
+  --app-series-4: 210 142 5;
+  --app-series-5: 226 77 139;
+  --app-series-6: 10 172 35;
+  --app-series-7: 152 135 239;
+  --app-series-8: 235 98 99;
+  --app-series-other: 104 108 116;
   --app-selection-bg: 74 222 128;
   --app-selection-fg: 15 23 42;
 }
@@ -442,6 +512,16 @@
   --app-chart-6: 244 114 182;
   --app-chart-7: 251 207 232;
   --app-chart-8: 136 19 55;
+  /* Chart series: categorical, in fixed order (test/series.test.mjs) */
+  --app-series-1: 37 125 224;
+  --app-series-2: 244 114 48;
+  --app-series-3: 0 184 148;
+  --app-series-4: 242 166 0;
+  --app-series-5: 238 127 172;
+  --app-series-6: 0 138 23;
+  --app-series-7: 106 76 226;
+  --app-series-8: 236 70 71;
+  --app-series-other: 192 196 204;
   --app-selection-bg: 190 18 60;
   --app-selection-fg: 255 255 255;
 }

@@ -9,9 +9,9 @@ The design language started in sampledb3's web app (`packages/web/src/styles`). 
 Until the package is published, install it from Git, pinned to a tag:
 
 ```sh
-pnpm add github:EPPIcenter/eppicenter-ui#v0.7.0
+pnpm add github:EPPIcenter/eppicenter-ui#v0.8.0
 # or, with bun
-bun add github:EPPIcenter/eppicenter-ui#v0.7.0
+bun add github:EPPIcenter/eppicenter-ui#v0.8.0
 ```
 
 To work on the package and an app together, link the local checkout instead (`pnpm add link:../eppicenter-ui`).
@@ -146,12 +146,24 @@ Colours are space-separated RGB, so they take an alpha: `rgb(var(--app-accent) /
 | Categories | `--app-category-1` to `--app-category-6` (fills), each with a `-text` token |
 | Destructive actions | `--app-danger` (button fill), `--app-danger-hover`, `--app-on-danger` (its label) |
 | Type | `--app-font-sans`, `--app-font-display`, `--app-font-mono` |
-| Charts | `--app-chart-1` to `--app-chart-8` |
+| Chart series | `--app-series-1` to `--app-series-8`, `--app-series-other` |
+| Chart scale | `--app-chart-1` to `--app-chart-8` |
 | Selection | `--app-selection-bg`, `--app-selection-fg` |
 
 Use a status fill for dots, tints and borders, and the matching status text token for words. A status pill is the text token on its fill at 10 % (12 % for warning), with a 30 % border, on a card, the page or the surface colour. Info works the same way: `--app-info-text` on `--app-info` at 10 %. Fills used as text are not checked for contrast. A destructive button is `--app-on-danger` on `--app-danger` (Tailwind: `bg-app-danger hover:bg-app-danger-hover text-app-on-danger`), not white on `--app-trend-down`, which is too light for a white label.
 
 Categories are for labels that sort things without judging them, such as entity types. The six hues are violet, emerald, amber, pink, cyan and slate, in that order; use them in order so that six labels never share a hue. A category pill is `--app-category-N-text` on `--app-category-N` at 12 %, with a 30 % border (Tailwind: `bg-app-category-1/12 text-app-category-1-text border border-app-category-1/30`). Use the status tokens for anything that means good, bad or needs attention.
+
+### Chart colours
+
+Use the series colours for chart marks that tell things apart without ranking them, such as one slice per specimen type, and the chart scale (one hue family) for ordered values. The category hues are for labels, not chart marks: they are too close in lightness, and slate reads as grey.
+
+The eight series colours come in a fixed order and are checked in every theme by `test/series.test.mjs`: each sits in a lightness band for its colour scheme and is not greyish, neighbours stay apart with full colour vision and for red-weak and green-weak readers, and the first three stay apart in every pair. In the high-contrast theme each has 3:1 contrast on the card. In the light themes four are below 3:1, so label the marks or offer a table.
+
+- Give a thing the same colour wherever it appears: take its index from a stable order, such as its place in a reference list, not from its rank by size. A filter must not repaint what is left. `seriesColor(index)` returns `rgb(var(--app-series-N))`.
+- Never make up a ninth colour. Past eight series, `foldSeries` keeps the largest and gathers the rest into one entry drawn in `--app-series-other`, a grey checked against all eight. A pie chart reads best with five or six slices; past that, use a bar chart.
+- A scatter plot puts every pair side by side, and only the first three series stay apart there (`SCATTER_SERIES_COUNT`). With more, add a second cue such as marker shape, or let the reader pick which series to highlight.
+- A canvas cannot read CSS variables: resolve the tokens with `getComputedStyle` for the current theme.
 
 ## Changes from sampledb3
 

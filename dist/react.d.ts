@@ -230,6 +230,38 @@ interface PillProps extends HTMLAttributes<HTMLSpanElement> {
 /** A small rounded label for a status (Pass, Held, Fail) or a category (Specimen, Study). */
 declare function Pill({ tone, icon, onRemove, removeLabel, className, children, ...rest }: PillProps): react_jsx_runtime.JSX.Element;
 
+/**
+ * Colours for chart series: things a chart tells apart without ranking them, such as one slice per
+ * specimen type. Eight colours in a fixed order, checked in every theme for colour-blind readers by
+ * test/series.test.mjs. Anything past them goes into one grey "Other"; a ninth colour is never made up.
+ */
+/** How many series colours there are. */
+declare const SERIES_COLOR_COUNT = 8;
+/** How many series a scatter plot can colour: every pair is side by side there, and only the first three stay apart. */
+declare const SCATTER_SERIES_COUNT = 3;
+/** The colour of the series that gathers everything past the last series colour. */
+declare const SERIES_OTHER_COLOR = "rgb(var(--app-series-other))";
+/**
+ * The colour of the series at `index` (0-based), as rgb(var(--app-series-N)). Pass a stable index, such
+ * as the thing's place in its reference list, not its rank by size, so that sorting or filtering a chart
+ * does not repaint what is left. Past the last colour it returns SERIES_OTHER_COLOR.
+ */
+declare function seriesColor(index: number): string;
+interface FoldSeriesOptions<T> {
+    /** The most entries to return, the "Other" entry included. */
+    max: number;
+    /** The size that decides which entries stay. */
+    value: (item: T) => number;
+    /** Builds the "Other" entry from the entries that did not fit. */
+    other: (rest: T[]) => T;
+}
+/**
+ * Keeps the largest entries and gathers the rest into one "Other" entry, so a chart never shows more
+ * series than it has colours for. Kept entries stay in their original order and "Other" comes last.
+ * Returns the items unchanged when they already fit.
+ */
+declare function foldSeries<T>(items: readonly T[], { max, value, other }: FoldSeriesOptions<T>): T[];
+
 interface SectionMessageProps {
     message: ReactNode;
     /** loading is announced politely; error is announced at once and drawn in the danger colour. */
@@ -390,4 +422,4 @@ interface TabsProps<T extends string = string> {
  */
 declare function Tabs<T extends string>({ tabs, value, onChange, label, children, className, panelClassName, }: TabsProps<T>): react_jsx_runtime.JSX.Element;
 
-export { BUTTON_VARIANTS, Banner, type BannerProps, type BreadcrumbItem, type BreadcrumbLinkProps, Breadcrumbs, type BreadcrumbsProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, Modal, type ModalCloseReason, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, toneClassName };
+export { BUTTON_VARIANTS, Banner, type BannerProps, type BreadcrumbItem, type BreadcrumbLinkProps, Breadcrumbs, type BreadcrumbsProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, DataTable, type DataTableColumn, type DataTableProps, type DataTableSort, EmptyState, type EmptyStateProps, FilterChip, type FilterChipProps, type FoldSeriesOptions, Modal, type ModalCloseReason, type ModalProps, type ModalSize, PageError, type PageErrorProps, type PanelTitleElement, Pill, type PillProps, SCATTER_SERIES_COUNT, SERIES_COLOR_COUNT, SERIES_OTHER_COLOR, SectionMessage, type SectionMessageProps, SegmentedControl, type SegmentedControlProps, type SegmentedOption, SidePanel, type SidePanelProps, Sidebar, type SidebarItem, type SidebarLinkProps, type SidebarProps, type SidebarSection, type SortDirection, Steps, type StepsProps, TONES, type TabItem, Tabs, type TabsProps, type Tone, buttonClassName, foldSeries, seriesColor, toneClassName };

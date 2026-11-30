@@ -38,6 +38,15 @@
   --color-app-category-5-text: rgb(var(--app-category-5-text));
   --color-app-category-6: rgb(var(--app-category-6));
   --color-app-category-6-text: rgb(var(--app-category-6-text));
+  --color-app-series-1: rgb(var(--app-series-1));
+  --color-app-series-2: rgb(var(--app-series-2));
+  --color-app-series-3: rgb(var(--app-series-3));
+  --color-app-series-4: rgb(var(--app-series-4));
+  --color-app-series-5: rgb(var(--app-series-5));
+  --color-app-series-6: rgb(var(--app-series-6));
+  --color-app-series-7: rgb(var(--app-series-7));
+  --color-app-series-8: rgb(var(--app-series-8));
+  --color-app-series-other: rgb(var(--app-series-other));
   --color-app-danger: rgb(var(--app-danger));
   --color-app-danger-hover: rgb(var(--app-danger-hover));
   --color-app-on-danger: rgb(var(--app-on-danger));
