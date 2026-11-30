@@ -488,6 +488,22 @@ function Pill({ tone = "neutral", icon, onRemove, removeLabel = "Remove", classN
   );
 }
 
+// src/react/series.ts
+var SERIES_COLOR_COUNT = 8;
+var SCATTER_SERIES_COUNT = 3;
+var SERIES_OTHER_COLOR = "rgb(var(--app-series-other))";
+function seriesColor(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= SERIES_COLOR_COUNT) return SERIES_OTHER_COLOR;
+  return `rgb(var(--app-series-${index + 1}))`;
+}
+function foldSeries(items, { max, value, other }) {
+  if (items.length <= max) return [...items];
+  const keep = Math.max(0, max - 1);
+  const byValue = items.map((item, index) => ({ item, index })).sort((a, b) => value(b.item) - value(a.item) || a.index - b.index);
+  const kept = new Set(byValue.slice(0, keep).map((entry) => entry.index));
+  return [...items.filter((_, index) => kept.has(index)), other(items.filter((_, index) => !kept.has(index)))];
+}
+
 // src/react/SectionMessage.tsx
 import { jsx as jsx10 } from "react/jsx-runtime";
 function SectionMessage({ message, variant = "loading", align = "center", className }) {
@@ -897,6 +913,9 @@ export {
   Modal,
   PageError,
   Pill,
+  SCATTER_SERIES_COUNT,
+  SERIES_COLOR_COUNT,
+  SERIES_OTHER_COLOR,
   SectionMessage,
   SegmentedControl,
   SidePanel,
@@ -905,5 +924,7 @@ export {
   TONES,
   Tabs,
   buttonClassName,
+  foldSeries,
+  seriesColor,
   toneClassName
 };

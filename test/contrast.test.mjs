@@ -2,35 +2,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { contrast, css, parseThemes } from "./tokens.mjs";
 
-const css = readFileSync(new URL("../src/tokens.css", import.meta.url), "utf8");
 const AA = 4.5;
-
-function parseThemes(source) {
-  const themes = new Map();
-  for (const block of source.matchAll(/((?::root|\[data-theme="[\w-]+"\])[^{]*)\{([^}]*)\}/g)) {
-    const name = block[1].match(/data-theme="([\w-]+)"/)[1];
-    const tokens = new Map();
-    for (const [, key, r, g, b] of block[2].matchAll(/--app-([\w-]+):\s*(\d+) (\d+) (\d+);/g)) {
-      tokens.set(key, [Number(r), Number(g), Number(b)]);
-    }
-    themes.set(name, tokens);
-  }
-  return themes;
-}
-
-function luminance([r, g, b]) {
-  const lin = (v) => {
-    const c = v / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-}
-
-export function contrast(a, b) {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
 
 // A fill at `alpha` over `under`, as rgb(var(--fill) / alpha) draws it.
 const over = (fill, alpha, under) => fill.map((v, i) => Math.round(v * alpha + under[i] * (1 - alpha)));

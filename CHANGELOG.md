@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Add eight chart series colours, `--app-series-1` to `--app-series-8`, and a grey `--app-series-other`, in every theme, with Tailwind utilities (`bg-app-series-1`). A new test, `test/series.test.mjs`, checks in every theme that each colour sits in the lightness band for its colour scheme and is not greyish, that neighbours stay apart with full colour vision and for red-weak and green-weak readers (OKLab distance, Machado 2009 simulation), that the first three stay apart in every pair for scatter plots, and that the grey is apart from all eight. The high-contrast theme takes darker steps that reach 3:1 on the card.
+- `@eppicenter/ui/react` exports `seriesColor(index)`, `foldSeries` (keep the largest entries and gather the rest into "Other"), `SERIES_COLOR_COUNT`, `SCATTER_SERIES_COUNT` and `SERIES_OTHER_COLOR`.
+- README: chart colour rules. The category hues are for labels, not chart marks; `--app-chart-1` to `--app-chart-8` are the scale for ordered values.
+
 ## 0.7.0
 
 - Fix: `Tabs` and `Sidebar` ran an item's label, count and badge together in its accessible name ("Other analyses2"). They are now separated by spaces ("Other analyses 2"), which layout ignores.
